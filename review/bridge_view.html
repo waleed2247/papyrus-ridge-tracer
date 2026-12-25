@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Papyrus Ridge · Bridge review</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10191e;color:#f6f3ea;font:15px/1.45 system-ui,Arial,sans-serif;margin:0}
+main{max-width:1120px;margin:auto;padding:22px 26px}
+header,nav,.bar,.foot,aside{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #39515b;padding-bottom:13px;font-size:13px;font-weight:650;letter-spacing:.09em}
+header strong{color:#7fe0cf}header span{font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+h1{font-size:25px;letter-spacing:-.025em;margin:14px 0 1px}
+p{margin:4px 0;color:#b8cbd2;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;accent-color:#68e2ca;min-width:0}
+button,select{background:#1d2d34;border:1px solid #48616c;border-radius:6px;padding:8px 13px;cursor:pointer}
+.picker{position:relative;display:inline-block;border:1px solid #48616c;background:#1d2d34;border-radius:6px;padding:8px 12px}
+.picker:after{content:' ▾';color:#7fe0cf}
+.picker:focus-within{outline:2px solid #ffcc75}
+.picker select{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+button:hover,button[aria-pressed=true]{background:#324c56;border-color:#9ec6cf}
+button:focus-visible,select:focus-visible{outline:2px solid #ffcc75}
+button:disabled{opacity:.38;cursor:auto}
+nav{gap:7px;margin-top:10px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 10px}
+figure{margin:0;min-width:0}
+canvas{width:100%;display:block;image-rendering:pixelated;background:#222f36;border-radius:5px}
+figcaption{display:flex;justify-content:space-between;font-size:14px;font-weight:650;margin-bottom:7px}
+small{font-size:13px;color:#b9cbd3;font-weight:400}
+#tags{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+#tags span:before{content:'■ ';font-size:16px}
+aside{margin:14px 0;border-top:1px solid #344952;border-bottom:1px solid #344952;padding:14px 0}
+aside label{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
+input{flex:1}
+output{min-width:45px;text-align:right}
+#choices{display:flex;flex-wrap:wrap;gap:7px}
+#choices [aria-pressed=true],#save{background:#7ce2ce;border-color:#7ce2ce;color:#102527;font-weight:650}
+#choices #reject[aria-pressed=true]{background:#ffacab;border-color:#ffacab}
+#choices #unsure[aria-pressed=true]{background:#ffd385;border-color:#ffd385}
+#summary{font-variant-numeric:tabular-nums}
+.foot{margin-top:14px}footer{margin-top:18px;font-size:13px}
+@media(max-width:710px){main{padding:12px}section{grid-template-columns:1fr;gap:8px;margin-top:10px}header{font-size:12px}h1{font-size:21px;margin-top:10px}body{font-size:14px}nav{margin:0}button,select{padding:7px 9px}aside{margin:10px 0;padding:9px 0}select{padding:0 7px}#tags{gap:4px 10px}}
+</style>
+<main>
+<header><strong>PAPYRUS RIDGE &nbsp; / &nbsp; BRIDGE REVIEW</strong><span id="progress"></span></header>
+<div class="bar">
+<div><h1 id="heading">Generate a review with bridge_review.py</h1><p id="frame"></p></div>
+<nav><button id="prev" aria-label="Previous proposal">←</button>
+<div class="picker"><span aria-hidden="true" id="listValue"></span><select id="list" aria-label="Proposal"></select></div><button id="next" aria-label="Next proposal">→</button></nav>
+</div>
+<section>
+<figure><figcaption>CT intensity <small id="range"></small></figcaption><canvas width="520" height="296" id="raw" aria-label="Unmarked CT section"></canvas></figure>
+<figure><figcaption>Proposed connection <small id="material"></small></figcaption><canvas width="520" height="296" id="overlay" aria-label="Same section with candidate overlay"></canvas></figure>
+</section>
+<div id="tags"><span style="color:#51e6c7" id="left"></span><span style="color:#ff9dbb" id="right"></span><span style="color:#ffcf60">Proposed addition</span><span style="color:#a9b8eb">Other fibers</span><small>Hatching marks the cube boundary.</small></div>
+<aside>
+<div class="picker"><span aria-hidden="true" id="planeValue"></span><select id="plane" aria-label="Orientation"><option value="0">Along fiber · A</option><option value="1">Along fiber · B (90°)</option></select></div>
+<label>Slice offset <input id="depth" type="range" min="-6" max="6" value="0" step="1"><output id="level"></output></label>
+<button id="reset">Center</button>
+</aside>
+<div class="bar"><div id="choices" role="group" aria-label="Choice for this connection">
+<button id="accept">Accept</button><button id="reject">Reject</button><button id="unsure">Unsure</button><button id="skip">Skip</button>
+</div><span id="summary"></span></div>
+<div class="foot"><p id="coords"></p><button id="save">Save decisions</button></div>
+<footer><p>Each panel spans 65 × 37 voxels. The two orientations cross along the proposed line at offset zero. Check the full CT at contacts. The colored overlay is a hypothesis.</p>
+<p>Only accepted links will be added when you rebuild. Save before closing. Decisions stay in memory until you download the JSON file. Keep the CT page private.</p></footer>
+</main>
+<script>
+'use strict'
+const data=/*DATA*/null
+if(data){
+ const get=id=>document.getElementById(id), put=(id,s)=>get(id).textContent=s
+ const {record,batch,views}=data, rows=record.proposals, frame=record.frame
+ const decisions=rows.map(r=>({id:r.id, choice:'skip'}))
+ const actions=['accept','reject','unsure','skip']
+ const palette=['','#30e4ba89','#ff7ea095','#939fde7a','#ffb915c9']
+ let current=0, gray, states
+ const list=get('list'), depth=get('depth'), plane=get('plane')
+ rows.forEach((r,i)=>list.add(new Option('Proposal '+r.id,i)))
+ function summary(){
+   const state=decisions[current].choice
+   put('listValue','Proposal '+rows[current].id)
+   actions.forEach(a=>get(a).setAttribute('aria-pressed',state===a?'true':'false'))
+   decisions.forEach((r,i)=>list.options[i].text='Proposal '+r.id+(r.choice==='skip'?'':' · '+r.choice))
+   const count=a=>decisions.filter(r=>r.choice===a).length
+   put('summary',count('accept')+' accepted · '+count('reject')+' rejected · '+count('unsure')+' unsure · '+count('skip')+' skipped')
+ }
+ function paint(){
+   const k=Number(depth.value), start=(Number(plane.value)*13+k+6)*65*37
+   put('planeValue',plane.selectedOptions[0].text)
+   put('level',(k>0?'+':'')+k+' vx')
+   for(const name of ['raw','overlay']){
+     const ctx=get(name).getContext('2d')
+     for(let j=0;j<65*37;j++){
+       const x=j%65,y=Math.floor(j/65),v=gray.charCodeAt(start+j),s=states.charCodeAt(start+j)
+       ctx.fillStyle=s===5?((x+y)%5<2?'#395260':'#253842'):'rgb('+[v,v,v]+')'
+       ctx.fillRect(x*8,y*8,8,8)
+       if(name==='overlay' && s>0 && s<5){ctx.fillStyle=palette[s];ctx.fillRect(x*8,y*8,8,8)}
+     }
+     if(name==='overlay' && k===0){
+       const half=views[current].length*4
+       for(const x of [260-half,260+half]){
+         ctx.beginPath();ctx.arc(x,148,5,0,Math.PI*2)
+         ctx.strokeStyle='#132027';ctx.lineWidth=4;ctx.stroke()
+         ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()
+       }
+     }
+   }
+ }
+ function show(i){
+   current=i;list.value=String(i);depth.value='0';plane.value='0'
+   get('prev').disabled=i===0;get('next').disabled=i===rows.length-1
+   const r=rows[i],v=views[i]
+   gray=atob(v.gray);states=atob(v.state)
+   put('progress',(i+1)+' / '+rows.length+' in queue · '+record.total+' eligible in cube')
+   put('heading','Join fibers '+v.left+' and '+v.right+'?')
+   put('frame',frame.name+' · '+frame.spacing+' µm per voxel · '+v.length.toFixed(1)+' voxels between tips')
+   put('material','+'+v.count+' voxels in isolation')
+   put('left','ID '+v.left);put('right','ID '+v.right)
+   put('range','Window '+v.window.map(q=>+q.toPrecision(4)).join(' to '))
+   put('coords','XYZ   '+r.points.map(p=>p.map((x,j)=>x+frame.origin[j]).reverse().join(', ')).join('  →  '))
+   paint();summary()
+ }
+ get('prev').onclick=()=>show(current-1);get('next').onclick=()=>show(current+1)
+ list.onchange=()=>show(Number(list.value))
+ depth.oninput=plane.onchange=paint
+ get('reset').onclick=()=>{depth.value='0';paint()}
+ actions.forEach(a=>get(a).onclick=()=>{decisions[current].choice=a;summary()})
+ get('save').onclick=()=>{
+   const blob=new Blob([JSON.stringify({batch,decisions},null,2)],{type:'application/json'})
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='decisions-'+batch.slice(0,10)+'.json'
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ }
+ show(0)
+}
+</script></html>

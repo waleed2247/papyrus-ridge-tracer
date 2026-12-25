@@ -1,14 +1,60 @@
 # Papyrus Ridge
 
-CPU tools for separating touching papyrus fibers, testing short gap repairs and choosing paths for manual review. The input is a binary fiber mask. No model training or GPU is required. The motivating problem is [fiber connectivity for virtual unwrapping](https://scrollprize.org/2026_open_problems#fibers-as-connectivity-clues).
+Trace papyrus fibers on CPU, choose paths to inspect and rebuild a segmentation from reviewed joins. The tracer starts from a binary fiber mask. The new review tools also use registered CT. No GPU or retraining is needed.
 
-**Repair improved both ScrollGT run-length scores over the original connected components on 18 of 21 public cubes, including 7 of the 10 held out of the mask model’s training.** It inferred extra foreground. The companion Ridge v2.1 method preserves the mask exactly and favors separation at a substantial cost in continuity. Both are experimental. Neither establishes a physical connection between windings.
+**Which ten paths should an annotator open first?** On eight public Scroll 3 cubes, ranking by local mask and CT profiles raised strict annotation matches from **33 to 52 out of 80**. It improved the count on each of the eight cubes. An exploratory refinement of the same selected paths raised it to **58 of 80**. On two held-out Scroll 5 cubes the counts were **3, 3 and 4 of 20**. The gains on Scroll 3 did not transfer reliably.
+
+## Try a real gap on Scroll 5
+
+From the repository root with Python 3.12, run these commands. The demo fetches about 17 MB of public data, verifies it and builds an offline page. Open `../review-demo/index.html` in a browser. Use a new directory each time.
+
+```sh
+python -m pip install -r requirements.txt
+python bridge_review.py demo ../review-demo --cache ../ct
+```
+
+[Inspect and accept or reject joins](BRIDGES.md) · [Rank paths for WEBKNOSSOS or VC3D](review/PRIORITY.md) · [Use your own Zarr crop](ZARR.md)
+
+![An offline Scroll 5 view shows the real CT and an isolated join proposal at the same location, before a decision.](review/bridge_example.png)
+
+The gap viewer tests a different decision from ranking paths. It asks whether two existing IDs should be joined. Only explicitly accepted bridges are drawn on rebuild. The gold overlay shows a proposal in isolation. A candidate can cross between nearby fibers. [See the annotation-based simulation and its limitations](SIMULATION.md).
+
+## What the ranking changes
+
+Each reviewed path must span at least 50 voxels. A strict match requires both endpoints and at least 90% of samples to lie within two voxels of the same uniquely nearest hand-traced fiber. The queue allows one path per predicted ID. Training used six public development cubes from Scrolls 1 and 5. The following groups were outside that set.
+
+| First ten per cube | Geometry | Learned mask | Mask + CT | Same CT choices, refined |
+|---|---:|---:|---:|---:|
+| Scroll 3 held-out 512³ | 33/80 | 43/80 | 52/80 | 58/80 |
+| Scroll 5 held-out 256³ | 3/20 | 2/20 | 3/20 | 4/20 |
+| Scroll 5 cross-scroll 512³ | 2/30 | 4/30 | 3/30 | 4/30 |
+| Scroll 1 follow-up 256³ | 1/20 | 1/20 | 0/20 | 0/20 |
+
+With fifty suggestions per Scroll 3 cube, the counts were 141, 173, 195 and 203 out of 400. The CT ranker also selected longer paths on average than the original geometry queue. At the wider four-voxel tolerance and this larger budget the learned mask alone did better than the CT ranker, 337 versus 330.
+
+The refinement updates fractional coordinates without changing connectivity or moving any node to a different rounded voxel. On **all 13,948 eligible paths** outside development, strict matches rose from 1,339 to 1,647. The change comprised 454 gains and 146 losses. Holding sample counts fixed gave 1,645 matches. Most paths still failed this stringent test. The metric measures proximity to annotations, with no demonstrated effect on reading, winding assignment or human review time.
+
+[Training, controls and per-cube results](review/PRIORITY.md) · [Subvoxel method and sensitivity checks](review/CENTERS.md) · [Scan alignment and credits](CT_DATA.md)
+
+![Two oblique CT views show how a subvoxel change can gain a match on Scroll 5 or lose one on Scroll 3.](center_plate.png)
+
+[Recreate the two selected cases](CENTER_PLATE.md). The circle marks the two-voxel tolerance around one reference sample. The examples illustrate how small changes near the cutoff can change a path's classification.
+
+## Separating touching fibers and repairing gaps
+
+The original [Repair](REPAIR.md) predictor improved both ScrollGT run-length scores over connected components on 18 of 21 public cubes, including 7 of the 10 held out of the mask model’s training. It inferred extra foreground. Ridge v2.1 preserves the mask exactly and favors separation at a cost in continuity. The new [Guarded comparison](GUARDED.md) added 64.4% fewer voxels than Repair and raised voxel precision on every cube, but reduced raw run length on 18 and increased total merge events. We retain Repair for continuity and offer Guarded for examining individual proposals.
+
+![Oblique sections on two scrolls compare CT, original mask, inferred voxels and expert traces.](compare_ct.png)
+
+A proposed Repair bridge follows hand-traced fiber 442 in Scroll 3. In Scroll 1 a proposal runs between two annotated fibers. [Projection method, 3D distance checks and reproduction](PLATES.md).
+
+All scores here are local. [Independent verification of v2.1 was requested](https://github.com/jonmarrs/scrollgt/issues/22). The [v2.1.0 release](https://github.com/waleed2247/papyrus-ridge-tracer/releases/tag/v2.1.0), its predictors and all original scorecards remain unchanged. The ranking and subvoxel counts are separate from the leaderboard.
 
 ![Actual 2D section of three results on a constructed 3D input. A contact merges two synthetic strands under connected components. Ridge separates the strands. Repair fills a short gap and marks inferred volume in gold.](example.svg)
 
 Run `python example.py` to regenerate the figure from the algorithms.
 
-## Try the methods
+## Run the original mask-only methods
 
 Use Python 3.12. Set `GT` to the [pinned ScrollGT checkout](https://github.com/jonmarrs/scrollgt/tree/cd496a298e277aeabfc3ede83304f8df869ecc76). Use fresh output paths.
 
@@ -30,7 +76,7 @@ The last command works without ScrollGT. Open the resulting page locally and loo
 
 Each output contains ZYX int32 `labels.npy`, with zero background and cube-local instance IDs. Ridge writes `unresolved.npz`. Repair writes `added.npz`. Both NPZ files contain `shape` and C-order `packed` bits as in the original mask. An absent flag does not certify a correct assignment.
 
-## Evidence
+## Original benchmark results
 
 [Every scorecard and split](RESULTS.md) · [Reproduction instructions](REPRODUCE.md) · [Per-cube comparison](scores/comparison.csv) · [Source and input hashes](manifest.json)
 
@@ -68,7 +114,7 @@ Neither method beat the original components on both measures on either cube. Rep
 
 A diagnostic relabels the repaired foreground with fresh connected components. Repair has higher penalized ERL on all 21 cubes against this control, and higher raw ERL on none. On Scroll 3 the control gives 205.93 / 11.95. The raw gain over the original benchmark floor relies on filling gaps. The segmentation and label changes make different contributions. [See the four conditions and parity checks](REPAIR.md).
 
-### Review paths
+### Original geometry queue
 
 On the eight Scroll 3 cubes, the geometry queue selects just **80 of 22,659** proposed paths. Within four voxels, 66 of 80 agreed with one annotated fiber at both endpoints and at least 90% of samples, versus 40 of 80 length-matched alternatives. Within two voxels, the counts were 33 versus 12. At two voxels the geometry queue led on each of the eight cubes. Mean selected endpoint span was 77.8 voxels, compared with 375.8 for longest-first selection. On the two held-out Scroll 5 cubes only 8 of 20 selected paths passed at four voxels and 3 of 20 at two.
 
@@ -85,6 +131,6 @@ The example origin is specific to the named cube above. The group stores `labels
 
 ## Attribution and scope
 
-Waleed ([@waleed2247](https://github.com/waleed2247)), with AI-assisted development, evaluation and documentation. [MIT license](LICENSE). Thanks to Vesuvius Challenge, Villa and the annotators, the authors of fiber_hz_vt, ScrollGT and Loomline. The input masks, human annotations and source scans are not bundled.
+Waleed ([@waleed2247](https://github.com/waleed2247)), with AI-assisted development, evaluation and documentation. [MIT license](LICENSE). Thanks to Vesuvius Challenge, Villa and the annotators, the authors of fiber_hz_vt, ScrollGT and Loomline. The MIT license covers software and original documentation. The CT-derived figures and fitted review coefficients are covered separately under [CC BY-NC 4.0 with source credits](CT_DATA.md). Data for Scrolls 1 and 3 were obtained from EduceLab-Scrolls, © EduceLab/The University of Kentucky. Scroll 5 uses G. Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. No raw volumes, original masks or reference skeleton files are bundled.
 
 This is a local evaluation on a public benchmark. Six annotated cubes informed method selection. Other benchmark results were known before the current implementations. The original two-cube target failed. See [exposure and version history](METHOD.md) before interpreting any result as generalization.

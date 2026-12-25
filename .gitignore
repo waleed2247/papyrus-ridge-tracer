@@ -6,3 +6,6 @@ __pycache__/
 *.zarr/
 runs/
 outputs/
+
+/ct/
+*_0000.tif
