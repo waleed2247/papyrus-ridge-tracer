@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="398" viewBox="0 0 1170 398">
+<title>Thin contact and interrupted strand in a synthetic volume</title>
+<rect width="1170" height="398" fill="#f7f6f1"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#18384a">
+<text x="25" y="34" font-size="16" font-weight="bold" letter-spacing="2">PAPYRUS RIDGE</text>
+<text x="1145" y="34" text-anchor="end" font-size="16">Synthetic mask  /  ZY section at X = 8</text>
+<g transform="translate(25 0)">
+<text x="0" y="82" font-size="21" font-weight="bold">Connected components</text>
+<rect y="101" width="360" height="162.5" rx="8" fill="#102935"/>
+<rect x="190.0" y="123.5" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="172.5" y="126.0" width="55.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="160.0" y="128.5" width="67.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="147.5" y="131.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="131.0" width="5.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="137.5" y="133.5" width="90.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="133.5" width="17.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="136.0" width="5.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="125.0" y="136.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="136.0" width="30.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="138.5" width="20.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="112.5" y="138.5" width="60.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="138.5" width="42.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="141.0" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="95.0" y="141.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="141.0" width="60.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="143.5" width="135.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="277.5" y="143.5" width="70.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="146.0" width="125.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="290.0" y="146.0" width="57.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="17.5" y="148.5" width="107.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="302.5" y="148.5" width="45.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="32.5" y="151.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="315.0" y="151.0" width="32.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="50.0" y="153.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="153.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="332.5" y="153.5" width="15.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="156.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="158.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="161.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="163.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="166.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="168.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="171.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="173.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="176.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="178.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="181.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="183.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="186.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="188.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="191.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="193.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="196.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="198.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="201.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="203.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="190.0" y="203.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="206.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="172.5" y="206.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="208.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="160.0" y="208.5" width="107.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="211.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="147.5" y="211.0" width="130.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="213.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="137.5" y="213.5" width="152.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="216.0" width="5.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="216.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="125.0" y="216.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="235.0" y="216.0" width="67.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="218.5" width="20.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="218.5" width="62.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="252.5" y="218.5" width="62.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="221.0" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="95.0" y="221.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="267.5" y="221.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="223.5" width="135.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="277.5" y="223.5" width="70.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="226.0" width="125.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="290.0" y="226.0" width="57.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="17.5" y="228.5" width="107.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="302.5" y="228.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="32.5" y="231.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="315.0" y="231.0" width="32.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="50.0" y="233.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="332.5" y="233.5" width="15.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<text x="0" y="296" font-size="17">A thin contact joins two strands.</text>
+<text x="0" y="320" font-size="17">The gap interrupts the upper strand.</text>
+</g>
+<g transform="translate(405 0)">
+<text x="0" y="82" font-size="21" font-weight="bold">Ridge</text>
+<rect y="101" width="360" height="162.5" rx="8" fill="#102935"/>
+<rect x="190.0" y="123.5" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="172.5" y="126.0" width="55.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="160.0" y="128.5" width="67.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="147.5" y="131.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="131.0" width="5.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="137.5" y="133.5" width="90.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="133.5" width="17.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="136.0" width="5.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="125.0" y="136.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="136.0" width="30.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="138.5" width="20.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="112.5" y="138.5" width="60.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="138.5" width="42.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="141.0" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="95.0" y="141.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="272.5" y="141.0" width="60.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="143.5" width="135.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="277.5" y="143.5" width="70.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="146.0" width="125.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="290.0" y="146.0" width="57.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="17.5" y="148.5" width="107.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="302.5" y="148.5" width="45.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="32.5" y="151.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="315.0" y="151.0" width="32.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="50.0" y="153.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="153.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="332.5" y="153.5" width="15.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="156.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="158.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="161.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="163.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="166.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="168.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="171.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="173.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="176.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="178.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="181.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="183.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="186.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="188.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="191.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="193.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="196.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="198.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="201.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="203.5" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="190.0" y="203.5" width="45.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="110.0" y="206.0" width="2.5" height="2.5" fill="#f0f2f3" shape-rendering="crispEdges"/>
+<rect x="172.5" y="206.0" width="80.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="110.0" y="208.5" width="2.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="160.0" y="208.5" width="107.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="110.0" y="211.0" width="2.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="147.5" y="211.0" width="130.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="110.0" y="213.5" width="2.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="137.5" y="213.5" width="152.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="12.5" y="216.0" width="5.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="110.0" y="216.0" width="2.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="125.0" y="216.0" width="65.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="235.0" y="216.0" width="67.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="12.5" y="218.5" width="20.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="110.0" y="218.5" width="62.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="252.5" y="218.5" width="62.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="12.5" y="221.0" width="37.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="95.0" y="221.0" width="65.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="267.5" y="221.0" width="65.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="12.5" y="223.5" width="135.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="277.5" y="223.5" width="70.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="12.5" y="226.0" width="125.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="290.0" y="226.0" width="57.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="17.5" y="228.5" width="107.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="302.5" y="228.5" width="45.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="32.5" y="231.0" width="80.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="315.0" y="231.0" width="32.5" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="50.0" y="233.5" width="45.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<rect x="332.5" y="233.5" width="15.0" height="2.5" fill="#ff90ae" shape-rendering="crispEdges"/>
+<text x="0" y="296" font-size="17">The strands receive separate IDs.</text>
+<text x="0" y="320" font-size="17">The upper gap stays empty.</text>
+</g>
+<g transform="translate(785 0)">
+<text x="0" y="82" font-size="21" font-weight="bold">Repair</text>
+<rect y="101" width="360" height="162.5" rx="8" fill="#102935"/>
+<rect x="190.0" y="123.5" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="227.5" y="123.5" width="10.0" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="172.5" y="126.0" width="55.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="227.5" y="126.0" width="25.0" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="160.0" y="128.5" width="67.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="227.5" y="128.5" width="42.5" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="147.5" y="131.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="227.5" y="131.0" width="45.0" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="272.5" y="131.0" width="5.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="137.5" y="133.5" width="90.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="227.5" y="133.5" width="45.0" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="272.5" y="133.5" width="17.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="136.0" width="5.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="125.0" y="136.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="230.0" y="136.0" width="42.5" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="272.5" y="136.0" width="30.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="138.5" width="20.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="112.5" y="138.5" width="60.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="247.5" y="138.5" width="25.0" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="272.5" y="138.5" width="42.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="141.0" width="37.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="95.0" y="141.0" width="65.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="262.5" y="141.0" width="10.0" height="2.5" fill="#f8c356" shape-rendering="crispEdges"/>
+<rect x="272.5" y="141.0" width="60.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="143.5" width="135.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="277.5" y="143.5" width="70.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="12.5" y="146.0" width="125.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="290.0" y="146.0" width="57.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="17.5" y="148.5" width="107.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="302.5" y="148.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="32.5" y="151.0" width="80.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="315.0" y="151.0" width="32.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="50.0" y="153.5" width="45.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="153.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="332.5" y="153.5" width="15.0" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="156.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="158.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="161.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="163.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="166.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="168.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="171.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="173.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="176.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="178.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="181.0" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="183.5" width="2.5" height="2.5" fill="#61d6c3" shape-rendering="crispEdges"/>
+<rect x="110.0" y="186.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="188.5" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="191.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="193.5" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="196.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="198.5" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="201.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="203.5" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="190.0" y="203.5" width="45.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="206.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="172.5" y="206.0" width="80.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="208.5" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="160.0" y="208.5" width="107.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="211.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="147.5" y="211.0" width="130.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="213.5" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="137.5" y="213.5" width="152.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="216.0" width="5.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="216.0" width="2.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="125.0" y="216.0" width="65.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="235.0" y="216.0" width="67.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="218.5" width="20.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="110.0" y="218.5" width="62.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="252.5" y="218.5" width="62.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="221.0" width="37.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="95.0" y="221.0" width="65.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="267.5" y="221.0" width="65.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="223.5" width="135.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="277.5" y="223.5" width="70.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="12.5" y="226.0" width="125.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="290.0" y="226.0" width="57.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="17.5" y="228.5" width="107.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="302.5" y="228.5" width="45.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="32.5" y="231.0" width="80.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="315.0" y="231.0" width="32.5" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="50.0" y="233.5" width="45.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<rect x="332.5" y="233.5" width="15.0" height="2.5" fill="#baadff" shape-rendering="crispEdges"/>
+<text x="0" y="296" font-size="17">A candidate bridge spans the gap.</text>
+<text x="0" y="320" font-size="17">Gold marks inferred voxels.</text>
+</g>
+<path d="M25 345H1145" stroke="#bbc7c6"/>
+<text x="25" y="375" font-size="15">Colors identify local instances within each panel. White marks unresolved voxels. This example tests behavior on a constructed input.</text>
+</g></svg>

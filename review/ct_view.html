@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>UNREVIEWED fiber seed</title>
+<style>
+*{box-sizing:border-box}body{background:#11191f;color:#fcf8ef;font:15px/1.4 system-ui;margin:0}
+main{max-width:1020px;margin:auto;padding:18px}h1{font-size:24px;margin:.25em 0}p{margin:.3em 0;color:#b9cbd3;overflow-wrap:anywhere}
+header{display:flex;gap:16px;flex-wrap:wrap;font-weight:bold;font-size:13px;letter-spacing:1px;color:#ffcf79}
+nav{display:flex;gap:10px;align-items:center;margin:14px 0 7px}button{background:#24343e;border:1px solid #637582;color:white;padding:6px 14px;font-size:20px;border-radius:6px;cursor:pointer}
+button:disabled{opacity:.35}input{flex:1;min-width:0;accent-color:#52ecdb}
+#point{font:600 15px/1.5 monospace}section{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:12px 0}
+article{min-width:0}canvas{width:100%;display:block;image-rendering:pixelated}h2{font-size:14px;color:#cee4ea;margin:6px 0}
+small{font-size:13px;color:#c3cdd3}b{margin-right:12px}footer{margin-top:12px}
+@media(max-width:620px){section{grid-template-columns:1fr}article{display:grid;gap:5px;grid-template-columns:1fr 1fr}article h2{grid-column:1/-1}main{padding:12px}h1{font-size:21px}}
+</style>
+<main>
+<header>UNREVIEWED <span id="kind"></span></header>
+<h1 id="title">Generate an inspection page with inspect_ct.py</h1><p id="info"></p>
+<nav><button id="back" aria-label="Previous sample">←</button>
+<input id="step" aria-label="Position along path" type="range" min="0" max="16" value="8">
+<button id="next" aria-label="Next sample">→</button><strong id="count"></strong></nav>
+<div id="point"></div>
+<p>First view shows intensity. Second view adds the predicted masks. The crosshair leaves the center voxel visible.</p>
+<div><b style="color:#4ae8d9">■ Source ID</b><b style="color:#ffb647">■ Unresolved</b><b style="color:#bdacff">■ Other IDs</b><small>Hatching marks the cube boundary.</small></div>
+<section></section>
+<footer><small id="details"></small><p>Only sampled sections are shown. Check the complete path and nearby contacts in the original volume before accepting a connection. Keep this file private if the source data is restricted.</p></footer>
+</main>
+<script>
+const D=/*DATA*/null
+if(D){
+const G=atob(D.gray),M=atob(D.state),el=id=>document.getElementById(id)
+const put=(id,s)=>el(id).textContent=s
+put('kind',D.source==='synthetic'?'SYNTHETIC INTENSITY FIXTURE · NO CT':'CT SECTIONS · USER-CONFIRMED FRAME')
+put('title','Seed '+D.seed+'   /   Label '+D.label)
+put('info',D.volume+'   ·   '+D.cube+'   ·   '+D.spacing+' µm per voxel')
+put('details','Each section covers 65 × 65 voxels. Shared linear grayscale window '+D.window.map(x=>+x.toPrecision(6)).join(' to ')+'. Cube origin Z, Y, X = '+D.origin.join(', ')+'. Side length '+D.side+' voxels.')
+const planes=['XY','XZ','YZ'],step=el('step')
+const cards=planes.map(name=>{
+ const article=document.createElement('article'), heading=document.createElement('h2')
+ article.append(heading)
+ const views=['intensity','overlay'].map(type=>{
+  const c=document.createElement('canvas')
+  c.width=c.height=325;c.setAttribute('aria-label',name+' '+type);article.append(c)
+  return c.getContext('2d')
+ })
+ document.querySelector('section').append(article);return {heading,views}
+})
+function render(){
+ const i=Number(step.value),xyz=D.xyz[i]
+ el('back').disabled=i===0;el('next').disabled=i===16
+ put('count',(i+1)+' / 17')
+ put('point','XYZ   '+xyz.join('   ·   ')+'     |     Voxel value   '+D.center[i])
+ cards.forEach(({heading,views},j)=>{
+  const axis=planes[j]
+  heading.textContent=axis[0]+' →   '+axis[1]+' ↓   ·   '+'ZYX'[j]+' = '+xyz[2-j]
+  views.forEach((ctx,overlay)=>{
+   let start=(3*i+j)*65*65
+   for(let k=0;k<65*65;k++){
+    let x=k%65,y=Math.floor(k/65),v=G.charCodeAt(start+k),m=M.charCodeAt(start+k)
+    ctx.fillStyle=m===4?((x+y)%6<2?'#354752':'#23313b'):'rgb('+[v,v,v]+')'
+    ctx.fillRect(x*5,y*5,5,5)
+    if(overlay&&m&&m!==4){
+     ctx.fillStyle=['','#ad8eff94','#12efd49e','#ff9c17c9'][m];ctx.fillRect(x*5,y*5,5,5)
+    }
+   }
+   ctx.save();ctx.translate(162.5,162.5)
+   for(let k=0;k<4;k++){
+    ctx.fillStyle='#101010';ctx.fillRect(-1.5,7.5,3,17)
+    ctx.fillStyle='#fff';ctx.fillRect(-.5,7.5,1,17);ctx.rotate(Math.PI/2)
+   }
+   ctx.restore()
+  })
+ })
+}
+function shift(d){step.value=Number(step.value)+d;render()}
+el('back').onclick=()=>shift(-1);el('next').onclick=()=>shift(1);step.oninput=render
+render()
+}
+</script></html>

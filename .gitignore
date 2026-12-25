@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.npz
+*.npy
+*.nml
+*.zarr/
+runs/
+outputs/

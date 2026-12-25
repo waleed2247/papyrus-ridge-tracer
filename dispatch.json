@@ -1,0 +1,151 @@
+{
+  "scope": "Paired CPU-dispatch checks of the portable predictor. One Linux x86_64 host with native AVX-512 and a second NumPy process disabling AVX-512. No physical second processor, no scoring and no independent external verification. The CPU settings affect NumPy dispatch only. BLAS and SciPy retain their native kernels.",
+  "command_context": "Run from the release root. MASK is a copy of the upstream mask.npz, OUT is a fresh directory. Timings are elapsed wall seconds per subprocess, including startup and output writes, excluding verification, under concurrent load.",
+  "digests": "SHA-256 over complete files for labels.npy and unresolved.npz. unresolved_voxels_sha256 uses C-order ZYX uint8 values, one byte per voxel, unpacked from unresolved.npz.",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux",
+    "machine": "x86_64"
+  },
+  "source_sha256": {
+    "portable/ridge/trace.py": "07e88d2fe94e8e1b47c997a5068f1b0ea06b498c1816dea0095592c190cbf941",
+    "portable/ridge2/trace_v2.py": "ef709fa92ed0837c379e7b2f4234fb5f965aa03e3643fc026d36f3f298ad35ac"
+  },
+  "cases": {
+    "s5_13497_01497_02497_256": {
+      "mask_sha256": "40fac5cb4a492888f6e985befaf0a99b741cb306280537084ffdb7ed5d71b42e",
+      "runs": {
+        "native": {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B portable/ridge2/trace_v2.py \"$MASK\" \"$OUT\"",
+          "seconds": 4.044,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "labels_sha256": "168cf755893389b42b93f70cbafe31ff9d9720b8ad250fb0ce25aea4767592a8",
+          "unresolved_npz_sha256": "42d2fb25425b4a2d37a53c7687b578a54373e1a6269ddb32d70a54a3af888094",
+          "unresolved_voxels_sha256": "4798d7a75f2545498b34248f6c8e1434b6edbe05ec82fe5a6565cd62873f4827",
+          "unresolved_count": 79825,
+          "exact_foreground": true,
+          "numpy_avx_dispatch": [
+            "AVX",
+            "AVX2",
+            "AVX512F",
+            "AVX512CD",
+            "AVX512_SKX",
+            "AVX512_CLX",
+            "AVX512_CNL",
+            "AVX512_ICL"
+          ]
+        },
+        "avx2": {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL python -B portable/ridge2/trace_v2.py \"$MASK\" \"$OUT\"",
+          "seconds": 3.962,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "labels_sha256": "168cf755893389b42b93f70cbafe31ff9d9720b8ad250fb0ce25aea4767592a8",
+          "unresolved_npz_sha256": "42d2fb25425b4a2d37a53c7687b578a54373e1a6269ddb32d70a54a3af888094",
+          "unresolved_voxels_sha256": "4798d7a75f2545498b34248f6c8e1434b6edbe05ec82fe5a6565cd62873f4827",
+          "unresolved_count": 79825,
+          "exact_foreground": true,
+          "numpy_avx_dispatch": [
+            "AVX",
+            "AVX2"
+          ]
+        }
+      },
+      "identical_files": true
+    },
+    "s5_16997_03997_04497_256": {
+      "mask_sha256": "0c5d41d58df7fbc83d97f647925fbc98a4fbb2491a502dfdaba8066935939f5f",
+      "runs": {
+        "native": {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B portable/ridge2/trace_v2.py \"$MASK\" \"$OUT\"",
+          "seconds": 3.864,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "labels_sha256": "714d576406f4bc0d09146ea987078d2178c1669f699e28a6dab4bd99868b56d9",
+          "unresolved_npz_sha256": "5ba9ba107afa031ddf28fbae55f953738d427cfad498386d4ccd89c10c25da2f",
+          "unresolved_voxels_sha256": "b04f9b7fcc95e312b02fb551503155e6636f528372b6b9b01c7b2780b04d3af4",
+          "unresolved_count": 115959,
+          "exact_foreground": true,
+          "numpy_avx_dispatch": [
+            "AVX",
+            "AVX2",
+            "AVX512F",
+            "AVX512CD",
+            "AVX512_SKX",
+            "AVX512_CLX",
+            "AVX512_CNL",
+            "AVX512_ICL"
+          ]
+        },
+        "avx2": {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL python -B portable/ridge2/trace_v2.py \"$MASK\" \"$OUT\"",
+          "seconds": 3.854,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "labels_sha256": "714d576406f4bc0d09146ea987078d2178c1669f699e28a6dab4bd99868b56d9",
+          "unresolved_npz_sha256": "5ba9ba107afa031ddf28fbae55f953738d427cfad498386d4ccd89c10c25da2f",
+          "unresolved_voxels_sha256": "b04f9b7fcc95e312b02fb551503155e6636f528372b6b9b01c7b2780b04d3af4",
+          "unresolved_count": 115959,
+          "exact_foreground": true,
+          "numpy_avx_dispatch": [
+            "AVX",
+            "AVX2"
+          ]
+        }
+      },
+      "identical_files": true
+    },
+    "s3_00994_00494_01994_512": {
+      "mask_sha256": "2f88aa371ef55f12d25fc4659380bf804131473a5bdcd1ee3eadaf957429d1ee",
+      "runs": {
+        "native": {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B portable/ridge2/trace_v2.py \"$MASK\" \"$OUT\"",
+          "seconds": 33.892,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "labels_sha256": "4bda98579018a7ed3875be097f597b49c83180a8b56d5ee8db6d5d36629e1d0a",
+          "unresolved_npz_sha256": "163d3d88e398039edd0358e6e69e4e6bb506571437587b6d967ada296be8f3c0",
+          "unresolved_voxels_sha256": "1893dc7e7c1af4d33ac1cba46144aa1f1f49f0ea5c915038b347962f1fb072cc",
+          "unresolved_count": 669955,
+          "exact_foreground": true,
+          "numpy_avx_dispatch": [
+            "AVX",
+            "AVX2",
+            "AVX512F",
+            "AVX512CD",
+            "AVX512_SKX",
+            "AVX512_CLX",
+            "AVX512_CNL",
+            "AVX512_ICL"
+          ]
+        },
+        "avx2": {
+          "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL python -B portable/ridge2/trace_v2.py \"$MASK\" \"$OUT\"",
+          "seconds": 33.941,
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "labels_sha256": "4bda98579018a7ed3875be097f597b49c83180a8b56d5ee8db6d5d36629e1d0a",
+          "unresolved_npz_sha256": "163d3d88e398039edd0358e6e69e4e6bb506571437587b6d967ada296be8f3c0",
+          "unresolved_voxels_sha256": "1893dc7e7c1af4d33ac1cba46144aa1f1f49f0ea5c915038b347962f1fb072cc",
+          "unresolved_count": 669955,
+          "exact_foreground": true,
+          "numpy_avx_dispatch": [
+            "AVX",
+            "AVX2"
+          ]
+        }
+      },
+      "identical_files": true
+    }
+  },
+  "dispatch_details": "numpy_avx_dispatch lists available NumPy dispatch groups beginning with AVX. Other CPU feature bits are omitted. This check uses the same CPU in both modes."
+}

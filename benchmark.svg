@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="950" viewBox="0 0 1030 950">
+<title>ScrollGT v3 raw and merge-penalized expected run length by size and split</title>
+<rect width="1030" height="950" fill="#f7f6f1"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#18384a">
+<text x="20" y="35" font-size="24" font-weight="700" text-anchor="start">Expected run length by benchmark split</text>
+<text x="20" y="64" font-size="16" font-weight="400" text-anchor="start">ScrollGT v3   /   2-voxel tolerance   /   Means in voxels   /   Higher is better</text>
+<text x="385" y="98" font-size="14" font-weight="700" text-anchor="start">RAW ERL</text>
+<text x="708" y="98" font-size="14" font-weight="700" text-anchor="start">MERGE-PENALIZED ERL</text>
+<path d="M20 111H1010" stroke="#b9c9c8"/>
+<text x="20" y="142" font-size="18" font-weight="700" text-anchor="start">S1   256³</text>
+<text x="20" y="167" font-size="15" font-weight="400" text-anchor="start">Primary</text>
+<text x="20" y="190" font-size="14" font-weight="400" text-anchor="start">5 cubes</text>
+<text x="203" y="137" font-size="15" font-weight="400" text-anchor="start">Components</text>
+<rect x="385" y="125" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="125" width="140.82" height="12" fill="#788895"/>
+<text x="673" y="137" font-size="14" font-weight="400" text-anchor="end">163.74</text>
+<rect x="708" y="125" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="125" width="78.46" height="12" fill="#788895"/>
+<text x="996" y="137" font-size="14" font-weight="400" text-anchor="end">43.79</text>
+<text x="203" y="163" font-size="15" font-weight="400" text-anchor="start">Villa with CT</text>
+<rect x="385" y="151" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="151" width="14.11" height="12" fill="#95669c"/>
+<text x="673" y="163" font-size="14" font-weight="400" text-anchor="end">16.40</text>
+<rect x="708" y="151" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="151" width="25.50" height="12" fill="#95669c"/>
+<text x="996" y="163" font-size="14" font-weight="400" text-anchor="end">14.23</text>
+<text x="203" y="189" font-size="15" font-weight="400" text-anchor="start">Loomline</text>
+<rect x="385" y="177" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="177" width="125.50" height="12" fill="#5080aa"/>
+<text x="673" y="189" font-size="14" font-weight="400" text-anchor="end">145.93</text>
+<rect x="708" y="177" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="177" width="170.06" height="12" fill="#5080aa"/>
+<text x="996" y="189" font-size="14" font-weight="400" text-anchor="end">94.92</text>
+<text x="203" y="215" font-size="15" font-weight="650" text-anchor="start">Ridge v2.1</text>
+<rect x="385" y="203" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="203" width="124.04" height="12" fill="#08766f"/>
+<text x="673" y="215" font-size="14" font-weight="600" text-anchor="end">144.24</text>
+<rect x="708" y="203" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="203" width="181.31" height="12" fill="#08766f"/>
+<text x="996" y="215" font-size="14" font-weight="600" text-anchor="end">101.20</text>
+<text x="203" y="241" font-size="15" font-weight="650" text-anchor="start">Repair</text>
+<rect x="385" y="229" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="229" width="142.84" height="12" fill="#b35027"/>
+<text x="673" y="241" font-size="14" font-weight="600" text-anchor="end">166.09</text>
+<rect x="708" y="229" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="229" width="91.49" height="12" fill="#b35027"/>
+<text x="996" y="241" font-size="14" font-weight="600" text-anchor="end">51.07</text>
+<path d="M20 262H1010" stroke="#b9c9c8"/>
+<text x="20" y="293" font-size="18" font-weight="700" text-anchor="start">S5   256³</text>
+<text x="20" y="318" font-size="15" font-weight="400" text-anchor="start">Cross scroll</text>
+<text x="20" y="341" font-size="14" font-weight="400" text-anchor="start">3 cubes</text>
+<text x="203" y="288" font-size="15" font-weight="400" text-anchor="start">Components</text>
+<rect x="385" y="276" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="276" width="139.35" height="12" fill="#788895"/>
+<text x="673" y="288" font-size="14" font-weight="400" text-anchor="end">162.03</text>
+<rect x="708" y="276" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="276" width="87.55" height="12" fill="#788895"/>
+<text x="996" y="288" font-size="14" font-weight="400" text-anchor="end">48.86</text>
+<text x="203" y="314" font-size="15" font-weight="400" text-anchor="start">Villa with CT</text>
+<rect x="385" y="302" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="302" width="12.40" height="12" fill="#95669c"/>
+<text x="673" y="314" font-size="14" font-weight="400" text-anchor="end">14.42</text>
+<rect x="708" y="302" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="302" width="24.43" height="12" fill="#95669c"/>
+<text x="996" y="314" font-size="14" font-weight="400" text-anchor="end">13.63</text>
+<text x="203" y="340" font-size="15" font-weight="400" text-anchor="start">Loomline</text>
+<rect x="385" y="328" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="328" width="128.66" height="12" fill="#5080aa"/>
+<text x="673" y="340" font-size="14" font-weight="400" text-anchor="end">149.60</text>
+<rect x="708" y="328" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="328" width="199.54" height="12" fill="#5080aa"/>
+<text x="996" y="340" font-size="14" font-weight="400" text-anchor="end">111.37</text>
+<text x="203" y="366" font-size="15" font-weight="650" text-anchor="start">Ridge v2.1</text>
+<rect x="385" y="354" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="354" width="119.11" height="12" fill="#08766f"/>
+<text x="673" y="366" font-size="14" font-weight="600" text-anchor="end">138.50</text>
+<rect x="708" y="354" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="354" width="195.07" height="12" fill="#08766f"/>
+<text x="996" y="366" font-size="14" font-weight="600" text-anchor="end">108.88</text>
+<text x="203" y="392" font-size="15" font-weight="650" text-anchor="start">Repair</text>
+<rect x="385" y="380" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="380" width="140.34" height="12" fill="#b35027"/>
+<text x="673" y="392" font-size="14" font-weight="600" text-anchor="end">163.18</text>
+<rect x="708" y="380" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="380" width="97.97" height="12" fill="#b35027"/>
+<text x="996" y="392" font-size="14" font-weight="600" text-anchor="end">54.68</text>
+<path d="M20 413H1010" stroke="#b9c9c8"/>
+<text x="20" y="444" font-size="18" font-weight="700" text-anchor="start">S5   256³</text>
+<text x="20" y="469" font-size="15" font-weight="400" text-anchor="start">Held out</text>
+<text x="20" y="492" font-size="14" font-weight="400" text-anchor="start">2 cubes</text>
+<text x="203" y="439" font-size="15" font-weight="400" text-anchor="start">Components</text>
+<rect x="385" y="427" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="427" width="40.70" height="12" fill="#788895"/>
+<text x="673" y="439" font-size="14" font-weight="400" text-anchor="end">47.33</text>
+<rect x="708" y="427" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="427" width="7.61" height="12" fill="#788895"/>
+<text x="996" y="439" font-size="14" font-weight="400" text-anchor="end">4.24</text>
+<text x="203" y="465" font-size="15" font-weight="400" text-anchor="start">Villa with CT</text>
+<rect x="385" y="453" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="453" width="12.43" height="12" fill="#95669c"/>
+<text x="673" y="465" font-size="14" font-weight="400" text-anchor="end">14.46</text>
+<rect x="708" y="453" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="453" width="19.06" height="12" fill="#95669c"/>
+<text x="996" y="465" font-size="14" font-weight="400" text-anchor="end">10.64</text>
+<text x="203" y="491" font-size="15" font-weight="400" text-anchor="start">Loomline</text>
+<rect x="385" y="479" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="479" width="29.53" height="12" fill="#5080aa"/>
+<text x="673" y="491" font-size="14" font-weight="400" text-anchor="end">34.34</text>
+<rect x="708" y="479" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="479" width="19.87" height="12" fill="#5080aa"/>
+<text x="996" y="491" font-size="14" font-weight="400" text-anchor="end">11.09</text>
+<text x="203" y="517" font-size="15" font-weight="650" text-anchor="start">Ridge v2.1</text>
+<rect x="385" y="505" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="505" width="24.14" height="12" fill="#08766f"/>
+<text x="673" y="517" font-size="14" font-weight="600" text-anchor="end">28.07</text>
+<rect x="708" y="505" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="505" width="23.71" height="12" fill="#08766f"/>
+<text x="996" y="517" font-size="14" font-weight="600" text-anchor="end">13.24</text>
+<text x="203" y="543" font-size="15" font-weight="650" text-anchor="start">Repair</text>
+<rect x="385" y="531" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="531" width="39.31" height="12" fill="#b35027"/>
+<text x="673" y="543" font-size="14" font-weight="600" text-anchor="end">45.72</text>
+<rect x="708" y="531" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="531" width="11.87" height="12" fill="#b35027"/>
+<text x="996" y="543" font-size="14" font-weight="600" text-anchor="end">6.62</text>
+<path d="M20 564H1010" stroke="#b9c9c8"/>
+<text x="20" y="595" font-size="18" font-weight="700" text-anchor="start">S5   512³</text>
+<text x="20" y="620" font-size="15" font-weight="400" text-anchor="start">Cross scroll</text>
+<text x="20" y="643" font-size="14" font-weight="400" text-anchor="start">3 cubes</text>
+<text x="203" y="590" font-size="15" font-weight="400" text-anchor="start">Components</text>
+<rect x="385" y="578" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="578" width="200.15" height="12" fill="#788895"/>
+<text x="673" y="590" font-size="14" font-weight="400" text-anchor="end">232.74</text>
+<rect x="708" y="578" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="578" width="21.75" height="12" fill="#788895"/>
+<text x="996" y="590" font-size="14" font-weight="400" text-anchor="end">12.14</text>
+<text x="203" y="616" font-size="15" font-weight="400" text-anchor="start">Villa with CT</text>
+<rect x="385" y="604" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="604" width="13.75" height="12" fill="#95669c"/>
+<text x="673" y="616" font-size="14" font-weight="400" text-anchor="end">15.99</text>
+<rect x="708" y="604" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="604" width="24.18" height="12" fill="#95669c"/>
+<text x="996" y="616" font-size="14" font-weight="400" text-anchor="end">13.50</text>
+<text x="203" y="642" font-size="15" font-weight="400" text-anchor="start">Loomline</text>
+<rect x="385" y="630" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="630" width="162.61" height="12" fill="#5080aa"/>
+<text x="673" y="642" font-size="14" font-weight="400" text-anchor="end">189.08</text>
+<rect x="708" y="630" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="630" width="165.68" height="12" fill="#5080aa"/>
+<text x="996" y="642" font-size="14" font-weight="400" text-anchor="end">92.47</text>
+<text x="203" y="668" font-size="15" font-weight="650" text-anchor="start">Ridge v2.1</text>
+<rect x="385" y="656" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="656" width="157.87" height="12" fill="#08766f"/>
+<text x="673" y="668" font-size="14" font-weight="600" text-anchor="end">183.57</text>
+<rect x="708" y="656" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="656" width="184.31" height="12" fill="#08766f"/>
+<text x="996" y="668" font-size="14" font-weight="600" text-anchor="end">102.87</text>
+<text x="203" y="694" font-size="15" font-weight="650" text-anchor="start">Repair</text>
+<rect x="385" y="682" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="682" width="204.40" height="12" fill="#b35027"/>
+<text x="673" y="694" font-size="14" font-weight="600" text-anchor="end">237.67</text>
+<rect x="708" y="682" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="682" width="24.64" height="12" fill="#b35027"/>
+<text x="996" y="694" font-size="14" font-weight="600" text-anchor="end">13.75</text>
+<path d="M20 715H1010" stroke="#b9c9c8"/>
+<text x="20" y="746" font-size="18" font-weight="700" text-anchor="start">S3   512³</text>
+<text x="20" y="771" font-size="15" font-weight="400" text-anchor="start">Held out</text>
+<text x="20" y="794" font-size="14" font-weight="400" text-anchor="start">8 cubes</text>
+<text x="203" y="741" font-size="15" font-weight="400" text-anchor="start">Components</text>
+<rect x="385" y="729" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="729" width="170.83" height="12" fill="#788895"/>
+<text x="673" y="741" font-size="14" font-weight="400" text-anchor="end">198.64</text>
+<rect x="708" y="729" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="729" width="27.57" height="12" fill="#788895"/>
+<text x="996" y="741" font-size="14" font-weight="400" text-anchor="end">15.39</text>
+<text x="203" y="767" font-size="15" font-weight="400" text-anchor="start">Villa with CT</text>
+<rect x="385" y="755" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="755" width="34.88" height="12" fill="#95669c"/>
+<text x="673" y="767" font-size="14" font-weight="400" text-anchor="end">40.56</text>
+<rect x="708" y="755" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="755" width="61.21" height="12" fill="#95669c"/>
+<text x="996" y="767" font-size="14" font-weight="400" text-anchor="end">34.16</text>
+<text x="203" y="793" font-size="15" font-weight="400" text-anchor="start">Loomline</text>
+<rect x="385" y="781" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="781" width="124.87" height="12" fill="#5080aa"/>
+<text x="673" y="793" font-size="14" font-weight="400" text-anchor="end">145.20</text>
+<rect x="708" y="781" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="781" width="113.88" height="12" fill="#5080aa"/>
+<text x="996" y="793" font-size="14" font-weight="400" text-anchor="end">63.56</text>
+<text x="203" y="819" font-size="15" font-weight="650" text-anchor="start">Ridge v2.1</text>
+<rect x="385" y="807" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="807" width="104.69" height="12" fill="#08766f"/>
+<text x="673" y="819" font-size="14" font-weight="600" text-anchor="end">121.73</text>
+<rect x="708" y="807" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="807" width="123.24" height="12" fill="#08766f"/>
+<text x="996" y="819" font-size="14" font-weight="600" text-anchor="end">68.78</text>
+<text x="203" y="845" font-size="15" font-weight="650" text-anchor="start">Repair</text>
+<rect x="385" y="833" width="215" height="12" fill="#e3e8e5"/>
+<rect x="385" y="833" width="174.00" height="12" fill="#b35027"/>
+<text x="673" y="845" font-size="14" font-weight="600" text-anchor="end">202.32</text>
+<rect x="708" y="833" width="215" height="12" fill="#e3e8e5"/>
+<rect x="708" y="833" width="34.09" height="12" fill="#b35027"/>
+<text x="996" y="845" font-size="14" font-weight="600" text-anchor="end">19.03</text>
+<text x="20" y="890" font-size="15" font-weight="400" text-anchor="start">Scales start at zero and end at 250 (raw) or 120 (penalized). Compare methods within each group.</text>
+<text x="20" y="916" font-size="15" font-weight="400" text-anchor="start">Villa uses scan context. Repair adds inferred voxels. The other three methods label the unchanged mask.</text>
+</g></svg>
