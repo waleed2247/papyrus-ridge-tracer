@@ -13,6 +13,8 @@ The section is at Z = 4264.5. The values below refer to the advancing portion of
 
 A disagreement tells us that a reconstructed path and a surface separate. Either could be wrong. The absence of a path at the location of interest gives us **no evidence of safety**.
 
+[Follow-up on all 28 extensions](coverage/README.md) · The pictured failure had the highest local fiber coverage. Selecting small, poorly supported squares within each patch was more useful than ranking whole patches by coverage.
+
 ## How much support was there?
 
 | Fiber grid origin | Link chain ends | Candidate paths | Cross nominal edge | Eligible |

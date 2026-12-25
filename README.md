@@ -4,7 +4,7 @@ Grow a small papyrus surface from a checked starting band, trace fibers from a m
 
 ## How far can we trust a growing patch?
 
-[Inspect a failure on PHerc. 139](continuation/README.md) · [Reproduce the tests](continuation/RUN.md) · [Score a TIFXYZ extension](continuation/RUN.md#exchange-one-prediction)
+[Inspect a failure on PHerc. 139](continuation/README.md) · [Map fiber support on 28 extensions](continuation/fibers/coverage/README.md) · [Reproduce the tests](continuation/RUN.md) · [Score a TIFXYZ extension](continuation/RUN.md#exchange-one-prediction)
 
 ![The same CT slice before and after overlaying the gold prediction and teal reference. The prediction gradually leaves the reference.](continuation/plate.png)
 
