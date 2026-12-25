@@ -30,6 +30,8 @@ The cutter's two refusals count as stops. The winding check stopped both gradual
 
 The combined rule sends 24 of 28 patches for review. All 14 double stops were longer extensions, and every longer extension failed anyway. All four false alarms came from the nine shortest trials. After retaining one trial per distinct proposal as in the [coverage audit](fibers/coverage/README.md), the combined queue contains 18 failures and two successes among 24 trials. The [breakdown](winding_overlap.csv) is descriptive. Four passes from both checks are too few to establish safety.
 
+[Can fibers reduce the review queue?](fibers/coverage/rescue/README.md) A rule that removed all four false alarms also missed failures when we changed the surface between sampled vertices. The follow-up includes 39 alternative CT fits and a review queue that keeps every alert.
+
 ### Recheck the public results
 
 This check reproduces the join and totals from published rows. It does not rerun lattice-unroll. From this directory, with a fresh output location in `WORK`, run

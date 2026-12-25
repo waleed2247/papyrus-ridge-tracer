@@ -8,6 +8,8 @@ Download the raw [viewer.html](viewer.html) file from GitHub and open it locally
 
 ![Five squares selected from the fiber map of w059 L0, shown again at matching indices on the benchmark disagreement map. Two of the squares overlap the main cluster of flagged sites.](w059.png)
 
+[Follow-up with OneSheet’s winding check](rescue/README.md) · An apparently perfect result on the 28 trials broke under small displacements. The grouped queue preserves all alerts.
+
 ## Two questions about the same patch
 
 On the 1.9 mm w059 L0 example, 651 of 1,600 requested sites (40.7%) were close to a local fiber trace. Only 197 (12.3%) were close to a trace that also reached back into the approved starting strip. Weighting by predicted triangle area instead gives 40.1% and 11.5% of the available 3.43 mm². A local fiber can lie on an adjacent layer, so even dense support can accompany drift.
