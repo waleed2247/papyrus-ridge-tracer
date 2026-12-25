@@ -2,7 +2,17 @@
 
 Grow a small papyrus surface from a checked starting band, trace fibers from a mask and choose paths for inspection. Everything runs on CPU.
 
-## Can the surface stay on the intended sheet?
+## How far can we trust a growing patch?
+
+[Inspect a failure on PHerc. 139](continuation/README.md) · [Reproduce the tests](continuation/RUN.md) · [Score a TIFXYZ extension](continuation/RUN.md#exchange-one-prediction)
+
+![The same CT slice before and after overlaying the gold prediction and teal reference. The prediction gradually leaves the reference.](continuation/plate.png)
+
+Our oblique CT tracker lost to the published GrowPatch result on 24 of 28 matched extensions. It scored **55.80 against 81.82**, with 20 failures against seven. In the example above, OneSheet retained 100% of eligible quads even though the extension drifted. Retention and distance from a reference answer different questions.
+
+[Five continuous 15.2 mm runs](continuation/README.md#how-the-same-five-continuous-patches-deteriorate) show how the failure develops. We also measured agreement with a [second reconstruction](continuation/TURNS.md), including ambiguous and missing positions. We have no independent operator trial or physical confirmation of which sheet each prediction follows.
+
+## Can the starting band improve short extensions?
 
 We tested four CT trackers on a small part of a known surface. Each predicts the end of a 24-row band from its first row. The one that comes closest gets the next 200 rows. This uses the starting band and CT alone. It requires no trained weights or fiber mask.
 
@@ -12,6 +22,8 @@ We tested four CT trackers on a small part of a known surface. Each predicts the
 | Scroll 3 | 201 | 14.60% → 12.64% | 12.55 → 11.63 |
 
 Both measures improved on all eight cubes with eligible patches. The hit count improved in 192 individual extensions, tied in 52 and worsened in 54. A hit requires a competing mesh within seven voxels and at least two closer than the intended surface, scored where the competing layers are separable. The comparator is our own narrow regression tracker. These are local mesh comparisons on previously examined data. Physical sheet identity, production performance and readable area remain unverified.
+
+A [stricter selection rule](strips/CHOICE_GUARD.md) reduced the 54 regressions to 19, sacrificed 95 improvements and retained the worst failure. We kept the original selection rule. Always inspect the alternatives before using a patch.
 
 [How selection works](strips/CHOICE.md) · [All four methods and failures by cube](strips/CHOICE_RESULTS.md) · [Run on your patch](strips/EXTEND.md)
 
@@ -33,11 +45,13 @@ python strips/check_demo.py ../s5-patch --cache ../patch-data
 
 On the [97 Scroll 5 extensions](strips/PATCHES.md), adding refined fiber offsets to the original tracker lowered competitor hits from 42.29% to 39.19%. Continuing the starting tangent at the same cue locations gave 38.38%. With the [wide principal-direction tracker](strips/WIDE_RESULTS.md) the corresponding rates were 22.69%, 21.83% and 21.00%. [Scroll 3](strips/TRANSFER.md) showed little additional benefit. We keep the fiber cues optional. [Short strip trials](strips/STRIPS.md) and [synthetic tests](SHEETS.md) document introduced jumps as well as corrections.
 
+We also tested [returning to CT when the two fits disagree](strips/WARNING.md). With wide CT this avoided 21 regressions, missed ten and gave up 33 improvements. We recommend reviewing the conflicting fits together.
+
 ## Find a short fiber to review
 
-On 15 cubes outside development, searching shorter parts of a predicted fiber raised strict annotation matches from **227 to 335 of 735** at up to 50 suggestions per cube. Every cube improved. Average span fell from 116.0 to 52.8 voxels and the total span of strict hits fell. Keep whole paths for longer continuations.
+On 15 cubes outside development, searching shorter parts of a predicted fiber raised strict annotation matches from **227 to 335 of 735** at up to 50 suggestions per cube. Every cube improved. Average span fell from 116.0 to 52.8 voxels and the summed arc length of strict hits fell from 22,738 to 18,255 voxels. Keep whole paths for longer continuations.
 
-On two difficult Scroll 5 cubes, the original 7 strict matches in 85 slots rose to 15 with short windows and 20 with a third detection axis. On three larger Scroll 5 cubes the corresponding counts were 13, 27 and 24 in 150. Native detection remains the default.
+On two difficult Scroll 5 cubes, the original 7 strict matches in 85 slots rose to 15 with short windows and 20 with a third detection axis. On three larger Scroll 5 cubes the corresponding counts were 13, 27 and 24 in 150. On those larger cubes the summed arc of passing paths fell from 1,720 to 1,458 voxels with shorter windows and to 1,303 with three axes. Native detection remains the default. See the [distributions, matched controls and per-path data](review/LENGTHS.md). Summed length can include overlaps.
 
 [Run on your own crop](review/LOCAL_WINDOWS.md) · [Length controls](review/WINDOWS.md) · [Scroll 5 diagnosis](review/SCROLL5.md) · [Three-axis comparison](AXIS_WINDOWS.md)
 
@@ -172,6 +186,6 @@ The example origin is specific to the named cube above. The group stores `labels
 
 ## Attribution and scope
 
-Waleed ([@waleed2247](https://github.com/waleed2247)), with AI-assisted development, evaluation and documentation. [MIT license](LICENSE). Thanks to Vesuvius Challenge, Villa and the annotators, the authors of fiber_hz_vt, ScrollGT and Loomline. The MIT license covers software and original documentation. The CT-derived figures and fitted review coefficients are covered separately under [CC BY-NC 4.0 with source credits](CT_DATA.md). Data for Scrolls 1 and 3 were obtained from EduceLab-Scrolls, © EduceLab/The University of Kentucky. Scroll 5 uses G. Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. No raw volumes, original masks or reference skeleton files are bundled.
+Waleed ([@waleed2247](https://github.com/waleed2247)), with AI-assisted development, evaluation and documentation. [MIT license](LICENSE). Thanks to Vesuvius Challenge, Villa and the annotators, the authors of fiber_hz_vt, ScrollGT and Loomline. The MIT license covers software and original documentation. The CT-derived figures and fitted review coefficients are covered separately under [CC BY-NC 4.0 with source credits](CT_DATA.md). Data for Scrolls 1 and 3 were obtained from EduceLab-Scrolls, © EduceLab/The University of Kentucky. Scroll 5 uses G. Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. PHerc. 139 [credits and licensing](continuation/FIGURES.md) cover the additional CT views. No raw volumes, original masks or reference skeleton files are bundled.
 
 This is a local evaluation on a public benchmark. Six annotated cubes informed method selection. Other benchmark results were known before the current implementations. The original two-cube target failed. See [exposure and version history](METHOD.md) before interpreting any result as generalization.

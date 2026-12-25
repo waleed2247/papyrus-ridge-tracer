@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="1100" viewBox="0 0 1340 1100">
+<title>Scroll 5 path lengths and strict matches</title>
+<desc>Each line shows the tenth to ninetieth percentile. The central box marks the interquartile range, with a median bar. Tables report passing paths and summed arc length of passes.</desc>
+<rect width="1340" height="1100" fill="#ffffff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif">
+<text x="32.00" y="47" fill="#112f40" font-weight="700" font-size="32" text-anchor="start">How long are the Scroll 5 suggestions?</text>
+<text x="32.00" y="82" fill="#496273" font-weight="400" font-size="17" text-anchor="start">Subvoxel geometry in voxels, logarithmic scales. Bars show the middle 50%, lines the middle 80%, ticks the median.</text>
+<text x="32.00" y="117" fill="#112f40" font-weight="700" font-size="17" text-anchor="start">Detector and path</text>
+<text x="404.00" y="117" fill="#112f40" font-weight="700" font-size="17" text-anchor="middle">Endpoint span</text>
+<text x="807.00" y="117" fill="#112f40" font-weight="700" font-size="17" text-anchor="middle">Polyline arc</text>
+<text x="1094.00" y="117" fill="#112f40" font-weight="700" font-size="17" text-anchor="end">Strict hits</text>
+<text x="1300.00" y="117" fill="#112f40" font-weight="700" font-size="17" text-anchor="end">Arc of hits</text>
+<line x1="30.00" x2="1308.00" y1="130" y2="130" stroke="#112f40" stroke-width="2.0"/>
+<rect x="30.00" y="143" width="1278.00" height="34" fill="#edf3f5"/>
+<text x="42.00" y="166" fill="#112f40" font-weight="700" font-size="17" text-anchor="start">256³ held out   ·   2 cubes     /     Up to 10 per cube</text>
+<line x1="258.85" x2="258.85" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="258.85" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="308.32" x2="308.32" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="308.32" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="343.41" x2="343.41" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="343.41" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="392.88" x2="392.88" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="392.88" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="455.20" x2="455.20" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="455.20" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="512.54" x2="512.54" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="512.54" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="562.00" x2="562.00" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="562.00" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<line x1="661.85" x2="661.85" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="661.85" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="711.32" x2="711.32" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="711.32" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="746.41" x2="746.41" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="746.41" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="795.88" x2="795.88" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="795.88" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="858.20" x2="858.20" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="858.20" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="915.54" x2="915.54" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="915.54" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="965.00" x2="965.00" y1="207" y2="351" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="965.00" y="199" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<text x="42.00" y="231" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Native whole</text>
+<line x1="265.55" x2="376.48" y1="225" y2="225" stroke="#315da5" stroke-width="2.5"/>
+<line x1="265.55" x2="265.55" y1="221" y2="229" stroke="#315da5" stroke-width="2"/>
+<line x1="376.48" x2="376.48" y1="221" y2="229" stroke="#315da5" stroke-width="2"/>
+<rect x="272.25" y="218" width="63.92" height="14" fill="#315da5"/>
+<line x1="297.43" x2="297.43" y1="215" y2="235" stroke="#112f40" stroke-width="2.5"/>
+<line x1="676.24" x2="783.42" y1="225" y2="225" stroke="#315da5" stroke-width="2.5"/>
+<line x1="676.24" x2="676.24" y1="221" y2="229" stroke="#315da5" stroke-width="2"/>
+<line x1="783.42" x2="783.42" y1="221" y2="229" stroke="#315da5" stroke-width="2"/>
+<rect x="680.52" y="218" width="63.42" height="14" fill="#315da5"/>
+<line x1="705.57" x2="705.57" y1="215" y2="235" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="231" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">4 / 20</text>
+<text x="1300.00" y="231" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">262</text>
+<text x="42.00" y="267" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Native scan</text>
+<line x1="260.91" x2="272.99" y1="261" y2="261" stroke="#007567" stroke-width="2.5"/>
+<line x1="260.91" x2="260.91" y1="257" y2="265" stroke="#007567" stroke-width="2"/>
+<line x1="272.99" x2="272.99" y1="257" y2="265" stroke="#007567" stroke-width="2"/>
+<rect x="261.94" y="254" width="5.60" height="14" fill="#007567"/>
+<line x1="264.86" x2="264.86" y1="251" y2="271" stroke="#112f40" stroke-width="2.5"/>
+<line x1="666.22" x2="677.47" y1="261" y2="261" stroke="#007567" stroke-width="2.5"/>
+<line x1="666.22" x2="666.22" y1="257" y2="265" stroke="#007567" stroke-width="2"/>
+<line x1="677.47" x2="677.47" y1="257" y2="265" stroke="#007567" stroke-width="2"/>
+<rect x="668.53" y="254" width="5.99" height="14" fill="#007567"/>
+<line x1="670.80" x2="670.80" y1="251" y2="271" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="267" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">7 / 20</text>
+<text x="1300.00" y="267" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">377</text>
+<text x="42.00" y="303" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Three-axis whole</text>
+<line x1="265.92" x2="361.93" y1="297" y2="297" stroke="#315da5" stroke-width="2.5"/>
+<line x1="265.92" x2="265.92" y1="293" y2="301" stroke="#315da5" stroke-width="2"/>
+<line x1="361.93" x2="361.93" y1="293" y2="301" stroke="#315da5" stroke-width="2"/>
+<rect x="268.72" y="290" width="69.57" height="14" fill="#315da5"/>
+<line x1="288.04" x2="288.04" y1="287" y2="307" stroke="#112f40" stroke-width="2.5"/>
+<line x1="672.46" x2="769.75" y1="297" y2="297" stroke="#315da5" stroke-width="2.5"/>
+<line x1="672.46" x2="672.46" y1="293" y2="301" stroke="#315da5" stroke-width="2"/>
+<line x1="769.75" x2="769.75" y1="293" y2="301" stroke="#315da5" stroke-width="2"/>
+<rect x="677.11" y="290" width="70.15" height="14" fill="#315da5"/>
+<line x1="692.72" x2="692.72" y1="287" y2="307" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="303" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">5 / 20</text>
+<text x="1300.00" y="303" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">301</text>
+<text x="42.00" y="339" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Three-axis scan</text>
+<line x1="260.69" x2="270.60" y1="333" y2="333" stroke="#007567" stroke-width="2.5"/>
+<line x1="260.69" x2="260.69" y1="329" y2="337" stroke="#007567" stroke-width="2"/>
+<line x1="270.60" x2="270.60" y1="329" y2="337" stroke="#007567" stroke-width="2"/>
+<rect x="262.99" y="326" width="4.26" height="14" fill="#007567"/>
+<line x1="265.01" x2="265.01" y1="323" y2="343" stroke="#112f40" stroke-width="2.5"/>
+<line x1="666.23" x2="676.86" y1="333" y2="333" stroke="#007567" stroke-width="2.5"/>
+<line x1="666.23" x2="666.23" y1="329" y2="337" stroke="#007567" stroke-width="2"/>
+<line x1="676.86" x2="676.86" y1="329" y2="337" stroke="#007567" stroke-width="2"/>
+<rect x="668.18" y="326" width="5.46" height="14" fill="#007567"/>
+<line x1="671.44" x2="671.44" y1="323" y2="343" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="339" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">7 / 20</text>
+<text x="1300.00" y="339" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">374</text>
+<rect x="30.00" y="368" width="1278.00" height="34" fill="#edf3f5"/>
+<text x="42.00" y="391" fill="#112f40" font-weight="700" font-size="17" text-anchor="start">256³ held out   ·   2 cubes     /     Up to 50 per cube</text>
+<line x1="258.85" x2="258.85" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="258.85" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="308.32" x2="308.32" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="308.32" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="343.41" x2="343.41" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="343.41" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="392.88" x2="392.88" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="392.88" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="455.20" x2="455.20" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="455.20" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="512.54" x2="512.54" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="512.54" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="562.00" x2="562.00" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="562.00" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<line x1="661.85" x2="661.85" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="661.85" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="711.32" x2="711.32" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="711.32" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="746.41" x2="746.41" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="746.41" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="795.88" x2="795.88" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="795.88" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="858.20" x2="858.20" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="858.20" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="915.54" x2="915.54" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="915.54" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="965.00" x2="965.00" y1="432" y2="576" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="965.00" y="424" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<text x="42.00" y="456" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Native whole</text>
+<line x1="264.65" x2="345.05" y1="450" y2="450" stroke="#315da5" stroke-width="2.5"/>
+<line x1="264.65" x2="264.65" y1="446" y2="454" stroke="#315da5" stroke-width="2"/>
+<line x1="345.05" x2="345.05" y1="446" y2="454" stroke="#315da5" stroke-width="2"/>
+<rect x="273.58" y="443" width="50.79" height="14" fill="#315da5"/>
+<line x1="294.26" x2="294.26" y1="440" y2="460" stroke="#112f40" stroke-width="2.5"/>
+<line x1="671.65" x2="755.77" y1="450" y2="450" stroke="#315da5" stroke-width="2.5"/>
+<line x1="671.65" x2="671.65" y1="446" y2="454" stroke="#315da5" stroke-width="2"/>
+<line x1="755.77" x2="755.77" y1="446" y2="454" stroke="#315da5" stroke-width="2"/>
+<rect x="680.60" y="443" width="53.42" height="14" fill="#315da5"/>
+<line x1="703.85" x2="703.85" y1="440" y2="460" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="456" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">7 / 85</text>
+<text x="1300.00" y="456" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">466</text>
+<text x="42.00" y="492" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Native scan</text>
+<line x1="259.63" x2="270.94" y1="486" y2="486" stroke="#007567" stroke-width="2.5"/>
+<line x1="259.63" x2="259.63" y1="482" y2="490" stroke="#007567" stroke-width="2"/>
+<line x1="270.94" x2="270.94" y1="482" y2="490" stroke="#007567" stroke-width="2"/>
+<rect x="260.64" y="479" width="5.72" height="14" fill="#007567"/>
+<line x1="262.83" x2="262.83" y1="476" y2="496" stroke="#112f40" stroke-width="2.5"/>
+<line x1="665.04" x2="680.10" y1="486" y2="486" stroke="#007567" stroke-width="2.5"/>
+<line x1="665.04" x2="665.04" y1="482" y2="490" stroke="#007567" stroke-width="2"/>
+<line x1="680.10" x2="680.10" y1="482" y2="490" stroke="#007567" stroke-width="2"/>
+<rect x="667.06" y="479" width="8.36" height="14" fill="#007567"/>
+<line x1="669.38" x2="669.38" y1="476" y2="496" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="492" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">15 / 85</text>
+<text x="1300.00" y="492" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">810</text>
+<text x="42.00" y="528" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Three-axis whole</text>
+<line x1="265.96" x2="348.08" y1="522" y2="522" stroke="#315da5" stroke-width="2.5"/>
+<line x1="265.96" x2="265.96" y1="518" y2="526" stroke="#315da5" stroke-width="2"/>
+<line x1="348.08" x2="348.08" y1="518" y2="526" stroke="#315da5" stroke-width="2"/>
+<rect x="272.82" y="515" width="50.70" height="14" fill="#315da5"/>
+<line x1="288.39" x2="288.39" y1="512" y2="532" stroke="#112f40" stroke-width="2.5"/>
+<line x1="671.94" x2="758.28" y1="522" y2="522" stroke="#315da5" stroke-width="2.5"/>
+<line x1="671.94" x2="671.94" y1="518" y2="526" stroke="#315da5" stroke-width="2"/>
+<line x1="758.28" x2="758.28" y1="518" y2="526" stroke="#315da5" stroke-width="2"/>
+<rect x="680.60" y="515" width="52.13" height="14" fill="#315da5"/>
+<line x1="700.34" x2="700.34" y1="512" y2="532" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="528" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">11 / 99</text>
+<text x="1300.00" y="528" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">699</text>
+<text x="42.00" y="564" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Three-axis scan</text>
+<line x1="259.47" x2="269.94" y1="558" y2="558" stroke="#007567" stroke-width="2.5"/>
+<line x1="259.47" x2="259.47" y1="554" y2="562" stroke="#007567" stroke-width="2"/>
+<line x1="269.94" x2="269.94" y1="554" y2="562" stroke="#007567" stroke-width="2"/>
+<rect x="260.78" y="551" width="6.07" height="14" fill="#007567"/>
+<line x1="263.65" x2="263.65" y1="548" y2="568" stroke="#112f40" stroke-width="2.5"/>
+<line x1="665.41" x2="678.39" y1="558" y2="558" stroke="#007567" stroke-width="2.5"/>
+<line x1="665.41" x2="665.41" y1="554" y2="562" stroke="#007567" stroke-width="2"/>
+<line x1="678.39" x2="678.39" y1="554" y2="562" stroke="#007567" stroke-width="2"/>
+<rect x="667.26" y="551" width="6.50" height="14" fill="#007567"/>
+<line x1="670.18" x2="670.18" y1="548" y2="568" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="564" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">21 / 99</text>
+<text x="1300.00" y="564" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">1,124</text>
+<rect x="30.00" y="593" width="1278.00" height="34" fill="#edf3f5"/>
+<text x="42.00" y="616" fill="#112f40" font-weight="700" font-size="17" text-anchor="start">512³ cross-scroll   ·   3 cubes     /     Up to 10 per cube</text>
+<line x1="258.85" x2="258.85" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="258.85" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="308.32" x2="308.32" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="308.32" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="343.41" x2="343.41" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="343.41" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="392.88" x2="392.88" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="392.88" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="455.20" x2="455.20" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="455.20" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="512.54" x2="512.54" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="512.54" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="562.00" x2="562.00" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="562.00" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<line x1="661.85" x2="661.85" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="661.85" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="711.32" x2="711.32" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="711.32" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="746.41" x2="746.41" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="746.41" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="795.88" x2="795.88" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="795.88" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="858.20" x2="858.20" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="858.20" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="915.54" x2="915.54" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="915.54" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="965.00" x2="965.00" y1="657" y2="801" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="965.00" y="649" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<text x="42.00" y="681" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Native whole</text>
+<line x1="281.77" x2="467.23" y1="675" y2="675" stroke="#315da5" stroke-width="2.5"/>
+<line x1="281.77" x2="281.77" y1="671" y2="679" stroke="#315da5" stroke-width="2"/>
+<line x1="467.23" x2="467.23" y1="671" y2="679" stroke="#315da5" stroke-width="2"/>
+<rect x="304.15" y="668" width="93.00" height="14" fill="#315da5"/>
+<line x1="342.40" x2="342.40" y1="665" y2="685" stroke="#112f40" stroke-width="2.5"/>
+<line x1="688.75" x2="873.24" y1="675" y2="675" stroke="#315da5" stroke-width="2.5"/>
+<line x1="688.75" x2="688.75" y1="671" y2="679" stroke="#315da5" stroke-width="2"/>
+<line x1="873.24" x2="873.24" y1="671" y2="679" stroke="#315da5" stroke-width="2"/>
+<rect x="709.97" y="668" width="96.75" height="14" fill="#315da5"/>
+<line x1="751.50" x2="751.50" y1="665" y2="685" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="681" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">4 / 30</text>
+<text x="1300.00" y="681" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">324</text>
+<text x="42.00" y="717" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Native scan</text>
+<line x1="259.80" x2="271.66" y1="711" y2="711" stroke="#007567" stroke-width="2.5"/>
+<line x1="259.80" x2="259.80" y1="707" y2="715" stroke="#007567" stroke-width="2"/>
+<line x1="271.66" x2="271.66" y1="707" y2="715" stroke="#007567" stroke-width="2"/>
+<rect x="261.14" y="704" width="7.57" height="14" fill="#007567"/>
+<line x1="264.68" x2="264.68" y1="701" y2="721" stroke="#112f40" stroke-width="2.5"/>
+<line x1="664.38" x2="678.21" y1="711" y2="711" stroke="#007567" stroke-width="2.5"/>
+<line x1="664.38" x2="664.38" y1="707" y2="715" stroke="#007567" stroke-width="2"/>
+<line x1="678.21" x2="678.21" y1="707" y2="715" stroke="#007567" stroke-width="2"/>
+<rect x="668.33" y="704" width="7.05" height="14" fill="#007567"/>
+<line x1="671.22" x2="671.22" y1="701" y2="721" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="717" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">3 / 30</text>
+<text x="1300.00" y="717" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">162</text>
+<text x="42.00" y="753" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Three-axis whole</text>
+<line x1="269.21" x2="467.23" y1="747" y2="747" stroke="#315da5" stroke-width="2.5"/>
+<line x1="269.21" x2="269.21" y1="743" y2="751" stroke="#315da5" stroke-width="2"/>
+<line x1="467.23" x2="467.23" y1="743" y2="751" stroke="#315da5" stroke-width="2"/>
+<rect x="292.49" y="740" width="98.83" height="14" fill="#315da5"/>
+<line x1="342.40" x2="342.40" y1="737" y2="757" stroke="#112f40" stroke-width="2.5"/>
+<line x1="677.04" x2="873.24" y1="747" y2="747" stroke="#315da5" stroke-width="2.5"/>
+<line x1="677.04" x2="677.04" y1="743" y2="751" stroke="#315da5" stroke-width="2"/>
+<line x1="873.24" x2="873.24" y1="743" y2="751" stroke="#315da5" stroke-width="2"/>
+<rect x="698.89" y="740" width="99.05" height="14" fill="#315da5"/>
+<line x1="747.93" x2="747.93" y1="737" y2="757" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="753" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">3 / 30</text>
+<text x="1300.00" y="753" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">225</text>
+<text x="42.00" y="789" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Three-axis scan</text>
+<line x1="259.61" x2="271.66" y1="783" y2="783" stroke="#007567" stroke-width="2.5"/>
+<line x1="259.61" x2="259.61" y1="779" y2="787" stroke="#007567" stroke-width="2"/>
+<line x1="271.66" x2="271.66" y1="779" y2="787" stroke="#007567" stroke-width="2"/>
+<rect x="262.46" y="776" width="6.30" height="14" fill="#007567"/>
+<line x1="265.83" x2="265.83" y1="773" y2="793" stroke="#112f40" stroke-width="2.5"/>
+<line x1="664.38" x2="678.21" y1="783" y2="783" stroke="#007567" stroke-width="2.5"/>
+<line x1="664.38" x2="664.38" y1="779" y2="787" stroke="#007567" stroke-width="2"/>
+<line x1="678.21" x2="678.21" y1="779" y2="787" stroke="#007567" stroke-width="2"/>
+<rect x="668.65" y="776" width="6.20" height="14" fill="#007567"/>
+<line x1="671.52" x2="671.52" y1="773" y2="793" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="789" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">3 / 30</text>
+<text x="1300.00" y="789" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">165</text>
+<rect x="30.00" y="818" width="1278.00" height="34" fill="#edf3f5"/>
+<text x="42.00" y="841" fill="#112f40" font-weight="700" font-size="17" text-anchor="start">512³ cross-scroll   ·   3 cubes     /     Up to 50 per cube</text>
+<line x1="258.85" x2="258.85" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="258.85" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="308.32" x2="308.32" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="308.32" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="343.41" x2="343.41" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="343.41" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="392.88" x2="392.88" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="392.88" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="455.20" x2="455.20" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="455.20" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="512.54" x2="512.54" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="512.54" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="562.00" x2="562.00" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="562.00" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<line x1="661.85" x2="661.85" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="661.85" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">50</text>
+<line x1="711.32" x2="711.32" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="711.32" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">75</text>
+<line x1="746.41" x2="746.41" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="746.41" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">100</text>
+<line x1="795.88" x2="795.88" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="795.88" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">150</text>
+<line x1="858.20" x2="858.20" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="858.20" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">250</text>
+<line x1="915.54" x2="915.54" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="915.54" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">400</text>
+<line x1="965.00" x2="965.00" y1="882" y2="1026" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="965.00" y="874" fill="#496273" font-weight="400" font-size="14" text-anchor="middle">600</text>
+<text x="42.00" y="906" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Native whole</text>
+<line x1="275.97" x2="527.24" y1="900" y2="900" stroke="#315da5" stroke-width="2.5"/>
+<line x1="275.97" x2="275.97" y1="896" y2="904" stroke="#315da5" stroke-width="2"/>
+<line x1="527.24" x2="527.24" y1="896" y2="904" stroke="#315da5" stroke-width="2"/>
+<rect x="302.82" y="893" width="122.08" height="14" fill="#315da5"/>
+<line x1="345.25" x2="345.25" y1="890" y2="910" stroke="#112f40" stroke-width="2.5"/>
+<line x1="681.39" x2="940.34" y1="900" y2="900" stroke="#315da5" stroke-width="2.5"/>
+<line x1="681.39" x2="681.39" y1="896" y2="904" stroke="#315da5" stroke-width="2"/>
+<line x1="940.34" x2="940.34" y1="896" y2="904" stroke="#315da5" stroke-width="2"/>
+<rect x="708.77" y="893" width="122.18" height="14" fill="#315da5"/>
+<line x1="753.96" x2="753.96" y1="890" y2="910" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="906" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">13 / 150</text>
+<text x="1300.00" y="906" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">1,720</text>
+<text x="42.00" y="942" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Native scan</text>
+<line x1="260.06" x2="272.95" y1="936" y2="936" stroke="#007567" stroke-width="2.5"/>
+<line x1="260.06" x2="260.06" y1="932" y2="940" stroke="#007567" stroke-width="2"/>
+<line x1="272.95" x2="272.95" y1="932" y2="940" stroke="#007567" stroke-width="2"/>
+<rect x="262.11" y="929" width="7.10" height="14" fill="#007567"/>
+<line x1="265.37" x2="265.37" y1="926" y2="946" stroke="#112f40" stroke-width="2.5"/>
+<line x1="665.15" x2="678.00" y1="936" y2="936" stroke="#007567" stroke-width="2.5"/>
+<line x1="665.15" x2="665.15" y1="932" y2="940" stroke="#007567" stroke-width="2"/>
+<line x1="678.00" x2="678.00" y1="932" y2="940" stroke="#007567" stroke-width="2"/>
+<rect x="667.84" y="929" width="7.31" height="14" fill="#007567"/>
+<line x1="671.22" x2="671.22" y1="926" y2="946" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="942" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">27 / 150</text>
+<text x="1300.00" y="942" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">1,458</text>
+<text x="42.00" y="978" fill="#315da5" font-weight="600" font-size="17" text-anchor="start">Three-axis whole</text>
+<line x1="270.40" x2="513.46" y1="972" y2="972" stroke="#315da5" stroke-width="2.5"/>
+<line x1="270.40" x2="270.40" y1="968" y2="976" stroke="#315da5" stroke-width="2"/>
+<line x1="513.46" x2="513.46" y1="968" y2="976" stroke="#315da5" stroke-width="2"/>
+<rect x="302.16" y="965" width="110.30" height="14" fill="#315da5"/>
+<line x1="345.81" x2="345.81" y1="962" y2="982" stroke="#112f40" stroke-width="2.5"/>
+<line x1="678.55" x2="920.84" y1="972" y2="972" stroke="#315da5" stroke-width="2.5"/>
+<line x1="678.55" x2="678.55" y1="968" y2="976" stroke="#315da5" stroke-width="2"/>
+<line x1="920.84" x2="920.84" y1="968" y2="976" stroke="#315da5" stroke-width="2"/>
+<rect x="708.06" y="965" width="109.71" height="14" fill="#315da5"/>
+<line x1="753.37" x2="753.37" y1="962" y2="982" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="978" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">11 / 150</text>
+<text x="1300.00" y="978" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">1,555</text>
+<text x="42.00" y="1014" fill="#007567" font-weight="600" font-size="17" text-anchor="start">Three-axis scan</text>
+<line x1="260.17" x2="273.46" y1="1008" y2="1008" stroke="#007567" stroke-width="2.5"/>
+<line x1="260.17" x2="260.17" y1="1004" y2="1012" stroke="#007567" stroke-width="2"/>
+<line x1="273.46" x2="273.46" y1="1004" y2="1012" stroke="#007567" stroke-width="2"/>
+<rect x="262.55" y="1001" width="7.23" height="14" fill="#007567"/>
+<line x1="266.20" x2="266.20" y1="998" y2="1018" stroke="#112f40" stroke-width="2.5"/>
+<line x1="665.07" x2="678.91" y1="1008" y2="1008" stroke="#007567" stroke-width="2.5"/>
+<line x1="665.07" x2="665.07" y1="1004" y2="1012" stroke="#007567" stroke-width="2"/>
+<line x1="678.91" x2="678.91" y1="1004" y2="1012" stroke="#007567" stroke-width="2"/>
+<rect x="667.94" y="1001" width="7.76" height="14" fill="#007567"/>
+<line x1="671.81" x2="671.81" y1="998" y2="1018" stroke="#112f40" stroke-width="2.5"/>
+<text x="1094.00" y="1014" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">24 / 150</text>
+<text x="1300.00" y="1014" fill="#112f40" font-weight="600" font-size="17" text-anchor="end">1,303</text>
+<line x1="30.00" x2="1308.00" y1="1044" y2="1044" stroke="#d3dfe3" stroke-width="1.0"/>
+<text x="32.00" y="1078" fill="#496273" font-weight="400" font-size="16" text-anchor="start">At the 50 cap, native supplies 85 and three-axis 99 suggestions on 256³. See the equal-count results before comparing totals.</text>
+</g>
+</svg>

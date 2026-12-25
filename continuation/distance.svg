@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="535" viewBox="0 0 970 535">
+<title>PHerc0139 turn agreement as a function of distance from the approved edge</title>
+<rect width="970" height="535" fill="#fbfcfb"/><g font-family="DejaVu Sans, sans-serif" fill="#142f3f">
+<text x="23" y="36" font-size="25" font-weight="700" text-anchor="start">How far does the tracker stay on the reference turn?</text>
+<text x="23" y="65" font-size="15" font-weight="400" text-anchor="start">Five 15.2 mm runs on PHerc. 139, each split into eight consecutive strips. No restarts.</text>
+<rect x="187" y="87" width="14" height="14" fill="#167064"/>
+<text x="207" y="100" font-size="14" font-weight="700" text-anchor="start">Same turn</text>
+<rect x="337" y="87" width="14" height="14" fill="#a73b23"/>
+<text x="357" y="100" font-size="14" font-weight="700" text-anchor="start">Different turn</text>
+<rect x="512" y="87" width="14" height="14" fill="#ced7df"/>
+<text x="532" y="100" font-size="14" font-weight="700" text-anchor="start">Unresolved</text>
+<text x="23" y="100" font-size="14" font-weight="700" text-anchor="start">Travel (mm)</text>
+<text x="737" y="100" font-size="13" font-weight="700" text-anchor="end">Same</text>
+<text x="835" y="100" font-size="13" font-weight="700" text-anchor="end">Different</text>
+<text x="939" y="100" font-size="13" font-weight="700" text-anchor="end">Unresolved</text>
+<text x="23" y="140" font-size="16" font-weight="400" text-anchor="start">0.0 – 1.9</text>
+<rect x="187.000" y="121" width="335.739" height="26" fill="#167064"/>
+<text x="737" y="140" font-size="16" font-weight="700" text-anchor="end">71.4%</text>
+<rect x="522.739" y="121" width="5.460" height="26" fill="#a73b23"/>
+<text x="835" y="140" font-size="16" font-weight="400" text-anchor="end">1.2%</text>
+<rect x="528.199" y="121" width="128.801" height="26" fill="#ced7df"/>
+<text x="939" y="140" font-size="16" font-weight="400" text-anchor="end">27.4%</text>
+<text x="23" y="182" font-size="16" font-weight="400" text-anchor="start">1.9 – 3.8</text>
+<rect x="187.000" y="163" width="187.188" height="26" fill="#167064"/>
+<text x="737" y="182" font-size="16" font-weight="700" text-anchor="end">39.8%</text>
+<rect x="374.188" y="163" width="28.804" height="26" fill="#a73b23"/>
+<text x="835" y="182" font-size="16" font-weight="400" text-anchor="end">6.1%</text>
+<rect x="402.992" y="163" width="254.008" height="26" fill="#ced7df"/>
+<text x="939" y="182" font-size="16" font-weight="400" text-anchor="end">54.0%</text>
+<text x="23" y="224" font-size="16" font-weight="400" text-anchor="start">3.8 – 5.7</text>
+<rect x="187.000" y="205" width="118.319" height="26" fill="#167064"/>
+<text x="737" y="224" font-size="16" font-weight="700" text-anchor="end">25.2%</text>
+<rect x="305.319" y="205" width="65.823" height="26" fill="#a73b23"/>
+<text x="835" y="224" font-size="16" font-weight="400" text-anchor="end">14.0%</text>
+<rect x="371.142" y="205" width="285.858" height="26" fill="#ced7df"/>
+<text x="939" y="224" font-size="16" font-weight="400" text-anchor="end">60.8%</text>
+<text x="23" y="266" font-size="16" font-weight="400" text-anchor="start">5.7 – 7.6</text>
+<rect x="187.000" y="247" width="78.668" height="26" fill="#167064"/>
+<text x="737" y="266" font-size="16" font-weight="700" text-anchor="end">16.7%</text>
+<rect x="265.668" y="247" width="127.521" height="26" fill="#a73b23"/>
+<text x="835" y="266" font-size="16" font-weight="400" text-anchor="end">27.1%</text>
+<rect x="393.190" y="247" width="263.810" height="26" fill="#ced7df"/>
+<text x="939" y="266" font-size="16" font-weight="400" text-anchor="end">56.1%</text>
+<text x="23" y="308" font-size="16" font-weight="400" text-anchor="start">7.6 – 9.5</text>
+<rect x="187.000" y="289" width="55.820" height="26" fill="#167064"/>
+<text x="737" y="308" font-size="16" font-weight="700" text-anchor="end">11.9%</text>
+<rect x="242.820" y="289" width="125.442" height="26" fill="#a73b23"/>
+<text x="835" y="308" font-size="16" font-weight="400" text-anchor="end">26.7%</text>
+<rect x="368.263" y="289" width="288.737" height="26" fill="#ced7df"/>
+<text x="939" y="308" font-size="16" font-weight="400" text-anchor="end">61.4%</text>
+<text x="23" y="350" font-size="16" font-weight="400" text-anchor="start">9.5 – 11.4</text>
+<rect x="187.000" y="331" width="30.519" height="26" fill="#167064"/>
+<text x="737" y="350" font-size="16" font-weight="700" text-anchor="end">6.5%</text>
+<rect x="217.519" y="331" width="130.631" height="26" fill="#a73b23"/>
+<text x="835" y="350" font-size="16" font-weight="400" text-anchor="end">27.8%</text>
+<rect x="348.149" y="331" width="308.851" height="26" fill="#ced7df"/>
+<text x="939" y="350" font-size="16" font-weight="400" text-anchor="end">65.7%</text>
+<text x="23" y="392" font-size="16" font-weight="400" text-anchor="start">11.4 – 13.3</text>
+<rect x="187.000" y="373" width="11.078" height="26" fill="#167064"/>
+<text x="737" y="392" font-size="16" font-weight="700" text-anchor="end">2.4%</text>
+<rect x="198.078" y="373" width="111.679" height="26" fill="#a73b23"/>
+<text x="835" y="392" font-size="16" font-weight="400" text-anchor="end">23.8%</text>
+<rect x="309.756" y="373" width="347.244" height="26" fill="#ced7df"/>
+<text x="939" y="392" font-size="16" font-weight="400" text-anchor="end">73.9%</text>
+<text x="23" y="434" font-size="16" font-weight="400" text-anchor="start">13.3 – 15.2</text>
+<rect x="187.000" y="415" width="2.337" height="26" fill="#167064"/>
+<text x="737" y="434" font-size="16" font-weight="700" text-anchor="end">0.5%</text>
+<rect x="189.337" y="415" width="69.918" height="26" fill="#a73b23"/>
+<text x="835" y="434" font-size="16" font-weight="400" text-anchor="end">14.9%</text>
+<rect x="259.255" y="415" width="397.745" height="26" fill="#ced7df"/>
+<text x="939" y="434" font-size="16" font-weight="400" text-anchor="end">84.6%</text>
+<text x="23" y="479" font-size="14" font-weight="400" text-anchor="start">Each strip includes 64,000 targets. Percentages use only targets assigned confidently by the second mesh.</text>
+<text x="23" y="501" font-size="14" font-weight="400" text-anchor="start">Unresolved includes missing predictions. Turn agreement is a geometric test, subject to error in both surfaces.</text>
+<text x="23" y="522" font-size="12" font-weight="400" text-anchor="start">Papyrus Ridge  ·  Vesuvius Challenge  ·  M. Nestorović  ·  A. Hadjinicolaou  ·  CC BY-NC 4.0</text>
+</g></svg>
