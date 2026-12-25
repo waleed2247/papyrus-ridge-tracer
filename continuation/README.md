@@ -16,6 +16,8 @@ The official geometric test marked 10.62% of this patch wrong or uncovered. [One
 
 [Slice coordinates, selection and rendering](FIGURES.md) · [OneSheet comparison on all 28 cases](ONESHEET_RESULTS.md)
 
+**Did the fibers catch it?** In a [separate follow-up on this same patch](fibers/README.md), only two linked paths passed the main edge check. Neither reached the pictured slice. One warned elsewhere at the same step on both the proposed and reference surfaces.
+
 ## Compare the same starting conditions
 
 Each cell below gives mean benchmark points out of 100 and the number of failures in parentheses. More than 10% wrong or uncovered counts as a failure. Each case has equal weight.
