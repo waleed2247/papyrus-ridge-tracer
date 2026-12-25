@@ -13,6 +13,33 @@ On the 28 PHerc0139 extensions, the cutter retained under 80% of eligible quads 
 
 The cases are strongly confounded by length. As a post hoc comparison, reviewing every extension longer than 40 cells would catch 19 of 20 failures with no false alerts here. No longer case succeeded, so this set cannot show whether the cutter distinguishes good long extensions from bad ones. The result says little about OneSheet’s intended downstream spiral fit.
 
+## External reuse in OneSheet v0.20.0
+
+The [OneSheet author](https://github.com/praysimanjuntak/onesheet/blob/v0.20.0/docs/unwrapping.md#how-clean-are-the-patches) independently rebuilt the 28 Papyrus Ridge extensions and tested a second screen based on Matt Watts’ [lattice-unroll](https://github.com/mrwatts88/lattice-unroll). Their [plan](https://github.com/praysimanjuntak/onesheet/blob/v0.20.0/src/winding/plans/extensions.md) specifies the winding check. A patch needs at least 30 vertices with nearby numbered tracks, and at least 95% of the supported vertices must agree on one winding.
+
+We joined their [case rows](https://github.com/praysimanjuntak/onesheet/blob/v0.20.0/results/extension-check.json) to [our table](onesheet.csv) by exact case ID. All 28 matched on benchmark failure, wrong percentage, cutter decision and retention value. Their report uses our original cutter test. The new external result is the winding check on reconstructed extensions. This is evidence of external reuse of the surface experiment. It leaves fiber-tracing scores and physical sheet identity unverified.
+
+| Sent to review by | Benchmark failure | Benchmark success |
+|---|---:|---:|
+| Both screens | 14 | 0 |
+| Cutter alone | 4 | 3 |
+| Winding check alone | 2 | 1 |
+| Neither screen | 0 | 4 |
+
+The cutter's two refusals count as stops. The winding check stopped both gradual drifts the cutter passed on w059. One had 89.55% winding agreement in the table. The pictured 1.9 mm case lies below the available tracks. Its zero entry means **no coverage**. A review queue can include this case without evidence of a winding change.
+
+The combined rule sends 24 of 28 patches for review. All 14 double stops were longer extensions, and every longer extension failed anyway. All four false alarms came from the nine shortest trials. After retaining one trial per distinct proposal as in the [coverage audit](fibers/coverage/README.md), the combined queue contains 18 failures and two successes among 24 trials. The [breakdown](winding_overlap.csv) is descriptive. Four passes from both checks are too few to establish safety.
+
+### Recheck the public results
+
+This check reproduces the join and totals from published rows. It does not rerun lattice-unroll. From this directory, with a fresh output location in `WORK`, run
+
+```sh
+curl --fail --location https://raw.githubusercontent.com/praysimanjuntak/onesheet/e331824c83db1f1f7a87b40afae6cfd376804dfb/results/extension-check.json -o "$WORK/extension-check.json"
+python check_windings.py "$WORK/extension-check.json" > "$WORK/winding_overlap.csv"
+cmp winding_overlap.csv "$WORK/winding_overlap.csv"
+```
+
 ## What we tested
 
 This is an exploratory transfer test after inspecting the benchmark results. [OneSheet v0.19.0](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.19.0) cuts questionable seams so that separate pieces can be used in a spiral fit. Its retained fraction is a trace health measure. We used 80% as a fixed screening threshold from community discussion. The packaged README does not establish a calibrated failure threshold for these extensions.

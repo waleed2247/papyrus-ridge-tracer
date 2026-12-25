@@ -6,6 +6,8 @@ A short extension can look convincing even when the same tracker fails a few mil
 
 [Run the experiment](RUN.md) · [Input and scoring checks](BENCHMARK.md) · [All scores](pairs.csv) · [Compare a returned surface](RUN.md#exchange-one-prediction)
 
+[OneSheet v0.20.0 independently rebuilt these 28 extensions](ONESHEET.md#external-reuse-in-onesheet-v0200) and tested a winding check on them. Both screens stopped 14 of the same patches. Their combined review queue included all 20 benchmark failures and four successes. One failure was routed to review for lack of tracks.
+
 ## Follow a single failure
 
 ![CT in one plane. The gold track follows the reference near the approved edge, then gradually separates.](plate.png)

@@ -1,0 +1,17 @@
+subset,stopped_by,failed,passed
+all,both,14,0
+all,cutter only,4,3
+all,count only,2,1
+all,neither,0,4
+distinct,both,13,0
+distinct,cutter only,3,1
+distinct,count only,2,1
+distinct,neither,0,4
+short,both,0,0
+short,cutter only,0,3
+short,count only,1,1
+short,neither,0,4
+longer,both,14,0
+longer,cutter only,4,0
+longer,count only,1,0
+longer,neither,0,0
