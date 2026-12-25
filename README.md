@@ -1,6 +1,47 @@
 # Papyrus Ridge
 
-Trace papyrus fibers on CPU, choose paths to inspect and rebuild a segmentation from reviewed joins. The tracer starts from a binary fiber mask. The new review tools also use registered CT. No GPU or retraining is needed.
+Grow a small papyrus surface from a checked starting band, trace fibers from a mask and choose paths for inspection. Everything runs on CPU.
+
+## Can the surface stay on the intended sheet?
+
+We tested four CT trackers on a small part of a known surface. Each predicts the end of a 24-row band from its first row. The one that comes closest gets the next 200 rows. This uses the starting band and CT alone. It requires no trained weights or fiber mask.
+
+| Public scan | Paired extensions | Positions closer to a competing surface, original → selected | Mean depth error, voxels |
+|---|---:|---:|---:|
+| Scroll 5 | 97 | 42.29% → 22.92% | 13.92 → 6.86 |
+| Scroll 3 | 201 | 14.60% → 12.64% | 12.55 → 11.63 |
+
+Both measures improved on all eight cubes with eligible patches. The hit count improved in 192 individual extensions, tied in 52 and worsened in 54. A hit requires a competing mesh within seven voxels and at least two closer than the intended surface, scored where the competing layers are separable. The comparator is our own narrow regression tracker. These are local mesh comparisons on previously examined data. Physical sheet identity, production performance and readable area remain unverified.
+
+[How selection works](strips/CHOICE.md) · [All four methods and failures by cube](strips/CHOICE_RESULTS.md) · [Run on your patch](strips/EXTEND.md)
+
+![Real Scroll 5 CT surface samples and matching XY sections, comparing narrow support, wide support and wide support with fiber offsets.](strips/wide_figure.png)
+
+This [illustrative +X section](strips/WIDE_FIGURE.md) has unusually good absolute results. The band chose wide principal direction. On this patch both wide fits avoided scored hits while retaining several voxels of error. [See examples where fiber guidance helps and hurts](strips/PATCH_FIGURE.md).
+
+### Reproduce a Scroll 5 patch
+
+With Python 3.12 from the repository root, download about 181 MB of public data and export four 224 × 224 TIFXYZ surfaces and CT reslices. The offline checker evaluates the saved coordinates and images. Use a fresh output directory. This example grows the same patch along +Z.
+
+```sh
+python -m pip install -r requirements.txt Pillow==13.0.0
+python strips/extend.py demo ../s5-patch --cache ../patch-data
+python strips/check_demo.py ../s5-patch --cache ../patch-data
+```
+
+### What do fibers add?
+
+On the [97 Scroll 5 extensions](strips/PATCHES.md), adding refined fiber offsets to the original tracker lowered competitor hits from 42.29% to 39.19%. Continuing the starting tangent at the same cue locations gave 38.38%. With the [wide principal-direction tracker](strips/WIDE_RESULTS.md) the corresponding rates were 22.69%, 21.83% and 21.00%. [Scroll 3](strips/TRANSFER.md) showed little additional benefit. We keep the fiber cues optional. [Short strip trials](strips/STRIPS.md) and [synthetic tests](SHEETS.md) document introduced jumps as well as corrections.
+
+## Find a short fiber to review
+
+On 15 cubes outside development, searching shorter parts of a predicted fiber raised strict annotation matches from **227 to 335 of 735** at up to 50 suggestions per cube. Every cube improved. Average span fell from 116.0 to 52.8 voxels and the total span of strict hits fell. Keep whole paths for longer continuations.
+
+On two difficult Scroll 5 cubes, the original 7 strict matches in 85 slots rose to 15 with short windows and 20 with a third detection axis. On three larger Scroll 5 cubes the corresponding counts were 13, 27 and 24 in 150. Native detection remains the default.
+
+[Run on your own crop](review/LOCAL_WINDOWS.md) · [Length controls](review/WINDOWS.md) · [Scroll 5 diagnosis](review/SCROLL5.md) · [Three-axis comparison](AXIS_WINDOWS.md)
+
+## Rank whole paths
 
 **Which ten paths should an annotator open first?** On eight public Scroll 3 cubes, ranking by local mask and CT profiles raised strict annotation matches from **33 to 52 out of 80**. It improved the count on each of the eight cubes. An exploratory refinement of the same selected paths raised it to **58 of 80**. On two held-out Scroll 5 cubes the counts were **3, 3 and 4 of 20**. The gains on Scroll 3 did not transfer reliably.
 
