@@ -39,11 +39,12 @@ python verify.py "$STARTS" "$W/patches.zip"
 
 The file [verify.py](verify.py) also checks the supplied ZIP directly without any CT cache. The XYZ digests use interleaved XYZ, row-major uncompressed little-endian float32, including the mask. ZIP bytes can depend on the compression and TIFF implementations. Treat any mismatch as a discrepancy to investigate. The synthetic check uses smoothly curved idealized layers. It is not evidence of accuracy at real contacts.
 
-For secondary analysis after the patch lock, use the pinned OneSheet archive. No realigned or cut mesh is returned for scoring.
+For secondary analysis after the patch lock, use the pinned OneSheet archive. No realigned or cut mesh is returned for scoring. For the original environment, the exact SHA-256 digests of both private tables are in [lock.json](lock.json). The cutter replay on cached fields reproduced its original table. Neither table is included in the evaluator archive.
 
 ```sh
 curl -fL https://github.com/praysimanjuntak/onesheet/releases/download/v0.19.0/onesheet-clean.zip -o "$W/onesheet-clean.zip"
 python cutter139.py "$W/run/patches" "$W/cutter.csv" --cache "$W/fields" --kit "$W/onesheet-clean.zip"
+sha256sum "$W/run/audit.csv" "$W/cutter.csv"
 ```
 
 Thanks to the independent evaluator for preparing the blind contacts, the Vesuvius Challenge teams for the [open CT data](https://scrollprize.org/data), and Pray Apostel for [OneSheet](https://github.com/praysimanjuntak/onesheet). Derived CT geometry is subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
