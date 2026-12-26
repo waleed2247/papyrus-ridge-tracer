@@ -1,0 +1,17 @@
+# PHerc. 332 sample lock
+
+[Decision rule and original plan](https://github.com/waleed2247/papyrus-ridge-tracer/tree/96358a0e465269dc062d6ce9e09a5839dc786049/continuation/fibers/coverage/rescue/external). This note fixes the external cases and implementation details after checking geometric availability, before measuring prediction errors. No changes to the decision thresholds. The CT pilot has already generated the ten ATLAS proposals from the starting strips.
+
+PHerc. 0846A did not have both the matching public reference meshes for the specified starts and the required OneSheet cutter inputs. We use PHerc0332, scan 20251211183505, L2 (9.596 µm). Two 1,000-slice windows fit local CPU memory. For each window use tracks contained within its bounds and the public axis scaled to L2. Use OneSheet's sense selection and lattice-unroll settings. Omit only the unused surface export after numbering. The cutter gets a three-cell invalid frame to restore the boundary behavior of the 139 grids.
+
+## Primary data
+
+Use the [ATLAS-30K release](https://huggingface.co/datasets/Qualzz20/ATLAS-30K/tree/b1761069bea4b9aa3fe8f788c8417e5dd18b7fed), all 97 matching public source patches. Require complete interpolable triangles. Scan sorted IDs, then row-major offsets in the resampled grid. If no window fits in the original orientation, allow a transpose and mark it. Reject a new window within one pitch of a previous sample in the band. The first band [5500,6500) yielded [five eligible cases](atlas5500.csv) with [these prediction hashes](pilot5500.csv). The additional band [4500,5500) yielded [five more](atlas4500.csv) with [these predictions](pilot4500.csv). No complete windows in the higher two disjoint bands. Use all ten, retaining the band breakdown. Two pairs share a source group. These are ten distinct patches, not ten independent experiments.
+
+The CT input is level 3, twice the L2 voxel width. Keep the existing eight-column pilot and tensor settings. Only the march step changes to 47.46/9.596 voxels to preserve physical pitch. Use the pinned RectoLocalScrollSolvers normals and CPU score_surface. For these single surfaces with no explicit neighbor spacing, use the upstream bench.py fallback of 13 × 9.4 / 9.596 voxels per sheet. Report the default lateral tolerance of three voxels and the combined wrong-or-uncovered count, plus its two components. No unresolved screen is a pass.
+
+## Separate diagnostics
+
+- **Window boundary.** Repeat the winding screen for the same ten CT proposals in [5000,6000). This moves the 5500 boundary without replacing any primary result. Report decision flips.
+- **Perfect reference controls.** Score the unchanged ATLAS references as their own proposals, with the same masks and primary bands. Their geometric error is zero by construction. Count how often the screen still asks for review.
+- **Graph references.** Use the first 300 sorted band-graph IDs from the [public data](https://dl.ash2txt.org/datasets/spiral_datasets/PHerc0332/20251211183505/graph_patches/v1/band_graph_4000/). Require bounding-box intersection with [5500,6500) and area over 72,000 square voxels. Resample the published 20-voxel grids bilinearly with valid corners, retain only complete windows in the band and greedily take at most two non-overlapping cases per mesh, stopping at 24. Use the same transpose fallback. Graph references were grown from related tracks. Report them separately from ATLAS. Do not count them as independent confirmation.
