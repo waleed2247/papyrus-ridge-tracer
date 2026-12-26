@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from scipy import ndimage as nd
 
-from growpatch import CASE
+from growpatch import CASE, SECOND
 
 OFFSETS=np.arange(-5,5.01,.5)
 
@@ -114,19 +114,26 @@ def main():
     p=ArgumentParser(description=__doc__)
     for k in ('gp','m7level','output'):
         p.add_argument(k,type=Path)
+    p.add_argument('--second',action='store_true')
+    p.add_argument('--smooth',action='store_true')
     a=p.parse_args()
-    with np.load(a.gp/(CASE+'.npz'),allow_pickle=False) as f:
+    name=SECOND if a.second else CASE
+    mode=snap
+    if a.smooth:
+        from coherent import coherent
+        mode=coherent
+    with np.load(a.gp/(name+'.npz'),allow_pickle=False) as f:
         q,v=f['Q'],f['VQ']
     want=np.zeros((424,424),bool)
     want[52:372,12:372]=True
     if q.shape!=(424,424,3) or q.dtype!=np.dtype('<f4') or not np.array_equal(v,want):
         raise ValueError('wrong registered prediction')
     used={}
-    out,bias=snap(q[v].reshape(320,360,3),40,lambda xyz:samples(a.m7level,xyz,used))
+    out,bias=mode(q[v].reshape(320,360,3),40,lambda xyz:samples(a.m7level,xyz,used))
     change=np.linalg.norm(out.astype(float)-q[v].reshape(out.shape),axis=2)
     q[v]=out.reshape(-1,3)
     a.output.mkdir()
-    np.savez_compressed(a.output/(CASE+'.npz'),Q=q,VQ=v)
+    np.savez_compressed(a.output/(name+'.npz'),Q=q,VQ=v)
     (a.output/'inputs.json').write_text(json.dumps(used,sort_keys=True,indent=2)+'\n')
     print('bias',bias,'moved',int((change>0).sum()),'max',change.max(),
           'input chunks',len(used),'xyz',hashlib.sha256(q[v].tobytes()).hexdigest())

@@ -1,0 +1,9 @@
+# Secondary test after w056 L0
+
+The registered GrowPatch result on w056 L0 scored 78.65 in the upstream CPU evaluator. The two-voxel update raised it to 78.93 but increased bad positions from 12,573 to 12,854. Uncovered positions increased by 459, while covered but distant positions decreased by 178. The primary correction failed. No revision changes that conclusion.
+
+A possible mechanism is that an abrupt boundary where M7 support becomes ambiguous introduces sharp changes in the correction. The alternative in [coherent.py](coherent.py) smooths supported shifts at the native GrowPatch grid spacing, approximately four registered cells. It shrinks where votes are sparse and fades in from the known edge. A point without a vote can now move under guidance from its neighbors. Test the same three outcomes and add the 95th percentile magnitude of the change in adjacent displacement vectors. The smaller the latter, the smoother the correction. It measures a mechanism and does not determine success.
+
+The primary patch is now exploratory for this method. Also rerun actual VC3D on **0139_w057__07_extend_side_k40_s320__L1** using the same wrapper and compare unmodified, original snap and smooth. This other location can reuse much of the original XZ and YZ normal-grid cache. We already know that it has the highest published G score among the five. This is a deliberately strong baseline, selected after seeing those scores. No second-location G mesh or postprocessing result was inspected when proposing the change. No comparison patches will be replaced.
+
+For each patch separately require a higher score, no increase in combined errors and no loss of connected area against the corresponding direct VC3D fit. Use every target site. No manual edits. These two small comparisons are insufficient to claim generalization.
