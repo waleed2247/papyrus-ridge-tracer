@@ -1,5 +1,13 @@
 # Papyrus Ridge
 
+**[Start here for ordinary VC3D GrowPatch TIFXYZ](continuation/production/local/native/README.md)** · [Results on 88 additional PHerc. 332 patches](continuation/production/local/native/confirmation88/summary.csv) · [Reproduce both tests](continuation/production/local/native/REPLAY.md)
+
+The native CPU command takes your original TIFXYZ and an explicitly checked side, then writes a separate review copy. No benchmark masks are required. On 88 further short PHerc. 332 extensions, bounded M7 smoothing reduced reference errors from 6,021 to 5,829. Fifteen patches improved, 69 tied and four regressed on error count. One failed window passed and none newly failed. The change in connected reference area was small, +0.444 mm². Manual time savings and physical sheet identity remain open.
+
+**CT caution.** On the first 53 short native runs, the additional CT repair harmed both cases it changed, adding 657 errors over smoothing. It is off by default on native grids. The long PHerc. 139 results below used a different, registered grid. Keep those conclusions separate.
+
+## Registered PHerc. 139 experiment
+
 **Find and repair local disagreements near a checked papyrus edge.** This CPU experiment starts from a registered VC3D GrowPatch surface, aligns it to the public M7 prediction, then uses two CT traces to propose a local correction. The checked strip stays fixed. The operator gets separate TIFXYZ candidates, a displacement map and an audit record. Inspect both results on CT before accepting a change.
 
 [Try it on PHerc. 139](continuation/production/local/OPERATOR.md) · [All eight comparisons and limitations](continuation/production/local/README.md) · [Reproduce the runs](continuation/production/local/REPLAY.md)

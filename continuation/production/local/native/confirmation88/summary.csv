@@ -1,0 +1,5 @@
+cohort,cases,targets,gp_failed,no_change,native_changed,registered_changed,bridged,baseline_score,baseline_bad,baseline_uncovered,baseline_distant,baseline_failed,baseline_connected_mm2,local_score,local_bad,local_uncovered,local_distant,local_failed,local_connected_mm2,fixed,damaged,net_fixed,delta_mm2,delta_score,score_wins,score_ties,score_losses,error_wins,error_ties,error_losses,area_wins,area_ties,area_losses,rescued,newly_failed,passed
+g,24,38400,0,0,1728,32357,0,95.439167,1347,744,603,2,79.012818841,95.745833,1326,744,582,2,79.062313344,37,16,21,0.049494503,0.306667,15,9,0,3,21,0,3,21,0,0,0,1
+n,32,51200,0,0,2303,42716,0,93.308750,2267,834,1433,4,104.307780985,93.975000,2168,843,1325,4,104.550911499,131,32,99,0.243130514,0.666250,13,15,4,5,25,2,5,25,2,0,0,1
+l,32,51200,0,0,2304,43162,0,93.515625,2407,1415,992,4,103.759105911,93.869062,2335,1442,893,3,103.910967941,87,15,72,0.151862030,0.353438,19,10,3,7,23,2,7,23,2,1,0,1
+all,88,140800,0,0,6335,118235,0,93.965000,6021,2993,3028,10,287.079705737,94.419432,5829,3029,2800,9,287.524192784,255,63,192,0.444487047,0.454432,47,34,7,15,69,4,15,69,4,1,0,1
