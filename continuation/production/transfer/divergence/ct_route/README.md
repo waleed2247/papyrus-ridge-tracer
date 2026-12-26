@@ -4,7 +4,7 @@ This is a narrow research tracer. It starts at the common point of two public un
 
 [Original frozen protocol](PLAN.md) · [Prediction lock](https://github.com/waleed2247/papyrus-ridge-tracer/commit/781dbec57d3df1a5a19633e094d8738302800aeb) · [Development follow-up](JOINT.md)
 
-Credit to Abd Elilah for the [paired places and task](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/main/docs/places_PHerc1451.md) and to AndreasHad04 for [VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451) and the scan review. Use the public CT data under the [Vesuvius Challenge terms](https://scrollprize.org/data). The repository contains code and digests. Generate local scorecards and review meshes from public inputs. Treat these as suggestions, with no claim of confirmed sheet identity, correct writing face or time savings.
+Credit to Abd Elilah for the [paired places and task](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair/blob/main/docs/places_PHerc1451.md) and to [AndreasHad](https://github.com/AndreasHad04/) for [VOLUTA PHerc. 1451](https://github.com/AndreasHad04/voluta-pherc1451), [VOLUTA PHerc. 139](https://github.com/AndreasHad04/pherc139-unrolled) and the scan review. Use the public CT data under the [Vesuvius Challenge terms](https://scrollprize.org/data). The repository contains code and digests. Generate local scorecards and review meshes from public inputs. Treat these as suggestions, with no claim of confirmed sheet identity, correct writing face or time savings.
 
 ## Reproduction
 

@@ -14,7 +14,7 @@ The CPU tool proposes small corrections to a GrowPatch surface next to an edge y
 
 On eight previously studied registered extensions, limiting edits to 128 of 512 blocks gained 6.75 mm² of connected reference area over GrowPatch. Full smoothing gained 17.04 mm² with 510 blocks changed. On the three narrow strips the selective method tied GrowPatch and missed the predeclared three-way goal. The blend had fewer errors on two strips, with a larger loss on the third. Human productivity remains unmeasured.
 
-**[Independent CT review of twelve single-point patches](continuation/contact139/README.md).** AndreasHad deliberately picked contacts where his own VOLUTA turns lost a hand-traced fibre. Our frozen CT fit held to 2 mm on **2/12** starts. On two others, the first distance warning came about 0.4 mm before the visible move to a neighbouring sheet. This separate experiment tests where to inspect a contact. It does not measure GrowPatch correction speed.
+**[Independent CT review of twelve single-point patches](continuation/contact139/README.md).** [AndreasHad](https://github.com/AndreasHad04/) deliberately picked contacts where his own [VOLUTA PHerc. 139 v1.1](https://github.com/AndreasHad04/pherc139-unrolled) turns lost a hand-traced fibre. See his [interactive viewer](https://andreashad04.github.io/pherc139/) and [viewer repository](https://github.com/AndreasHad04/pherc139). Our frozen CT fit held to 2 mm on **2/12** starts. On two others, the first distance warning came about 0.4 mm before the visible move to a neighbouring sheet. This separate experiment tests where to inspect a contact. It does not measure GrowPatch correction speed.
 
 ## Registered PHerc. 139 experiment
 

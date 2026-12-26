@@ -1,6 +1,6 @@
 # Twelve blind PHerc. 139 contact patches
 
-**Two of twelve patches stayed within 4.5 voxels of the hand-traced fibre through 2 mm.** The median distance along the fibre to the first crossing was **0.63 mm**. AndreasHad selected places where his own VOLUTA v1.1 turns lost the fibre. This deliberately hard test cannot estimate failure rates across PHerc. 139 or give an unbiased comparison with VOLUTA.
+**Two of twelve patches stayed within 4.5 voxels of the hand-traced fibre through 2 mm.** The median distance along the fibre to the first crossing was **0.63 mm**. [AndreasHad](https://github.com/AndreasHad04/) selected places where his own [VOLUTA PHerc. 139 v1.1](https://github.com/AndreasHad04/pherc139-unrolled) turns lost the fibre. This deliberately hard test cannot estimate failure rates across PHerc. 139 or give an unbiased comparison with VOLUTA.
 
 We grew one CT surface from each point without seeing the continuation or being given a direction. We locked the geometry and the review order before seeing the scores. AndreasHad scored the submissions and inspected the CT strips. The table below summarises his readings with permission. These single-point patches are separate from the GrowPatch extension and timed review experiments.
 
@@ -92,4 +92,10 @@ python cutter139.py "$W/run/patches" "$W/cutter.csv" --cache "$W/fields" --kit "
 sha256sum "$W/run/audit.csv" "$W/cutter.csv"
 ```
 
-Thanks to AndreasHad for preparing and scoring the blind contacts and reviewing the CT strips, the Vesuvius Challenge teams for the [open CT data](https://scrollprize.org/data), and Pray Apostel for [OneSheet](https://github.com/praysimanjuntak/onesheet). Derived CT geometry is subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+## Credits
+
+- [AndreasHad](https://github.com/AndreasHad04/) prepared the blind contacts, supplied the scoring script and reviewed the CT strips. His [PHerc. 139 unrolling repository](https://github.com/AndreasHad04/pherc139-unrolled) documents the method, meshes and limitations. Explore the [interactive viewer](https://andreashad04.github.io/pherc139/) or see its [viewer source](https://github.com/AndreasHad04/pherc139).
+- The Vesuvius Challenge team provided the [scan and hand-traced fibres](https://scrollprize.org/data).
+- Pray Apostel developed [OneSheet](https://github.com/praysimanjuntak/onesheet), used here for the separate cutter check.
+
+Derived CT geometry is subject to [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
