@@ -1,0 +1,74 @@
+[
+  {
+    "nr": 1,
+    "base": "32c577f1c1671c3f7ec116cad4b4a7749f97dcc23b1ea9992c69e1e1408f24a2",
+    "recovered": "12a1ba4cfc32358ce31303f4d03c47bf8c82f070ec197c1324f870855af4b50a",
+    "refused": false
+  },
+  {
+    "nr": 2,
+    "base": "9ae81233731a5091846cdd187bc1fa0c7ba3dc2dcc6b6674a1e313285895edfe",
+    "recovered": "83ed4d2d5973768815466cf7496d752c9c7a32a4663eefd5daafa1c6e1187e9c",
+    "refused": false
+  },
+  {
+    "nr": 3,
+    "base": "771357fbe48c32f0098d529203422504e80be67828178b48844ba574746ca025",
+    "recovered": "b575b88f56cd5f5312c1d9af76e17749bb32f03b5c05e71113387367089fc764",
+    "refused": false
+  },
+  {
+    "nr": 4,
+    "base": "dee7a9532c84481776843a8942b778482b03ae68e0698df4dbec448e4fe966bb",
+    "recovered": "f6b736b50ebe06a8137fd8ba21e592473c6295cfa3acc0d9c31a69e394ba53e2",
+    "refused": false
+  },
+  {
+    "nr": 5,
+    "base": "fd6208279aa900235b42322c7cd9fe832ded534292d1c05ed6548a4ae4d52f24",
+    "recovered": "6173b3c0bc73e6770ca405b7b7298d0b9b924417d91cb0c895c780ab29ca2c0a",
+    "refused": false
+  },
+  {
+    "nr": 6,
+    "base": "bd0a52e8a6b16a37f38beadc8ae18c0a21f01ff761a5a8bbf5d8fd70a0b61709",
+    "recovered": "3e30c1666fca9019cf6cebfce5c57ee5c6493acd4acef7d49257479f2294dc75",
+    "refused": false
+  },
+  {
+    "nr": 7,
+    "base": "d8b8d5ceff51573d1f88605580b29f7a0bd68acb86f7c88590e373ed35b360c1",
+    "recovered": "bbd205bfb7779503ed4fc0d99beb478105b0ac6bf7cbe650379fa4cb1d5332a2",
+    "refused": false
+  },
+  {
+    "nr": 8,
+    "base": "a06efc571d5cbf991439f7582f6a26d0e8d4b5080cf61b64c0d1360d18093f9d",
+    "recovered": "037ac7a6e52ab145e7d93ac55c1ad1e8c17744de33e38f4298ac1dac174ce6e2",
+    "refused": false
+  },
+  {
+    "nr": 9,
+    "base": "cbd8b0ddb74cf22db01776769c2e21b998b50b4010426be8fdad48434e1950c3",
+    "recovered": "8b687a5a1694fa1c3934e7d345037039f8902e1ab2c8a4f665d83b21b663742d",
+    "refused": false
+  },
+  {
+    "nr": 10,
+    "base": "5ebbcca79437bf3ee862db2c333ca2a4e8b8c8d0fc663f6a8455a505546fe7da",
+    "recovered": "1db21f9d871261ac612a1add7da250830d467b04afca200678889e9d838f495e",
+    "refused": false
+  },
+  {
+    "nr": 11,
+    "base": "32fd4e49ef25b0b4dcea5f8229677640209af7fc875fa080da35f8c18821ecb2",
+    "recovered": "b8e469b694598c2afbcc812052f91f3018fe013406458dea24481ca3a2b683a7",
+    "refused": false
+  },
+  {
+    "nr": 12,
+    "base": "28e9c928d5bf78da1350bcd3d41a0e445af6896d85d1f7eac764e3344dfc99f5",
+    "recovered": "90b18e94b2bb2af9cfa75dfcfd7b53ea577bbe1734bb39762699618f8ed8aeeb",
+    "refused": false
+  }
+]
