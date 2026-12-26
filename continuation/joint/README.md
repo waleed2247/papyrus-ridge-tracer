@@ -35,6 +35,8 @@ Each entry below gives combined errors / failed patches. The first row is separa
 | Later graph 5500 | 32 | 14,419 / 22 | 6,095 / 15 | 5,760 / 12 | 5,432 / 14 |
 | Later graph 4500 | 32 | 16,592 / 24 | 8,174 / 17 | 9,964 / 19 | 8,412 / 17 |
 
+[A separate test on 43 new windows](effort/README.md) now compares 21 requests with all 43. It includes the failed primary test and a reader for placing real guides on CT.
+
 ## Does an extra point help?
 
 For a separate [exploratory experiment](GUIDE_PLAN.md), we simulated one guide taken from reference row 20, column 69. We picked the whole fit nearest the point by point-to-triangle distance. We excluded an 11 × 11 neighborhood around the guide from **every** score. This leaves 109,446 reference positions across the 74 comparison cases. Failures still mean strictly over 10% wrong. None of these guide scores can be compared directly with the full-grid table.

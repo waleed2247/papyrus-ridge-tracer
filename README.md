@@ -10,6 +10,10 @@ On 74 comparison cases, a fixed wide setting and a new joint fit each failed on 
 
 ![A bend on PHerc. 332 where joint growth follows the reference more closely. This is the largest improvement, with median and worst cases in the report.](continuation/joint/next_4500_029.svg)
 
+### Where would one more point help?
+
+[See the 43 new windows and reproduce the offline reader](continuation/joint/effort/README.md). We froze the order before scoring. The primary rule lost 0.20 mm² of connected reference area with 21 simulated guide requests. Choosing the closest fit without a margin gained **1.72 mm²** and reduced failures from **15 to 11**. Five patches lost area. Guiding all 43 still did better overall. A human reader can now place or decline points on CT without seeing the proposed surfaces, then export the selected meshes. We have no measured human time savings yet.
+
 ## How far can we trust a growing patch?
 
 [Inspect a failure on PHerc. 139](continuation/README.md) · [Map fiber support on 28 extensions](continuation/fibers/coverage/README.md) · [Reproduce the tests](continuation/RUN.md) · [Score a TIFXYZ extension](continuation/RUN.md#exchange-one-prediction)
@@ -172,6 +176,12 @@ Repair improved both measures on seven of eight cases. On the eighth, `s3_00994_
 | Loomline | 34.340 | 11.090 |
 
 Neither method beat the original components on both measures on either cube. Repair added foreground and increased merge events. On the 11 cubes seen by the mask model, Repair improved both scores on all 11. The [tables](RESULTS.md) separate primary, cross-scroll and held-out results by size.
+
+### How much of the added foreground lies near an annotation?
+
+On eight held-out Scroll 3 cubes, about **10.4%** of the 2,105,891 voxels added by Repair lie within two voxels of the resampled annotated centerlines. For the original 73,018,036 foreground voxels, about **24.48%** do. A low fraction could reflect tube width, sparse annotations or misplaced connections. It cannot identify a sheet jump. Ridge v2.1 adds no foreground.
+
+Run `python added_support.py` from the repository root. [ScrollGT v3](https://github.com/jonmarrs/scrollgt/blob/cd496a298e277aeabfc3ede83304f8df869ecc76/src/scrollgt/fibers/eval_trace.py) reports a positive voxel count and rounds precision to four decimals. For each cube, bound the integer count within tolerance for each mask, subtract the original count bounds from the repaired ones, then pool counts. This works because both repairs retain all original support. The rounding bounds are **10.04–10.75%** for Repair additions, **9.63–11.60%** for Guarded additions and **24.47–24.49%** for the original foreground. The limits reflect score rounding alone. The bounds overlap for the two repair methods. We cannot conclude that Guarded improved the placement of added voxels.
 
 ### What explains the gain?
 

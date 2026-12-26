@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 628" width="1220" height="628">
+<title>PHerc. 332. Connected reference area and failed patches by request count</title>
+<desc>Exact simulated guide points on 43 new graph windows. The ranked margin rule did not meet its area target at 21 requests. The nearest rule improved on zero guides but fell short of its full-guidance result.</desc>
+<rect width="1220" height="628" fill="#fafcfe"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36.00" y="42.00" font-size="28" font-weight="700" fill="#142c41" text-anchor="start">PHerc. 332   /   What changes with more guide requests?</text>
+<text x="36.00" y="76.00" font-size="18" font-weight="400" fill="#486075" text-anchor="start">43 new graph windows  ·  One simulated point on the reference per request  ·  Fixed wide at zero requests</text>
+<path d="M36.00 116.00L81.00 116.00" stroke="#af431b" stroke-width="3.5"/>
+<text x="92.00" y="122.00" font-size="17" font-weight="700" fill="#af431b" text-anchor="start">Ranked, 3-voxel margin</text>
+<path d="M385.00 116.00L430.00 116.00" stroke="#00746b" stroke-width="3.5"/>
+<text x="441.00" y="122.00" font-size="17" font-weight="700" fill="#00746b" text-anchor="start">Ranked, nearest surface</text>
+<path d="M745.00 116.00L790.00 116.00" stroke="#626e86" stroke-width="3.5" stroke-dasharray="7 5"/>
+<text x="801.00" y="122.00" font-size="17" font-weight="700" fill="#626e86" text-anchor="start">Random order, nearest surface (mean)</text>
+<text x="36.00" y="174.00" font-size="21" font-weight="700" fill="#142c41" text-anchor="start">Connected reference area (mm²)</text>
+<text x="591.00" y="174.00" font-size="15" font-weight="400" fill="#486075" text-anchor="end">Higher is better</text>
+<path d="M82.00 473.00L522.00 473.00" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="69.00" y="479.00" font-size="16" font-weight="400" fill="#486075" text-anchor="end">115</text>
+<path d="M82.00 407.25L522.00 407.25" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="69.00" y="413.25" font-size="16" font-weight="400" fill="#486075" text-anchor="end">116</text>
+<path d="M82.00 341.50L522.00 341.50" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="69.00" y="347.50" font-size="16" font-weight="400" fill="#486075" text-anchor="end">117</text>
+<path d="M82.00 275.75L522.00 275.75" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="69.00" y="281.75" font-size="16" font-weight="400" fill="#486075" text-anchor="end">118</text>
+<path d="M82.00 210.00L522.00 210.00" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="69.00" y="216.00" font-size="16" font-weight="400" fill="#486075" text-anchor="end">119</text>
+<path d="M82.00 473.00L522.00 473.00" stroke="#acbbc9" stroke-width="1.3"/>
+<text x="82.00" y="502.00" font-size="18" font-weight="400" fill="#486075" text-anchor="middle">0</text>
+<text x="184.33" y="502.00" font-size="18" font-weight="400" fill="#486075" text-anchor="middle">10</text>
+<path d="M296.88 201.00L296.88 473.00" stroke="#95a9bb" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="296.88" y="502.00" font-size="18" font-weight="700" fill="#142c41" text-anchor="middle">21</text>
+<text x="409.44" y="502.00" font-size="18" font-weight="400" fill="#486075" text-anchor="middle">32</text>
+<path d="M522.00 201.00L522.00 473.00" stroke="#95a9bb" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="522.00" y="502.00" font-size="18" font-weight="700" fill="#142c41" text-anchor="middle">43</text>
+<text x="302.00" y="534.00" font-size="18" font-weight="700" fill="#142c41" text-anchor="middle">Guide requests</text>
+<path d="M82 413.90L92.23 409.89L102.47 405.89L112.70 401.88L122.93 397.88L133.16 393.88L143.40 389.87L153.63 385.87L163.86 381.86L174.09 377.86L184.33 373.85L194.56 369.85L204.79 365.85L215.02 361.84L225.26 357.84L235.49 353.83L245.72 349.83L255.95 345.82L266.19 341.82L276.42 337.82L286.65 333.81L296.88 329.81L307.12 325.80L317.35 321.80L327.58 317.79L337.81 313.79L348.05 309.79L358.28 305.78L368.51 301.78L378.74 297.77L388.98 293.77L399.21 289.76L409.44 285.76L419.67 281.76L429.91 277.75L440.14 273.75L450.37 269.74L460.60 265.74L470.84 261.73L481.07 257.73L491.30 253.72L501.53 249.72L511.77 245.72L522.00 241.71" fill="none" stroke="#626e86" stroke-linejoin="round" stroke-dasharray="7 5" stroke-width="2.8"/>
+<path d="M82 413.90L92.23 413.90L102.47 366.36L112.70 340.17L122.93 413.44L133.16 413.44L143.40 439.25L153.63 441.58L163.86 441.58L174.09 441.58L184.33 441.58L194.56 431.14L204.79 424.76L215.02 424.76L225.26 426.98L235.49 426.98L245.72 426.98L255.95 426.98L266.19 426.98L276.42 426.98L286.65 426.98L296.88 426.98L307.12 426.53L317.35 435.98L327.58 435.98L337.81 435.98L348.05 435.98L358.28 418.15L368.51 418.15L378.74 418.15L388.98 418.15L399.21 418.15L409.44 418.15L419.67 418.15L429.91 418.15L440.14 418.15L450.37 418.15L460.60 418.15L470.84 418.15L481.07 418.15L491.30 418.15L501.53 418.15L511.77 418.15L522.00 418.15" fill="none" stroke="#af431b" stroke-linejoin="round" stroke-width="3.6"/>
+<path d="M82 413.90L92.23 401.94L102.47 354.40L112.70 328.21L122.93 401.48L133.16 334.64L143.40 360.45L153.63 362.78L163.86 362.78L174.09 355.61L184.33 355.61L194.56 345.17L204.79 338.79L215.02 338.79L225.26 341.01L235.49 316.34L245.72 316.34L255.95 316.34L266.19 310.75L276.42 302.82L286.65 300.90L296.88 300.90L307.12 300.45L317.35 309.89L327.58 298.32L337.81 294.01L348.05 294.24L358.28 276.41L368.51 276.41L378.74 249.16L388.98 246.20L399.21 246.20L409.44 233.57L419.67 233.57L429.91 233.57L440.14 233.00L450.37 231.32L460.60 231.32L470.84 241.71L481.07 241.71L491.30 241.71L501.53 241.71L511.77 241.71L522.00 241.71" fill="none" stroke="#00746b" stroke-linejoin="round" stroke-width="3.6"/>
+<circle cx="296.88" cy="426.98" r="6" fill="#af431b" stroke="white" stroke-width="2"/>
+<text x="284.88" y="451.98" font-size="18" font-weight="700" fill="#af431b" text-anchor="end">115.70</text>
+<circle cx="522.00" cy="418.15" r="6" fill="#af431b" stroke="white" stroke-width="2"/>
+<text x="535.00" y="424.15" font-size="18" font-weight="700" fill="#af431b" text-anchor="start">115.83</text>
+<circle cx="296.88" cy="300.90" r="6" fill="#00746b" stroke="white" stroke-width="2"/>
+<text x="284.88" y="286.90" font-size="18" font-weight="700" fill="#00746b" text-anchor="end">117.62</text>
+<circle cx="522.00" cy="241.71" r="6" fill="#00746b" stroke="white" stroke-width="2"/>
+<text x="535.00" y="247.71" font-size="18" font-weight="700" fill="#00746b" text-anchor="start">118.52</text>
+<text x="636.00" y="174.00" font-size="21" font-weight="700" fill="#142c41" text-anchor="start">Failed patches out of 43</text>
+<text x="1191.00" y="174.00" font-size="15" font-weight="400" fill="#486075" text-anchor="end">Lower is better</text>
+<path d="M682.00 451.08L1122.00 451.08" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="669.00" y="457.08" font-size="16" font-weight="400" fill="#486075" text-anchor="end">10</text>
+<path d="M682.00 407.25L1122.00 407.25" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="669.00" y="413.25" font-size="16" font-weight="400" fill="#486075" text-anchor="end">11</text>
+<path d="M682.00 363.42L1122.00 363.42" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="669.00" y="369.42" font-size="16" font-weight="400" fill="#486075" text-anchor="end">12</text>
+<path d="M682.00 319.58L1122.00 319.58" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="669.00" y="325.58" font-size="16" font-weight="400" fill="#486075" text-anchor="end">13</text>
+<path d="M682.00 275.75L1122.00 275.75" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="669.00" y="281.75" font-size="16" font-weight="400" fill="#486075" text-anchor="end">14</text>
+<path d="M682.00 231.92L1122.00 231.92" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="669.00" y="237.92" font-size="16" font-weight="400" fill="#486075" text-anchor="end">15</text>
+<path d="M682.00 473.00L1122.00 473.00" stroke="#acbbc9" stroke-width="1.3"/>
+<text x="682.00" y="502.00" font-size="18" font-weight="400" fill="#486075" text-anchor="middle">0</text>
+<text x="784.33" y="502.00" font-size="18" font-weight="400" fill="#486075" text-anchor="middle">10</text>
+<path d="M896.88 201.00L896.88 473.00" stroke="#95a9bb" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="896.88" y="502.00" font-size="18" font-weight="700" fill="#142c41" text-anchor="middle">21</text>
+<text x="1009.44" y="502.00" font-size="18" font-weight="400" fill="#486075" text-anchor="middle">32</text>
+<path d="M1122.00 201.00L1122.00 473.00" stroke="#95a9bb" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="1122.00" y="502.00" font-size="18" font-weight="700" fill="#142c41" text-anchor="middle">43</text>
+<text x="902.00" y="534.00" font-size="18" font-weight="700" fill="#142c41" text-anchor="middle">Guide requests</text>
+<path d="M682 231.92L692.23 237.01L702.47 242.11L712.70 247.21L722.93 252.30L733.16 257.40L743.40 262.50L753.63 267.59L763.86 272.69L774.09 277.79L784.33 282.89L794.56 287.98L804.79 293.08L815.02 298.18L825.26 303.27L835.49 308.37L845.72 313.47L855.95 318.56L866.19 323.66L876.42 328.76L886.65 333.85L896.88 338.95L907.12 344.05L917.35 349.15L927.58 354.24L937.81 359.34L948.05 364.44L958.28 369.53L968.51 374.63L978.74 379.73L988.98 384.82L999.21 389.92L1009.44 395.02L1019.67 400.11L1029.91 405.21L1040.14 410.31L1050.37 415.41L1060.60 420.50L1070.84 425.60L1081.07 430.70L1091.30 435.79L1101.53 440.89L1111.77 445.99L1122.00 451.08" fill="none" stroke="#626e86" stroke-linejoin="round" stroke-dasharray="7 5" stroke-width="2.8"/>
+<path d="M682 231.92H692.23V231.92H702.47V275.75H712.70V319.58H722.93V319.58H733.16V319.58H743.40V319.58H753.63V319.58H763.86V319.58H774.09V319.58H784.33V319.58H794.56V319.58H804.79V319.58H815.02V319.58H825.26V319.58H835.49V319.58H845.72V319.58H855.95V319.58H866.19V319.58H876.42V319.58H886.65V319.58H896.88V319.58H907.12V319.58H917.35V319.58H927.58V319.58H937.81V319.58H948.05V319.58H958.28V319.58H968.51V319.58H978.74V319.58H988.98V319.58H999.21V319.58H1009.44V319.58H1019.67V319.58H1029.91V319.58H1040.14V319.58H1050.37V319.58H1060.60V319.58H1070.84V319.58H1081.07V319.58H1091.30V319.58H1101.53V319.58H1111.77V319.58H1122.00V319.58" fill="none" stroke="#af431b" stroke-linejoin="round" stroke-width="3.6"/>
+<path d="M682 231.92H692.23V231.92H702.47V275.75H712.70V319.58H722.93V319.58H733.16V363.42H743.40V363.42H753.63V363.42H763.86V363.42H774.09V363.42H784.33V363.42H794.56V363.42H804.79V363.42H815.02V363.42H825.26V363.42H835.49V407.25H845.72V407.25H855.95V407.25H866.19V407.25H876.42V407.25H886.65V407.25H896.88V407.25H907.12V407.25H917.35V407.25H927.58V407.25H937.81V407.25H948.05V407.25H958.28V407.25H968.51V407.25H978.74V451.08H988.98V451.08H999.21V451.08H1009.44V451.08H1019.67V451.08H1029.91V451.08H1040.14V451.08H1050.37V451.08H1060.60V451.08H1070.84V451.08H1081.07V451.08H1091.30V451.08H1101.53V451.08H1111.77V451.08H1122.00V451.08" fill="none" stroke="#00746b" stroke-linejoin="round" stroke-width="3.6"/>
+<circle cx="896.88" cy="319.58" r="6" fill="#af431b" stroke="white" stroke-width="2"/>
+<text x="909.88" y="305.58" font-size="18" font-weight="700" fill="#af431b" text-anchor="start">13</text>
+<circle cx="1122.00" cy="319.58" r="6" fill="#af431b" stroke="white" stroke-width="2"/>
+<text x="1135.00" y="325.58" font-size="18" font-weight="700" fill="#af431b" text-anchor="start">13</text>
+<circle cx="896.88" cy="407.25" r="6" fill="#00746b" stroke="white" stroke-width="2"/>
+<text x="909.88" y="432.25" font-size="18" font-weight="700" fill="#00746b" text-anchor="start">11</text>
+<circle cx="1122.00" cy="451.08" r="6" fill="#00746b" stroke="white" stroke-width="2"/>
+<text x="1135.00" y="457.08" font-size="18" font-weight="700" fill="#00746b" text-anchor="start">10</text>
+<path d="M36.00 555.00L1184.00 555.00" stroke="#dce5ed" stroke-width="1.3"/>
+<text x="36.00" y="582.00" font-size="17" font-weight="700" fill="#142c41" text-anchor="start">At the planned 21 requests the margin rule reduced failures but recovered less connected area than zero guides.</text>
+<text x="36.00" y="609.00" font-size="16" font-weight="400" fill="#486075" text-anchor="start">Area excludes the 11 × 11 guide region in every case. A patch fails at 148 or more errors among 1,479 positions.</text>
+</g></svg>
