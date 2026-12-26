@@ -66,17 +66,22 @@ def fetch(key,cache,expected):
     return pin
 
 
-def prepare(cases,cache,out,pins):
+def prepare(cases,cache,out,pins,expand):
     cache.mkdir(parents=True,exist_ok=True)
     out.mkdir()
     seeds = {}
+    original = edge.bounds
+    def wider(band,level):
+        lo,hi=original(band,level)
+        return lo-32,hi+32
     keys = {'1_.zarray'}
     for p in sorted(cases.glob('*/arrays.npz')):
         band,k,s = edge.approved(p.parent)
         if band.shape!=(40,40,3) or not k[:,:40].all() or k.shape!=(40,80):
             raise ValueError('Unexpected geometry')
         seeds[p.parent.name] = band
-        keys.update('1_'+'_'.join(map(str,pos)) for pos in edge.cover(*edge.bounds(band,1)))
+        box = wider if p.parent.name in expand else original
+        keys.update('1_'+'_'.join(map(str,pos)) for pos in edge.cover(*box(band,1)))
     if not seeds:
         raise ValueError('No patches')
     keys = sorted(keys)
@@ -94,7 +99,11 @@ def prepare(cases,cache,out,pins):
     edge.CELL = CELL
     rows=[]
     for name,band in seeds.items():
-        ct,lo,factor=edge.volume(cache,band,hashes)
+        try:
+            edge.bounds=wider if name in expand else original
+            ct,lo,factor=edge.volume(cache,band,hashes)
+        finally:
+            edge.bounds=original
         surface,valid,chosen,err=edge.solve(band,ct,lo,factor)
         q=np.concatenate((band,surface),axis=1).astype('<f4')
         v=np.concatenate((np.ones_like(valid),valid),axis=1)
@@ -119,5 +128,6 @@ if __name__=='__main__':
     for key in ('cases','cache','out'):
         cli.add_argument(key,type=Path)
     cli.add_argument('--pins',type=Path)
+    cli.add_argument('--expand',action='append',default=[],help='Widen CT crop by 32 level-3 voxels for a named pilot outside the original crop')
     a=cli.parse_args()
-    prepare(a.cases,a.cache,a.out,a.pins)
+    prepare(a.cases,a.cache,a.out,a.pins,a.expand)
