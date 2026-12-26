@@ -1,10 +1,33 @@
 # Papyrus Ridge
 
-**Try a small correction to an existing VC3D GrowPatch surface.** The CPU tool checks the approved strip, samples the public M7 surface prediction along the mesh normals and writes a separate TIFXYZ candidate. It leaves the checked vertices untouched and limits each edit to two scan voxels. Inspect the change in CT before accepting it. Local alignment can improve while a whole sheet is still wrong.
+**Find and repair local disagreements near a checked papyrus edge.** This CPU experiment starts from a registered VC3D GrowPatch surface, aligns it to the public M7 prediction, then uses two CT traces to propose a local correction. The checked strip stays fixed. The operator gets separate TIFXYZ candidates, a displacement map and an audit record. Inspect both results on CT before accepting a change.
+
+[Try it on PHerc. 139](continuation/production/local/OPERATOR.md) · [All eight comparisons and limitations](continuation/production/local/README.md) · [Reproduce the runs](continuation/production/local/REPLAY.md)
+
+## Start with one PHerc. 139 run
+
+Use Python 3.12 and a [registered GrowPatch run](continuation/production/REPLAY.md#start-with-a-registered-growpatch-surface) for scan 20250728140407. RUN must contain `surface/` in level 0 XYZ, `known.png` and `area.png`. This repair requires a checked 320 × 40 strip on the left and a 320 × 320 extension at 47.46 µm grid spacing. Keep `report.json` if available. The command downloads required public M7 and CT chunks by index. Use a fresh output directory. No GPU, reference positions or manual guides are required.
+
+```sh
+python -m pip install -r continuation/production/requirements.txt
+python continuation/production/local/try_run.py "$RUN" ./review ./cache --download
+```
+
+Open `review/candidate/shift_vox.tif` to see where the local step changed the smoothed result. Compare `review/smooth/surface.tifxyz` and `review/candidate/surface.tifxyz` with the original. The local step can move a vertex by up to about 26 voxels. It may leave the smoothed result unchanged.
+
+**What did the local step add?** Beyond smoothing, the edit gained 3.55 mm² of connected reference area on five familiar 15.2 mm extensions and 1.12 mm² on three further placements. Three surfaces changed, five stayed as smoothed. The step fixed 2,063 sites and damaged 45. All gains were near the start. Three full patches still failed. These are related regions on one scan. Human time savings and physical sheet identity remain unverified.
+
+![Both edited windows in the original five, including newly damaged sites](continuation/production/local/changes.svg)
+
+**Check results without downloading a scan** with `python continuation/production/local/check.py` after installing the dependencies. If you try this on a registered run, please report whether you kept the change, reverted it or could not use the input format. [Open an issue](https://github.com/waleed2247/papyrus-ridge-tracer/issues/new) without sharing private scans or coordinates.
+
+## M7 smoothing on two scans
+
+The smaller M7-only correction is available separately. It limits edits to two voxels and supports more grid sizes.
 
 [PHerc. 139 long extensions](continuation/production/README.md) · [PHerc. 332 transfer and failure cases](continuation/production/transfer/README.md) · [Where to put a guide](continuation/production/transfer/divergence/README.md)
 
-## Run one registered surface
+### Run one registered surface
 
 From this checkout in a Python 3.12 environment, set `RUN` to a registered [RectoLocalScrollSolvers GrowPatch run](continuation/production/REPLAY.md#start-with-a-registered-growpatch-surface). Choose `139` for scan 20250728140407 in L0 coordinates or `332` for scan 20251211183505 in L2 coordinates. Confirm the scan yourself if its metadata is absent.
 
@@ -17,7 +40,7 @@ python continuation/production/apply.py "$RUN" ./candidate --scan 332 --download
 * The command downloads only the required M7 chunks. For a local copy replace `--download ./m7-cache` with `--level /path/to/m7.zarr/0`. No GPU, reference mesh or local GrowPatch executable is needed for this step.
 * Inspect `candidate/surface.tifxyz/` alongside the original. `candidate/audit.json` records input and output hashes, M7 source hashes, calibration and displacement. Choose a new output directory each time. Our first 40 × 40 PHerc. 332 extension took 26 seconds from an empty cache and 0.33 seconds locally. The five 320 × 320 PHerc. 139 edits took 6.6–13.1 seconds locally, excluding solver time. Hardware, cache and network matter.
 
-## What improved?
+### What did M7 smoothing alone improve?
 
 Paired local runs against public references. Each row compares the same registered GrowPatch result before and after one smooth pass, with no guide. An error is an uncovered or out-of-tolerance reference position. A patch fails when more than 10% of its growth positions are errors.
 

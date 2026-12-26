@@ -1,0 +1,4 @@
+trial,case,changed,seam_sites,seam_before,seam_after,seam_fixed,seam_damaged,growpatch_bad,fixed_vs_growpatch,damaged_vs_growpatch,smooth_bad,fixed_vs_smooth,damaged_vs_smooth,local_bad,growpatch_score,growpatch_failed,growpatch_connected_mm2,smooth_score,smooth_failed,smooth_connected_mm2,local_score,local_failed,local_connected_mm2
+F,0139_w056__07_extend_side_k40_s320__F,0,0,0,0,0,0,2908,618,3,2293,0,0,2293,92.7,0,219.430585,95.26,0,221.086299,95.26,0,221.086299
+G,0139_w058__07_extend_side_k40_s320__G,0,0,0,0,0,0,4691,315,63,4439,0,0,4439,90.92,0,215.907829,91.83,0,216.568237,91.83,0,216.568237
+H,0139_w059__07_extend_side_k40_s320__H,1619,420,88,87,7,6,10104,1297,221,9493,484,19,9028,82.48,0,202.051855,84.88,0,203.538656,85.37,0,204.654144

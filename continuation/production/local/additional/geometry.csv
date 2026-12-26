@@ -1,0 +1,4 @@
+trial,case,changed,max_shift_vox,triangles,area_ratio_min,area_ratio_max,normal_turn_max_deg,reversals,old_folds,new_folds,old_collapsed_edges,new_collapsed_edges,old_degenerate_faces,touched_degenerate_faces,new_degenerate_faces,min_stretch,max_stretch,severe_strain,seam_edges,seam_min_ratio,seam_max_ratio,seam_step_vox,xyz_sha256
+F,0139_w056__07_extend_side_k40_s320__F,0,0.0,0,,,,0,0,0,0,0,0,0,0,,,0,0,,,0.0,e7e2745f8a83a8a83494aaa52a79eb9caca45ff29051879d718aa9de7714d638
+G,0139_w058__07_extend_side_k40_s320__G,0,0.0,0,,,,0,0,0,0,0,0,0,0,,,0,0,,,0.0,1b881d0202d7cdca4ac3432a00e290c503a545b61645d0b2a7891dc832005108
+H,0139_w059__07_extend_side_k40_s320__H,1619,12.97480441,3473,0.89995729,1.339668,24.72265529,0,0,0,0,0,0,0,0,0.89733648,1.29928911,0,468,0.9225997,1.02892439,0.97007722,66627d42658c2fecef6d7860fb350377bdec15e84b852c00609d561fa1b1e10c
