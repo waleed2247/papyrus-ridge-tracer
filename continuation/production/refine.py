@@ -1,5 +1,6 @@
-"""Experimental normal update for registered PHerc. 139 GrowPatch strips."""
+"""Experimental normal update for registered PHerc. 139 and 332 GrowPatch strips."""
 from argparse import ArgumentParser
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -10,19 +11,29 @@ import tifffile
 
 from snap import samples,snap
 from coherent import coherent
-from fetch_support import keys,fetch
+from fetch_support import keys,fetch,BASE
 
 PITCH=9.362
 SCALE=PITCH/47.46
 
 
-def read(folder):
+SCANS={
+    '139': ('20250728140407',0,PITCH,(20974,6621,6621),BASE),
+    '332': ('20251211183505',2,9.596,(8398,3941,3941),
+            'https://vesuvius-challenge-open-data.s3.amazonaws.com/'
+            'PHerc0332/representations/predictions/surfaces/'
+            '20251211183505-surface-20260413222639-surface-m7-L2-th0.2.zarr/0/'),
+}
+
+
+def read(folder,scan='139'):
+    volume,level,pitch,_,_=SCANS[scan]
     meta=json.loads((folder/'meta.json').read_bytes())
     if (meta.get('format')!='tifxyz' or np.shape(meta.get('scale'))!=(2,)
-            or not np.allclose(meta['scale'],[SCALE]*2,rtol=1e-5,atol=0)):
+            or not np.allclose(meta['scale'],[pitch/47.46]*2,rtol=1e-5,atol=0)):
         raise ValueError('expected grid spacing of 47.46 micrometers')
-    if ('level' in meta and meta['level']!=0) or ('volume' in meta and
-            str(meta['volume'])!='20250728140407'):
+    if ('level' in meta and meta['level']!=level) or ('volume' in meta and
+            str(meta['volume'])!=volume):
         raise ValueError('unexpected scan registration')
     q=np.stack([tifffile.imread(folder/(k+'.tif')) for k in 'xyz'],-1)
     if q.ndim!=3 or q.dtype!=np.float32 or not np.isfinite(q).all():
@@ -60,23 +71,37 @@ def main():
     p.add_argument('--mode',choices=('smooth','snap'),required=True)
     p.add_argument('--pins',type=Path,help='require exact M7 manifest from fetch_support.py')
     p.add_argument('--download',action='store_true',help='fetch absent M7 chunks into the local level')
-    args=p.parse_args()
+    p.add_argument('--scan',choices=SCANS,default='139')
+    result=execute(p.parse_args())
+    print(result['mode'],result['output_sha256'])
+
+
+def execute(args):
+    volume,level,pitch,shape,base=SCANS[args.scan]
     if args.out.exists():
         raise ValueError('use a fresh output path')
-    q=read(args.surface)
+    q=read(args.surface,args.scan)
     k,foot,n,rect=masks(args.known,args.area,q)
     manifest=json.loads(args.pins.read_bytes()) if args.pins else None
     need=['.zarray']+keys(rect)
     if manifest is not None and (not manifest or set(manifest)!=set(need)):
         raise ValueError('M7 footprint does not match the supplied pins')
-    pins={}
-    for key in need:
+    def load(key):
         if not (args.level/key).is_file() and not args.download:
             raise ValueError('M7 tile unavailable '+key)
-        _,pins[key]=fetch(args.level,key,manifest)
+        return fetch(args.level,key,manifest,base=base)
+    header,digest=load('.zarray')
+    if json.loads((args.level/header).read_bytes()).get('shape')!=list(shape):
+        raise ValueError('wrong M7 level for requested scan')
+    pins={header:digest}
+    if args.download:
+        with ThreadPoolExecutor(6) as pool:
+            pins.update(pool.map(load,need[1:]))
+    else:
+        pins.update(map(load,need[1:]))
     used={}
     mode=coherent if args.mode=='smooth' else snap
-    proposed,bias=mode(rect,n,lambda xyz:samples(args.level,xyz,used))
+    proposed,bias=mode(rect,n,lambda xyz:samples(args.level,xyz,used,shape=shape))
     if not used.items()<=pins.items():
         raise ValueError('input data changed during the run')
     result=q.copy()
@@ -89,18 +114,19 @@ def main():
     for i,axis in enumerate('xyz'):
         tifffile.imwrite(folder/(axis+'.tif'),result[...,i],metadata=None)
     xyz=result[foot]
-    meta=dict(format='tifxyz',type='seg',volume='20250728140407',level=0,
-              scale=[SCALE,SCALE],bbox=[xyz.min(0).tolist(),xyz.max(0).tolist()])
+    meta=dict(format='tifxyz',type='seg',volume=volume,level=level,
+              scale=[pitch/47.46]*2,bbox=[xyz.min(0).tolist(),xyz.max(0).tolist()])
     (folder/'meta.json').write_text(json.dumps(meta,indent=2)+'\n')
-    if not np.array_equal(read(folder),result):
+    if not np.array_equal(read(folder,args.scan),result):
         raise ValueError('TIFXYZ round trip failed')
     delta=np.linalg.norm((result.astype(float)-q)[foot],axis=1)
     sha=lambda z:hashlib.sha256(z[foot].astype('<f4').tobytes()).hexdigest()
-    report=dict(mode=args.mode,seed_vertices=int(k.sum()),updated=int((delta>0).sum()),
+    report=dict(volume=volume,level=level,pitch_um=pitch,mode=args.mode,seed_vertices=int(k.sum()),updated=int((delta>0).sum()),
                 max_displacement_voxels=float(delta.max()),bias_voxels=bias,
                 input_sha256=sha(q),output_sha256=sha(result),support=pins)
     (args.out/'audit.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
-    print(args.mode,report['output_sha256'])
+    return report
+
 
 
 if __name__=='__main__':

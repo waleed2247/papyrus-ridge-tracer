@@ -84,6 +84,7 @@ def global_errors(q, valid, target, normal):
     for dr in (0, 1):
         for dc in (0, 1):
             used[i+dr, j+dc] = True
+    shape = target.shape[:2]
     target = target.reshape(-1, 3)
     normal = normal.reshape(-1, 3)
     upper = cKDTree(q[used]).query(target)[0]
@@ -108,7 +109,7 @@ def global_errors(q, valid, target, normal):
     diff = exact-target
     signed = dot(diff, normal)
     lateral = norm(diff-normal*signed[:, None])
-    return signed.reshape(320, 320), (lateral <= 3).reshape(320, 320)
+    return signed.reshape(shape), (lateral <= 3).reshape(shape)
 
 
 def check(cases, fits, scored, row, expanded, global_check):

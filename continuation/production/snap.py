@@ -7,7 +7,6 @@ import sys
 import numpy as np
 from scipy import ndimage as nd
 
-from growpatch import options,trial
 
 OFFSETS=np.arange(-5,5.01,.5)
 
@@ -62,11 +61,11 @@ def snap(q,known,sample):
     return out,bias
 
 
-def samples(folder,xyz,used):
+def samples(folder,xyz,used,*,shape=(20974,6621,6621)):
     """Trilinear interpolation from local M7 L0 chunks. No implicit missing fill."""
     import numcodecs
     meta=json.loads((folder/'.zarray').read_bytes())
-    if (meta['shape']!=[20974,6621,6621] or meta['chunks']!=[192]*3
+    if (meta['shape']!=list(shape) or meta['chunks']!=[192]*3
             or meta['dtype']!='|u1' or meta['order']!='C' or meta['fill_value']!=0
             or meta['compressor']['id']!='blosc' or meta['dimension_separator']!='/'):
         raise ValueError('wrong M7 level')
@@ -111,6 +110,7 @@ def samples(folder,xyz,used):
 
 
 def main():
+    from growpatch import options,trial
     p=ArgumentParser(description=__doc__)
     for k in ('gp','m7level','output'):
         p.add_argument(k,type=Path)

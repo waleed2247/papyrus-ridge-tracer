@@ -1,0 +1,5 @@
+cohort,cases,targets,gp_failed,refused,g_score,g_bad,g_error_pct,g_failed,g_failure_pct,g_connected_mm2,smooth_score,smooth_bad,smooth_error_pct,smooth_failed,smooth_failure_pct,smooth_connected_mm2,fixed,damaged,delta_mm2,area_up,area_down,area_equal,rescued,newly_failed
+atlas4500,5,8000,0,0,78.354,536,6.7,0,0.0,16.024756777,80.998,483,6.0375,0,0.0,16.193189932,64,11,0.168433155,4,1,0,0,0
+atlas5500,5,8000,0,0,73.442,708,8.85,2,40.0,16.209920223,80.684,503,6.2875,0,0.0,16.822428115,206,1,0.612507892,4,0,1,2,0
+atlas,10,16000,0,0,75.898,1244,7.775,2,20.0,32.234677,80.841,986,6.1625,0,0.0,33.015618047,270,12,0.780941047,8,1,1,2,0
+graph,43,68800,0,0,94.925581,2193,3.1875,3,6.976744,141.770482984,95.593721,2085,3.030523,2,4.651163,142.02908887,140,32,0.258605886,7,4,32,1,0

@@ -8,7 +8,6 @@ import time
 from urllib.request import urlopen
 import numpy as np
 from snap import profile
-from growpatch import options,trial
 
 BASE=('https://vesuvius-challenge-open-data.s3.amazonaws.com/'
       'PHerc0139/representations/predictions/surfaces/'
@@ -32,12 +31,12 @@ def keys(q):
     return sorted(store)
 
 
-def fetch(dest,key,pins):
+def fetch(dest,key,pins,*,base=BASE):
     path=dest/key
     if not path.exists():
         for i in range(5):
             try:
-                with urlopen(BASE+key,timeout=60) as response:
+                with urlopen(base+key,timeout=60) as response:
                     if response.status!=200:
                         raise OSError('not a complete M7 chunk')
                     raw=response.read(8_000_000)
@@ -58,6 +57,7 @@ def fetch(dest,key,pins):
 
 
 def main():
+    from growpatch import options,trial
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('gp',type=Path)
     cli.add_argument('level',type=Path)

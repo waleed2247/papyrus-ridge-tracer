@@ -131,6 +131,36 @@ class RefineTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'footprint'):
             refine.masks(self.known, self.area, self.q)
 
+    def test_second_scan(self):
+        from apply import apply
+        self.plane()
+        self.meta.update(volume='20251211183505',level=2,scale=[9.596/47.46]*2)
+        (self.surface/'meta.json').write_text(json.dumps(self.meta))
+        run=self.root/'run'
+        run.mkdir()
+        for f,dest in [(self.surface,'surface'),(self.known,'known.png'),(self.area,'area.png')]:
+            f.rename(run/dest)
+        with self.assertRaisesRegex(ValueError,'grid spacing'):
+            apply(run,self.out,'139',self.level)
+        with self.assertRaisesRegex(ValueError,'wrong M7'):
+            apply(run,self.out,'332',self.level)
+        zarray=self.level/'.zarray'
+        hdr=json.loads(zarray.read_bytes())
+        hdr['shape']=[8398,3941,3941]
+        zarray.write_text(json.dumps(hdr))
+        block=np.zeros((192,)*3,dtype='u1')
+        block[101,:,:]=255
+        self.tile('0/0/0',block)
+        (run/'report.json').write_text(json.dumps(dict(growpatch_failed=None,covered=0)))
+        with self.assertRaisesRegex(ValueError,'fully bridged'):
+            apply(run,self.out,'332',self.level)
+        (run/'report.json').write_text(json.dumps(dict(growpatch_failed=None,covered=1)))
+        summary=apply(run,self.out,'332',self.level)
+        self.assertEqual(summary['volume'],'20251211183505')
+        self.assertEqual(summary['level'],2)
+        self.assertEqual(summary['input_sha256'],summary['output_sha256'])
+        np.testing.assert_array_equal(refine.read(self.out/'surface.tifxyz','332'),self.q)
+
     def test_ambiguous_profiles_do_not_vote(self):
         profiles = np.zeros((16, 24, len(OFFSETS)))
         profiles[:, :, abs(OFFSETS-1) <= .5] = 1
