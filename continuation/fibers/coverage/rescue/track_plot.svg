@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Seven benchmark failures passed both OneSheet checks</title><desc id="desc">Six fits had track votes on fewer than half the vertices. Scoring cutter retention only on the extension caught the seventh. Seven fits represent five distinct extensions.</desc>
+<rect x="0" y="0" width="1200" height="700" rx="0" fill="#fff"/>
+<text x="34" y="38" fill="#00786f" font-size="17" font-weight="700" text-anchor="start">PHERC. 139    /    39 ALTERNATIVE CT FITS</text>
+<text x="34" y="85" fill="#172f41" font-size="36" font-weight="700" text-anchor="start">Seven benchmark failures passed both OneSheet checks</text>
+<text x="34" y="123" fill="#526678" font-size="22" font-weight="400" text-anchor="start">Six had less than 50% track coverage. Scoring the cutter only on new growth caught the seventh.</text>
+<rect x="24" y="153" width="1152" height="51" rx="5" fill="#eaf0f4"/>
+<text x="36" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="start">Fit</text>
+<text x="94" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="start">Patch</text>
+<text x="223" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="start">CT method</text>
+<text x="429" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="end">Seed</text>
+<text x="583" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="end">Votes / vertices</text>
+<text x="755" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="middle">50%</text>
+<text x="1006" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="end">Coverage</text>
+<text x="1157" y="185" fill="#172f41" font-size="17" font-weight="700" text-anchor="end">Agreement</text>
+<text x="43" y="238" fill="#00786f" font-size="20" font-weight="700" text-anchor="start">A</text>
+<text x="94" y="238" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w058 L0</text>
+<text x="223" y="238" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">wide principal</text>
+<text x="429" y="238" fill="#526678" font-size="18" font-weight="400" text-anchor="end">40</text>
+<text x="583" y="238" fill="#526678" font-size="18" font-weight="400" text-anchor="end">69 / 200</text>
+<rect x="605" y="223" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="223" width="103.5" height="17" rx="3" fill="#00786f"/>
+<rect x="754" y="217" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="238" fill="#00786f" font-size="20" font-weight="700" text-anchor="end">34.5%</text>
+<text x="1157" y="238" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">100.0%</text>
+<text x="43" y="287" fill="#00786f" font-size="20" font-weight="700" text-anchor="start">A</text>
+<text x="94" y="287" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w058 L0</text>
+<text x="223" y="287" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">wide principal</text>
+<text x="429" y="287" fill="#526678" font-size="18" font-weight="400" text-anchor="end">64</text>
+<text x="583" y="287" fill="#526678" font-size="18" font-weight="400" text-anchor="end">102 / 260</text>
+<rect x="605" y="272" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="272" width="117.69" height="17" rx="3" fill="#00786f"/>
+<rect x="754" y="266" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="287" fill="#00786f" font-size="20" font-weight="700" text-anchor="end">39.2%</text>
+<text x="1157" y="287" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">100.0%</text>
+<rect x="24" y="304" width="1152" height="1" rx="0" fill="#d4dfe5"/>
+<text x="43" y="336" fill="#00786f" font-size="20" font-weight="700" text-anchor="start">B</text>
+<text x="94" y="336" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w058 L0</text>
+<text x="223" y="336" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">wide regression</text>
+<text x="429" y="336" fill="#526678" font-size="18" font-weight="400" text-anchor="end">40</text>
+<text x="583" y="336" fill="#526678" font-size="18" font-weight="400" text-anchor="end">65 / 200</text>
+<rect x="605" y="321" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="321" width="97.5" height="17" rx="3" fill="#00786f"/>
+<rect x="754" y="315" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="336" fill="#00786f" font-size="20" font-weight="700" text-anchor="end">32.5%</text>
+<text x="1157" y="336" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">100.0%</text>
+<text x="43" y="385" fill="#00786f" font-size="20" font-weight="700" text-anchor="start">B</text>
+<text x="94" y="385" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w058 L0</text>
+<text x="223" y="385" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">wide regression</text>
+<text x="429" y="385" fill="#526678" font-size="18" font-weight="400" text-anchor="end">64</text>
+<text x="583" y="385" fill="#526678" font-size="18" font-weight="400" text-anchor="end">98 / 260</text>
+<rect x="605" y="370" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="370" width="113.08" height="17" rx="3" fill="#00786f"/>
+<rect x="754" y="364" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="385" fill="#00786f" font-size="20" font-weight="700" text-anchor="end">37.7%</text>
+<text x="1157" y="385" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">100.0%</text>
+<rect x="24" y="402" width="1152" height="1" rx="0" fill="#d4dfe5"/>
+<text x="43" y="434" fill="#00786f" font-size="20" font-weight="700" text-anchor="start">C</text>
+<text x="94" y="434" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w058 L2</text>
+<text x="223" y="434" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">narrow principal</text>
+<text x="429" y="434" fill="#526678" font-size="18" font-weight="400" text-anchor="end">40</text>
+<text x="583" y="434" fill="#526678" font-size="18" font-weight="400" text-anchor="end">95 / 200</text>
+<rect x="605" y="419" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="419" width="142.5" height="17" rx="3" fill="#00786f"/>
+<rect x="754" y="413" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="434" fill="#00786f" font-size="20" font-weight="700" text-anchor="end">47.5%</text>
+<text x="1157" y="434" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">97.9%</text>
+<rect x="24" y="451" width="1152" height="1" rx="0" fill="#d4dfe5"/>
+<text x="43" y="483" fill="#00786f" font-size="20" font-weight="700" text-anchor="start">D</text>
+<text x="94" y="483" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w059 L1</text>
+<text x="223" y="483" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">wide regression</text>
+<text x="429" y="483" fill="#526678" font-size="18" font-weight="400" text-anchor="end">64</text>
+<text x="583" y="483" fill="#526678" font-size="18" font-weight="400" text-anchor="end">330 / 720</text>
+<rect x="605" y="468" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="468" width="137.5" height="17" rx="3" fill="#00786f"/>
+<rect x="754" y="462" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="483" fill="#00786f" font-size="20" font-weight="700" text-anchor="end">45.8%</text>
+<text x="1157" y="483" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">97.6%</text>
+<rect x="24" y="501" width="1152" height="48" rx="4" fill="#fff4e8"/>
+<text x="43" y="532" fill="#a8490d" font-size="20" font-weight="700" text-anchor="start">E</text>
+<text x="94" y="532" fill="#172f41" font-size="19" font-weight="700" text-anchor="start">w059 L1</text>
+<text x="223" y="532" fill="#172f41" font-size="18" font-weight="400" text-anchor="start">narrow principal</text>
+<text x="429" y="532" fill="#526678" font-size="18" font-weight="400" text-anchor="end">64</text>
+<text x="583" y="532" fill="#526678" font-size="18" font-weight="400" text-anchor="end">476 / 720</text>
+<rect x="605" y="517" width="300" height="17" rx="3" fill="#e1e8ed"/>
+<rect x="605" y="517" width="198.33" height="17" rx="3" fill="#a8490d"/>
+<rect x="754" y="511" width="2" height="29" rx="0" fill="#172f41"/>
+<text x="1006" y="532" fill="#a8490d" font-size="20" font-weight="700" text-anchor="end">66.1%</text>
+<text x="1157" y="532" fill="#172f41" font-size="20" font-weight="700" text-anchor="end">97.3%</text>
+<rect x="24" y="568" width="1152" height="1" rx="0" fill="#bdcdd7"/>
+<text x="34" y="603" fill="#172f41" font-size="19" font-weight="400" text-anchor="start">Fits A and B each appear twice with different seed widths (40 or 64 columns). Seven fits cover five distinct extensions.</text>
+<text x="34" y="636" fill="#526678" font-size="19" font-weight="400" text-anchor="start">Coverage is the fraction of valid vertices with a track vote, including the seed. Agreement is measured among voters.</text>
+<text x="34" y="669" fill="#526678" font-size="19" font-weight="400" text-anchor="start">We tested the review rules after seeing the results. The benchmark compares each fit to a reference mesh.</text>
+</svg>

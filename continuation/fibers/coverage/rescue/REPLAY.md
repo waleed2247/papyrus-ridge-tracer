@@ -55,7 +55,7 @@ cmp handoff_key.csv "$WORK/handoff_key.csv"
 
 The archive contains 52 grids grouped into the three original windows. It omits the key, predictions of failure and benchmark answers. The [assignment table](handoff_key.csv) is public. The archive is for independent computation on the same geometry, not a hidden benchmark. The included README explains how to use existing numbered tracks with OneSheet v0.20.0. Return one `linked/patches.csv` per window in a folder named for that window. Retain the original columns and include the integer `seen` count when available.
 
-After receiving those files, set `RETURNED` to the parent of the three window folders. The following command requires a complete ID match and all 13 prior control decisions and agreement fractions to match. It reports results on the 39 changed fits separately. The import has been checked with synthetic inputs. No external results for those 39 fits are claimed here.
+After receiving those files, set `RETURNED` to the parent of the three window folders. The following command requires a complete ID match and all 13 prior control decisions and agreement fractions to match. It reports results on the 39 changed fits separately. The [independent count and replay instructions](TRACKS.md#reproduce-the-tables) now cover all 39 changed fits and all 13 controls.
 
 ```sh
 python returned.py "$RETURNED" "$EXT" "$WORK/returned.csv"
