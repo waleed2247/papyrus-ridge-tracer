@@ -10,7 +10,7 @@ from scipy.ndimage import gaussian_filter
 
 from sections import PITCH, rows, frame
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'production/transfer/divergence/ct_route'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'production/transfer/divergence/ct_route'))
 from trace import walk
 
 NAMES=('AndreasHad04','Abd Elilah')

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Branch review · PHerc. 139</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0c1115;--panel:#151c22;--line:#303b44;--muted:#b2c0c9;--ink:#f2f6f6;--sea:#79e3cf;--a:#ffbd66;--b:#75cfff;--cue:#dcff77;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0}
+main{width:min(956px,100%);margin:auto;padding:0 20px 18px}
+header,footer,.row,.tools,.choices,.offsets{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--line);font-size:.85rem;font-weight:600}
+.logo{display:flex;align-items:center;gap:9px}
+small,footer,.sub{color:var(--muted);font-size:.84rem}
+footer{padding:16px 0;flex-wrap:wrap;font-size:.76rem}
+b{font-weight:650}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.85rem,5vw,2.55rem);line-height:1.15;letter-spacing:-.04em;font-weight:620;margin:12px 0 16px}
+h2{font-size:clamp(1.05rem,3vw,1.45rem);font-weight:550;letter-spacing:-.02em}
+.panel{max-width:666px;margin:clamp(20px,5vh,64px) auto 0;padding:clamp(18px,4vw,38px);background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.tag,#count{color:var(--sea);font:600 .78rem ui-monospace,monospace;letter-spacing:.075em;text-transform:uppercase}
+p{margin-bottom:14px}
+.steps{margin:20px 0;padding-left:1.35em}
+.steps li{margin:.7em 0;padding-left:6px}
+.steps li::marker{font-weight:bold;color:var(--sea)}
+button{font:inherit;font-size:.93rem;font-weight:600;padding:10px 16px;color:var(--ink);border:1px solid #394752;border-radius:9px;background:#1b252d;min-height:44px;cursor:pointer;touch-action:manipulation;transition:background .12s}
+button:hover:enabled{background:#30404c}
+button:focus-visible,textarea:focus-visible{outline:3px solid white;outline-offset:2px}
+button:disabled{opacity:.52;cursor:wait}
+button[aria-pressed=true]{border-color:var(--sea);color:var(--sea);background:#183533}
+.primary,.primary:hover:enabled{background:var(--sea);color:#09221e;border-color:transparent}
+#begin{display:block;width:100%;margin-top:1.2em}
+#notice,#failure{color:#ffd49a}
+[hidden]{display:none!important}
+.track{height:3px;background:#29343d}
+#bar{background:var(--sea);height:100%}
+.heading{padding:14px 0 12px;gap:12px}
+#count{white-space:nowrap}
+#stage{position:relative;background:black;border:1px solid #3b4852;border-radius:10px;overflow:hidden;margin:auto}
+#scan,#overlay{display:block;width:100%;height:100%;position:absolute;inset:0}
+#overlay{pointer-events:none}
+#scan{object-fit:fill}
+#stage.loading #scan,#stage.loading #overlay{visibility:hidden}
+#stage.loading::before{content:"Loading section…";position:absolute;inset:40% 0 auto;text-align:center;color:var(--muted)}
+.tools{justify-content:space-between;margin:12px 0 8px;flex-wrap:wrap}
+.offsets,.switches{display:flex;gap:5px}
+.offsets button{min-width:48px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.switches button{font-size:.86rem;padding:8px 14px}
+#trace[aria-pressed=true]{border-color:var(--cue);color:var(--cue)}
+#plane{display:block;min-height:1.5em}
+.choices{margin:14px 0 4px}
+.choices button{flex:1;padding:12px 5px;min-height:52px;white-space:nowrap;font-size:1.04rem}
+.a{color:var(--a)}.b{color:var(--b)}.cue{color:var(--cue)}
+#pickA{background:#362817;border-color:#986b33}
+#pickB{background:#142e42;border-color:#39769c}
+#pickA:hover:enabled{background:#553c1e}
+#pickB:hover:enabled{background:#194463}
+#exports{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+#manual{width:100%;height:110px;font:12px monospace}
+#failure{padding:12px 0}
+@media(max-width:630px){
+ main{padding:0 12px 16px}header{padding:12px 0}.panel{margin-top:16px;padding:18px}
+ .tools{gap:8px}.offsets{width:100%}.offsets button{flex:1;min-width:0}.switches{width:100%}.switches button{flex:1}
+ .choices{gap:6px}.choices button{font-size:.94rem}
+ #stage{margin:0 -10px;border-radius:4px}
+ #count{letter-spacing:0}.heading{gap:6px;flex-wrap:wrap}
+ footer{gap:4px;font-size:.72rem}
+}
+@media(min-width:631px){#stage{max-width:calc(64vh * var(--ratio))}}
+main{width:min(1240px,100%)}
+button:disabled{cursor:default}
+:is(button,select,input):focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+header{padding:12px 0}
+header .logo{font-size:1rem}
+select,input{font:inherit;border:1px solid var(--line);color:var(--ink);background:var(--panel);border-radius:8px;padding:8px;min-width:0;min-height:44px}
+select{width:100%}
+select,button{cursor:pointer}
+nav,.navbuttons,.save,.stats,.combo,.pick{display:flex;align-items:center;gap:8px}
+nav{padding:16px 0;gap:14px;flex-wrap:wrap}
+nav label,.micro{font:600 .7rem ui-monospace,monospace;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+#filters{flex:1;min-width:170px}
+.combo{flex:1 1 160px}
+#jump{width:100%;min-width:80px}
+#search{display:flex;gap:6px}
+input{width:105px;font-size:16px}
+#bar{background:var(--sea)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(296px,29%);gap:20px}
+#viewport{overflow:auto;scrollbar-width:thin;border-radius:9px;border:1px solid #3b4852;background:black}
+#stage{border:0;max-width:none;border-radius:0;margin:0;width:100%}
+#stage.zoom{width:190%}
+#stage.zoom.drag{cursor:grabbing}
+#stage.zoom{cursor:grab;touch-action:pan-x pan-y}
+#viewport:has(.zoom){max-height:min(68vh,670px)}
+#placeTitle{font-weight:640}
+.heading{padding:0 0 10px;font-size:.86rem;min-height:36px}
+#saving,#note{font-size:.83rem;color:var(--sea)}
+#note{min-height:1.45em;overflow-wrap:anywhere}
+#plane{font-size:.8rem}
+aside{border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:12px;align-self:start}
+aside h2{font-size:1.12rem;line-height:1.3;margin:6px 0 12px}
+#existing{color:var(--sea)}
+.stats{gap:8px;padding:12px 0}
+.stats>div{flex:1;padding:8px 10px;background:var(--bg);border-radius:7px;font-size:.76rem;color:var(--muted)}
+.stats b{display:block;color:var(--ink);font-size:1rem}
+.pick{flex-direction:column;align-items:stretch}
+.pick button{display:flex;align-items:center;justify-content:space-between;text-align:left}
+.pick button small{font-size:.79rem;color:inherit;opacity:.84;font-weight:450}
+.pick button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+#pending,#picks{margin-bottom:0}
+#pending{margin-top:12px;display:flex;gap:7px}
+#pending button{flex:1;padding:8px 4px;font-size:.82rem}
+#remain{font-size:.85rem;color:var(--muted)}
+#progress{height:4px;margin-bottom:12px}
+#info{margin-top:10px;border-top:1px solid var(--line);padding:10px 0}
+#info summary{font-size:.84rem;cursor:pointer;color:var(--muted)}
+#info p{font-size:.87rem;max-width:78ch;color:var(--muted);margin:10px 0}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.82rem}
+td,th{padding:5px 9px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+footer{border-top:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:5px}
+#manual{width:100%}
+#empty{padding:32px 16px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+#empty p{margin-top:12px}
+#status{color:var(--muted);font-size:.82rem}
+#status:empty{display:none}
+#activity{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#activity button{font-size:.84rem;padding:8px}
+#forget{background:transparent;color:var(--muted)}
+#tally{color:var(--muted);font-size:.84rem}
+#help{font-size:.83rem;color:var(--muted)}
+@media(max-width:940px){
+ article{grid-template-columns:minmax(0,1fr);gap:12px}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+ nav{gap:8px}
+ .tools,.switches{gap:5px}
+ .switches button,.offsets button{padding:7px 10px}
+ .pick button{padding:10px}
+ #viewport:has(.zoom){max-height:60vh}
+}
+@media(max-width:630px){
+ header{padding:9px 0}
+ .save{gap:5px}
+ header .logo{font-size:.87rem;gap:5px}
+ #save{padding:8px 10px;font-size:.85rem}
+ #tally{display:none}
+ nav{padding:9px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #filters,.combo{min-width:0}
+ #jump{min-width:0}
+ select{font-size:.9rem;padding:4px}
+ #search input{width:0;flex:1}
+ .navbuttons button,#search button{padding:6px 9px;flex:1}
+ #search button{flex:none}
+ .navbuttons{gap:5px}
+ aside{display:block;padding:12px}
+ .tools{margin:8px 0 4px}
+ .offsets button,.switches button{padding:8px 6px}
+ .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .pick button{display:block;text-align:center;font-size:.87rem;padding:8px 3px}
+ .pick button small{display:block;font-size:.73rem}
+ .stats{padding:6px 0 10px;gap:6px}
+ .stats>div{padding:7px 8px}
+ .stats b{font-size:.88rem}
+ #introText{display:none}
+ aside h2{margin:4px 0 8px;font-size:1rem}
+ #viewport{margin:0 -9px;border-radius:4px}
+ #viewport:has(.zoom){max-height:49vh}
+ #progress{margin-bottom:6px}
+ #note{font-size:.78rem}
+ .heading{padding:0 0 6px;min-height:25px}
+ #placeTitle{font-size:.95rem}
+ #count{font-size:.71rem}
+ #coords{overflow-x:auto}
+ td,th{padding:5px 6px}
+}
+</style>
+<main>
+<header>
+ <span class="logo"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 7Q7 1 13 5T25 3M1 13Q7 7 13 11T25 9M1 19Q7 13 13 17T25 15" stroke="#79e3cf" fill="none" stroke-width="2.1"/></svg>Papyrus Ridge</span>
+ <div class="save"><span id="tally"></span><button id="save" class="primary">Export CSV ↓</button></div>
+</header>
+<div class="track"><div id="bar"></div></div>
+<div id="failure" role="alert" hidden></div>
+<div id="status" role="status"></div>
+<textarea id="manual" aria-label="Review CSV" readonly hidden></textarea>
+<nav aria-label="Review queue">
+ <div id="filters"><select id="filter" aria-label="Filter"></select></div>
+ <div class="combo"><select id="jump" aria-label="Jump to place"></select></div>
+ <div class="navbuttons"><button id="prev" aria-label="Previous place">‹ Prev</button><button id="next" aria-label="Next place">Next ›</button></div>
+ <form id="search"><input id="find" list="allids" autocomplete="off" placeholder="Place ID" aria-label="Find ID in all places"><datalist id="allids"></datalist><button type="submit">Go</button></form>
+</nav>
+<div id="activity"><div id="note" role="status"></div><span id="remain"></span></div>
+<section id="empty" hidden><h2>No places in this filter.</h2><p>Choose another filter to continue or export your decisions.</p><button id="showAll">Show all</button></section>
+<article id="task" hidden>
+ <div>
+  <div class="row heading"><h2 id="placeTitle"></h2><span id="count"></span></div>
+  <div id="viewport">
+   <div id="stage" class="loading">
+    <img id="scan" alt="Oblique section of papyrus, from P at left to marks A and B at right" draggable="false">
+    <canvas id="overlay" aria-hidden="true"></canvas>
+   </div>
+  </div>
+  <div class="tools">
+   <div class="offsets" id="offsets" role="group" aria-label="Section offset in voxels"></div>
+   <div class="switches">
+    <button id="marks" aria-pressed="true">Marks</button>
+    <button id="trace" aria-pressed="false">CT trace</button>
+    <button id="zoom" aria-pressed="false">Zoom</button>
+   </div>
+  </div>
+  <span class="sub" id="plane"></span>
+ </div>
+ <aside>
+  <div>
+   <span id="existing" class="tag"></span>
+   <h2>Which mark stays with P?</h2>
+   <div id="introText" class="sub">Follow the sheet from P. Both tools can switch sheets together. Check the gap and adjoining sections.</div>
+   <div class="stats"><div>OneSheet<b id="one"></b></div><div>Papyrus Ridge<b id="ridge"></b></div></div>
+  </div>
+  <div>
+   <div class="pick" id="picks">
+    <button id="pickA" class="a">A <small>VOLUTA</small></button>
+    <button id="pickB" class="b">B <small>spiral-fit-repair</small></button>
+    <button id="unsure">Uncertain</button>
+    <button id="skip" title="Keep this place pending and go to the next item">Skip</button>
+   </div>
+   <div id="pending"><button id="clear">Clear choice</button><button id="undo">Undo last</button></div>
+  </div>
+ </aside>
+</article>
+<details id="info">
+ <summary>Scan coordinates and instructions</summary>
+ <div id="coords"><table><thead><tr><th>Mark</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody id="xyz"></tbody></table></div>
+ <p>Full-resolution voxels in scan 20260102150214. The white ring marks the start. Orange A is AndreasHad’s VOLUTA. Blue B is Abd Elilah’s spiral-fit-repair. Marks and the optional green trace project from the centre section. Sections are spaced 4 voxels apart at 4.798 µm per voxel. Drag or scroll after zooming.</p>
+ <p>Pick A or B only if you can follow the same sheet. Two faces may belong to one sheet. Mark uncertain if both choices look plausible or the path is unclear. A decision saves and advances. Skip leaves your record unchanged. Undo restores your previous change.</p>
+ <p>Priority ranks are review suggestions. A CT trace can still be shown when Papyrus Ridge abstains. Export includes every place, with chosen coordinates only for A or B. No patch is edited automatically.</p>
+</details>
+<div class="row"><span id="saving"></span><button id="forget">Reset decisions</button></div>
+<footer>
+ <span>Pray Apostel · OneSheet / AndreasHad · VOLUTA / Abd Elilah Tauil · spiral-fit-repair / Papyrus Ridge · Waleed</span>
+ <span>G. Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri · oblique sections, PHerc. 139 (20260102150214) · CC BY-NC 4.0</span>
+ <span>Review suggestions only. No automatic patch edits. This file works offline.</span>
+</footer>
+</main>
+<script>
+'use strict';
+const pack=__PACK__, $=id=>document.getElementById(id), all=pack.cases;
+const key='ridge.field.v1.'+pack.id, byId=new Map(all.map(c=>[c.id,c]));
+const predicates={all:()=>true,top:c=>c.priority!=null&&c.priority>0&&c.priority<=20,
+ extra:c=>c.one==='?'&&c.ridge!=='?',pending:c=>!votes.has(c.id)};
+const names={all:'All places',top:'Top 20 priorities',extra:'CT call only',pending:'Pending'};
+const words={A:'A · VOLUTA',B:'B · spiral-fit-repair','?':'No call'};
+const decisions={A:'A',B:'B','?':'Uncertain'};
+const buttons=[$('pickA'),$('pickB'),$('unsure')], offsets=[-8,-4,0,4,8];
+let votes=new Map(), historyLog=[], hasStorage=true, current=null, queue=[],at=-1;
+let ready=false,plane=2,marks=true,trace=false,token=0,unlockAt=0;
+function warning(msg){$('failure').hidden=!msg;$('failure').textContent=msg}
+function write(){
+ if(hasStorage){
+  try{localStorage.setItem(key,JSON.stringify({ids:all.map(c=>c.id),votes:[...votes],last:current?.id}))}
+  catch{hasStorage=false}
+ }
+ $('saving').textContent=hasStorage?'Saved locally · '+pack.id:'Local save unavailable. Export before closing.';
+}
+function load(){
+ try{
+  const s=JSON.parse(localStorage.getItem(key));
+  if(s&&JSON.stringify(s.ids)===JSON.stringify(all.map(c=>c.id))&&s.votes.every(([k,v])=>byId.has(k)&&Object.hasOwn(decisions,v))){
+   votes=new Map(s.votes);return s.last;
+  }
+ }catch{hasStorage=false}
+}
+function draw(){
+ if(!current||!ready)return;
+ const c=$('overlay'), ctx=c.getContext('2d'), w=c.clientWidth,h=c.clientHeight;
+ if(!w||!h)return;
+ const dpr=Math.min(devicePixelRatio||1,3);
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.scale(dpr,dpr);
+ const pt=([x,y])=>[(x+.5)*w/current.w,(y+.5)*h/current.h];
+ const font=Math.max(12,Math.min(16,w/38)), radius=font*.33;
+ ctx.lineCap='round';ctx.lineJoin='round';
+ if(trace&&current.trace.length){
+  ctx.beginPath();current.trace.forEach((v,i)=>ctx[i?'lineTo':'moveTo'](...pt(v)));
+  ctx.setLineDash(plane===2?[5,3]:[2,5]);ctx.lineWidth=3;ctx.strokeStyle='#000b';ctx.stroke();
+  ctx.lineWidth=1.6;ctx.strokeStyle='#dcff77';ctx.stroke();ctx.setLineDash([]);
+ }
+ if(marks){
+  const pix=current.points.map(pt);
+  pix.forEach(([x,y],i)=>{
+   const color=['#fff','#ffbd66','#75cfff'][i], top=i===0?y>h*.5:y<=pix[3-i][1];
+   const lx=Math.max(font,Math.min(w-font,x)),ly=Math.max(font,Math.min(h-font,y+(top?-1:1)*font*2));
+   ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y+(top?-1:1)*radius);
+   ctx.lineWidth=3;ctx.strokeStyle='#000a';ctx.stroke();ctx.lineWidth=1.3;ctx.strokeStyle=color;ctx.stroke();
+   ctx.beginPath();ctx.arc(lx,ly,font*.83,0,Math.PI*2);ctx.fillStyle='#061015';ctx.fill();
+   ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+font+'px system-ui';ctx.fillText('PAB'[i],lx,ly);
+   ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
+   ctx.lineWidth=3.6;ctx.strokeStyle='black';ctx.stroke();ctx.lineWidth=1.8;ctx.strokeStyle=color;ctx.stroke();
+  });
+ }
+ const bar=200/4.798*w/current.w;
+ ctx.fillStyle='#000b';ctx.fillRect(6,h-32,Math.max(bar+14,64),26);
+ ctx.fillStyle='white';ctx.fillRect(13,h-13,bar,2);ctx.font='11px system-ui';ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText('0.2 mm',13,h-15);
+}
+new ResizeObserver(draw).observe($('stage'));
+function section(j){
+ plane=j;ready=false;buttons.forEach(b=>b.disabled=true);const gen=++token;
+ $('stage').classList.add('loading');
+ [...$('offsets').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===plane)));
+ $('plane').textContent=plane===2?'Centre section · PHerc. 139':'Nearby section · marks and trace project from centre';
+ const img=$('scan');
+ img.onload=()=>{
+  if(token!==gen)return;
+  if(img.naturalWidth!==current.w||img.naturalHeight!==current.h){warning('Section dimensions differ from the expected coordinates.');return}
+  ready=true;$('stage').classList.remove('loading');draw();
+  setTimeout(()=>{if(ready&&gen===token)buttons.forEach(b=>b.disabled=false)},Math.max(0,unlockAt-Date.now()));
+ };
+ img.onerror=()=>warning('This section could not load. Try another section.');
+ img.src=current.images[j];
+}
+offsets.forEach((off,j)=>{
+ const b=document.createElement('button');b.textContent=off>0?'+'+off:off===0?'Centre':String(off).replace('-','−');
+ b.onclick=()=>section(j);$('offsets').append(b);
+});
+$('marks').onclick=()=>{marks=!marks;$('marks').setAttribute('aria-pressed',String(marks));draw()};
+$('trace').onclick=()=>{trace=!trace;$('trace').setAttribute('aria-pressed',String(trace));draw()};
+const frame=$('viewport');
+function zoom(active){
+ $('stage').classList.toggle('zoom',active);$('zoom').setAttribute('aria-pressed',String(active));
+ $('zoom').textContent=active?'Fit':'Zoom';
+ frame.scrollLeft=active?(frame.scrollWidth-frame.clientWidth)/2:0;
+ frame.scrollTop=active?(frame.scrollHeight-frame.clientHeight)/2:0;
+}
+$('zoom').onclick=()=>zoom(!$('stage').classList.contains('zoom'));
+let drag;
+frame.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||!$('stage').classList.contains('zoom'))return;
+ frame.setPointerCapture(e.pointerId);drag=[frame.scrollLeft+e.clientX,frame.scrollTop+e.clientY];$('stage').classList.add('drag');
+});
+frame.addEventListener('pointermove',e=>{if(drag){frame.scrollLeft=drag[0]-e.clientX;frame.scrollTop=drag[1]-e.clientY}});
+frame.addEventListener('lostpointercapture',()=>{drag=null;$('stage').classList.remove('drag')});
+function render(target,note=''){
+ $('note').textContent=note;
+ $('manual').hidden=true;$('status').textContent='';
+ const mode=$('filter').value||'all';
+ $('filter').replaceChildren(...Object.keys(names).map(k=>new Option(names[k]+' ('+all.filter(predicates[k]).length+')',k)));
+ $('filter').value=mode;queue=all.filter(predicates[mode]);
+ at=queue.findIndex(c=>c.id===target);if(at<0)at=0;
+ current=queue[at]||null;
+ $('bar').style.width=100*votes.size/all.length+'%';
+ $('tally').textContent=votes.size+' of '+all.length+' reviewed';
+ $('remain').textContent=votes.size+' reviewed · '+[...votes.values()].filter(v=>v==='?').length+' uncertain · '+(all.length-votes.size)+' pending';
+ $('jump').replaceChildren(...queue.map(c=>new Option('#'+c.id+(votes.has(c.id)?' · '+decisions[votes.get(c.id)]:' · Pending'),c.id)));
+ for(const id of ['prev','next'])$(id).disabled=queue.length<2;
+ $('jump').disabled=!current;
+ $('task').hidden=!current;$('empty').hidden=!!current;
+ $('coords').hidden=!current;
+ $('undo').disabled=!historyLog.length;
+ if(!current){$('xyz').replaceChildren();write();return}
+ const c=current;
+ $('jump').value=c.id;$('placeTitle').textContent='Place '+c.id;
+ $('count').textContent=(at+1)+' / '+queue.length+(c.priority!=null?' · Priority '+c.priority:' · No rank');
+ $('one').textContent=words[c.one];$('ridge').textContent=words[c.ridge];
+ const choice=votes.get(c.id);
+ $('existing').textContent=choice?'Your choice · '+decisions[choice]:'Awaiting review';
+ $('clear').disabled=!choice;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(choice==='AB?'[i])));
+ $('xyz').replaceChildren(...[c.seed,c.a,c.b].map((v,i)=>{
+  const row=document.createElement('tr');
+  for(const x of ['PAB'[i],...v])row.insertCell().textContent=x;
+  return row;
+ }));
+ $('trace').disabled=!c.trace.length;marks=true;
+ $('marks').setAttribute('aria-pressed','true');
+ $('stage').style.aspectRatio=c.w+' / '+c.h;
+ zoom(false);unlockAt=Date.now()+380;section(2);write();
+}
+function step(delta){return queue[(at+delta+queue.length)%queue.length]?.id}
+$('filter').onchange=()=>render();
+$('jump').onchange=e=>render(e.target.value);
+$('prev').onclick=()=>render(step(-1));
+$('next').onclick=()=>render(step(1));
+$('skip').onclick=()=>render(step(1),'Skipped '+current.id+' · record unchanged');
+$('showAll').onclick=()=>{$('filter').value='all';render()};
+$('search').onsubmit=e=>{
+ e.preventDefault();const q=$('find').value.trim().toLowerCase();
+ const candidates=all.filter(c=>c.id.toLowerCase().includes(q));
+ const match=all.find(c=>c.id.toLowerCase()===q)||(/^\d+$/.test(q)&&all.find(c=>/^\d+$/.test(c.id)&&Number(c.id)===Number(q)))||(candidates.length===1&&candidates[0]);
+ if(!match||!q){$('note').textContent=candidates.length?'Choose a complete place ID.':'No matching place ID.';return}
+ if(!queue.includes(match))$('filter').value='all';
+ $('find').value='';render(match.id);
+};
+function decide(v){
+ if(v&&(!ready||Date.now()<unlockAt))return;
+ const id=current.id, last=votes.get(id), dest=v?step(1):id;
+ if(v!==last)historyLog.push({id,last});
+ if(v)votes.set(id,v);else votes.delete(id);
+ render(dest,(v?'Saved '+id+' · '+decisions[v]:'Cleared '+id));
+}
+buttons.forEach((b,i)=>b.onclick=e=>{if(e.detail<2)decide('AB?'[i])});
+$('clear').onclick=()=>decide(null);
+$('undo').onclick=()=>{
+ const h=historyLog.pop();if(!h)return;
+ if(h.last)votes.set(h.id,h.last);else votes.delete(h.id);
+ if(!predicates[$('filter').value](byId.get(h.id)))$('filter').value='all';
+ render(h.id,'Restored '+h.id);
+};
+$('forget').onclick=()=>{
+ if(!votes.size||!confirm('Remove all saved decisions for this packet from this device? Export the CSV first to keep a copy.'))return;
+ historyLog=[];votes.clear();$('filter').value='all';render(null,'Decisions cleared.');
+};
+function csvText(){
+ function cell(v){
+  let s=String(v??'');
+  if(typeof v==='string'&&/^[\s]*[=+@-]/.test(s))s="'"+s;
+  return '"'+s.replaceAll('"','""')+'"';
+ }
+ const rows=[['packet','volume','place','priority','review','source','x','y','z','onesheet','papyrus_ridge','seed_x','seed_y','seed_z','voluta_x','voluta_y','voluta_z','spiral_x','spiral_y','spiral_z']];
+ for(const c of all){
+  const v=votes.get(c.id),xyz=v==='A'?c.a:v==='B'?c.b:['','',''];
+  rows.push([pack.id,'20260102150214',c.id,c.priority,decisions[v]||'Pending',v==='A'?'AndreasHad04 VOLUTA':v==='B'?'Abd Elilah spiral-fit-repair':'',...xyz,c.one,c.ridge,...c.seed,...c.a,...c.b]);
+ }
+ return rows.map(row=>row.map(cell).join(',')).join('\r\n')+'\r\n';
+}
+$('save').onclick=()=>{
+ const csv=csvText();
+ $('manual').hidden=false;$('manual').value=csv;
+ $('status').textContent='CSV includes every place. If the download did not start, copy the text below.';
+ try{
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='PHerc139-'+pack.id.replace(/[^a-z0-9_-]/gi,'_')+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch{$('manual').select()}
+};
+function init(){
+ if(!all.length||typeof pack.id!=='string'||all.length!==byId.size||
+ all.some(c=>!c.id||typeof c.id!=='string'||c.images.length!==5||c.images.some(u=>!/^data:image\/(jpeg|jpg|png|webp);base64,/.test(u))||
+ !Object.hasOwn(words,c.one)||!Object.hasOwn(words,c.ridge)||c.points.length!==3||
+ !Array.isArray(c.trace)||[c.seed,c.a,c.b].some(p=>p.length!==3||!p.every(Number.isFinite)))){
+  warning('This packet has incomplete or duplicate entries. Check the inputs.');return
+ }
+ $('allids').replaceChildren(...all.map(c=>new Option(c.id,c.id)));
+ render(load());
+}
+init();
+</script>
+</html>
