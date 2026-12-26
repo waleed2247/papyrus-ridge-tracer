@@ -40,8 +40,8 @@ def grids(case, pairs):
         sha.update(np.ascontiguousarray(arr).tobytes())
     if sha.hexdigest() != DIGEST:
         raise ValueError(f"Expected the pinned {NAME} grid")
-    z = round((np.median(band[..., 2]) - 1.5) / 4) * 4 + 1.5
-    assert z == 6785.5
+    z = round(float(np.median(band[:, -1, 2])))
+    assert z == 6792
     area = k | s
 
     def crop(q, valid):
@@ -87,10 +87,10 @@ def samples(cache, pins, native, z, data):
     coords = [(q[ok, ::-1] - 1.5) / 4 for _, q, ok in data]
     points = np.vstack(coords)
     lo = np.minimum([lz, y, x], np.floor(points.min(0)).astype(int))
-    hi = np.maximum([lz+1, b, r], np.floor(points.max(0)).astype(int)+2)
+    hi = np.maximum([lz+2, b, r], np.floor(points.max(0)).astype(int)+2)
     if np.any(hi-lo > 700) or np.any(lo < 0):
         raise ValueError("Surface outside this CT region")
-    needed = set(cover([lz, y, x], [lz, b-1, r-1]))
+    needed = set(cover([lz, y, x], [lz+1, b-1, r-1]))
     base = np.floor(points).astype(int)
     # A 2x2x2 interpolation footprint reaches at most two chunks per axis.
     for ijk in np.ndindex(2, 2, 2):
@@ -101,7 +101,9 @@ def samples(cache, pins, native, z, data):
     if missing:
         raise ValueError(f"Unpinned L2 CT blocks {sorted(missing)}")
     ct = read_ct(cache, pins, 2, lo, hi)
-    plane = ct[lz-lo[0], y-lo[1]:b-lo[1], x-lo[2]:r-lo[2]]
+    layers = ct[lz-lo[0]:lz-lo[0]+2, y-lo[1]:b-lo[1], x-lo[2]:r-lo[2]]
+    w = (z-1.5)/4-lz
+    plane = (1-w)*layers[0]+w*layers[1]
     images = []
     for (_, _, ok), xyz in zip(data, coords):
         arr = np.full(ok.shape, np.nan)
@@ -111,7 +113,7 @@ def samples(cache, pins, native, z, data):
     if native is None:
         detail = plane[y0//4-y:y1//4-y, x0//4-x:x1//4-x]
     else:
-        a, b = (int(z), y0, x0), (int(z)+2, y1, x1)
+        a, b = (int(z), y0, x0), (int(z)+1, y1, x1)
         keys = {"_".join(map(str, (0, *p))) for p in cover(a, np.array(b)-1)}
         if not keys <= native.keys():
             raise ValueError("Native inset requires all 15 pinned level-0 chunks")
@@ -209,7 +211,7 @@ def render(data, z, images, paths, native, quality):
         add(f'<rect x="{x}" y="498" width="34" height="24" fill="{dark}"/>'
             f'<path d="M{x+4} 510h26" stroke="{color}" stroke-width="4"/>')
         label(x+44, 516, txt, 16, bold=True)
-    detail = "native CT, mean of slices 6785 and 6786" if native else "level 2 CT"
+    detail = "native CT, slice 6792" if native else "level 2 CT"
     label(pad, 826, f"Boxed detail   /   {detail}", 20, bold=True)
     for i, (name, q, ok) in enumerate(data):
         x = pad+i*(panel+gap)
@@ -240,7 +242,7 @@ def render(data, z, images, paths, native, quality):
             label(22+bar, h-13, "1 mm", 13, "white")
             add('</g>')
     label(pad, 1069, "XY intersections use valid mesh triangles. CT is level 2 (37.45 µm) except where stated. Brightness alone cannot establish sheet identity.", 15, light)
-    label(pad, 1092, "CT and reference mesh © Vesuvius Challenge / ESRF   ·   scan 20250728140407   ·   M. Nestorović benchmark   ·   CC BY-NC 4.0", 14, light)
+    label(pad, 1092, "CT and reference mesh · Vesuvius Challenge / ESRF   ·   scan 20250728140407   ·   M. Nestorović benchmark   ·   CC BY-NC 4.0", 14, light)
     add('</svg>')
     return "\n".join(svg) + "\n"
 
@@ -260,7 +262,7 @@ def main():
     paths = [section(q, ok, z) for _, q, ok in data]
     for quality in (84, 80, 76, 72, 68, 64, 60, 55, 50, 45, 40, 35, 30, 25):
         svg = render(data, z, images, paths, native is not None, quality).encode()
-        if len(svg) < 185000:
+        if len(svg) < 233000:
             with args.out.open("xb") as f:
                 f.write(svg)
             print(f"{args.out}   {len(svg)} bytes   JPEG {quality}   z {z}   native {native is not None}")

@@ -71,7 +71,7 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     for key in ('up','cases','predictions','out'):
         cli.add_argument(key,type=Path)
-    cli.add_argument('method',choices=('pilot','wide','transport','growpatch','snap','smooth'))
+    cli.add_argument('method',choices=('pilot','wide','transport','expanded','growpatch','snap','smooth'))
     cli.add_argument('--jobs',type=int,default=1)
     cli.add_argument('--chunk',type=int,default=200)
     cli.add_argument('--second',action='store_true')
