@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "read": 918,
+    "far": 505,
+    "near_dev": 13,
+    "ends": 15,
+    "step": 5,
+    "candidate_lines": 380
+  },
+  "n": 20,
+  "starts": "1e692561ef22cd55ab3df7c68b2fa1fe846d36b4b5e40c01513aec5d84a5ef27",
+  "paths": "4a9a0dabb1e596fd84b0b2ae258ff4e9b10590303162a972250cae80dc1060c0",
+  "ordered_paths": "597f0ee96692e2ff04294401d441fc41dffd1a13a4cab361eb3e15f85dfdbcda",
+  "bands": {
+    "6": 12,
+    "12": 8
+  },
+  "guide_sha256": "bc2352b6841670c7cec223cbfccb9d1988cef8c00e72713eea47fa3914700044"
+}
