@@ -1,0 +1,16 @@
+case,method,bad,components,largest_bad_component
+0139_w056__07_extend_side_k40_s320__L0,growpatch,12573,28,3253
+0139_w056__07_extend_side_k40_s320__L0,snap,12854,32,3303
+0139_w056__07_extend_side_k40_s320__L0,smooth,12504,29,3279
+0139_w057__07_extend_side_k40_s320__L1,growpatch,2130,27,658
+0139_w057__07_extend_side_k40_s320__L1,snap,1618,7,659
+0139_w057__07_extend_side_k40_s320__L1,smooth,1578,7,659
+0139_w057__07_extend_side_k40_s320__L0,growpatch,6160,30,4594
+0139_w057__07_extend_side_k40_s320__L0,snap,4344,28,2254
+0139_w057__07_extend_side_k40_s320__L0,smooth,4388,22,2359
+0139_w058__07_extend_side_k40_s320__L0,growpatch,15550,19,4422
+0139_w058__07_extend_side_k40_s320__L0,snap,13974,17,4423
+0139_w058__07_extend_side_k40_s320__L0,smooth,13629,17,4423
+0139_w058__07_extend_side_k40_s320__L1,growpatch,37201,22,17969
+0139_w058__07_extend_side_k40_s320__L1,snap,37075,27,18090
+0139_w058__07_extend_side_k40_s320__L1,smooth,36456,20,17918

@@ -2,6 +2,12 @@
 
 Grow a small papyrus surface from a checked starting band, trace fibers from a mask and choose paths for inspection. Everything runs on CPU.
 
+## Five continuous surfaces grown with VC3D
+
+[See the paired error maps and all five results](continuation/production/README.md) · [Refine a registered surface](continuation/production/REPLAY.md) · [Check the numbers offline](continuation/production/REPLAY.md#check-the-included-results-offline)
+
+We reran GrowPatch on five 15.2 mm extensions on PHerc. 139. A small M7 correction improved the benchmark score and connected reference area on each of three follow-up windows. Across all five, including one used to develop the correction, the mean score rose from **75.53 to 80.01**. The correction fixed 6,215 positions and damaged 1,156, gaining **13.23 mm²** of connected reference area. Three of five patches still failed. The trial measures reference agreement. Whether operators can save manual work remains open.
+
 ## Growing a checked strip on PHerc. 332
 
 [Run a CPU example from CT to TIFXYZ](continuation/joint/REPLAY.md) · [Inspect the 98 cases, including regressions](continuation/joint/README.md) · [Try one extra guide](continuation/joint/README.md#does-an-extra-point-help)

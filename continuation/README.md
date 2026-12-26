@@ -1,5 +1,7 @@
 # Where a papyrus surface leaves its reference
 
+**New comparison.** [Five continuous 15.2 mm GrowPatch runs](production/README.md) compare the registered VC3D outputs, two bounded corrections and a CT-only tracker. All five windows come from the 28 below. These results should not be counted as additional locations.
+
 A short extension can look convincing even when the same tracker fails a few millimetres later. We adapted Papyrus Ridge to the oblique edges in [Mihajlo Nestorović’s PHerc. 139 benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9). We used every single-edge extension, then compared the resulting surfaces with a second unrolling and tested what OneSheet retained.
 
 **Use this as a diagnostic.** GrowPatch and GrowPatch followed by SurfNet substantially outscored our experimental CT tracker. Our strongest result here is a reproducible way to inspect how a fit deteriorates as it grows. The scripts can score another operator's registered TIFXYZ surface on the same grid.
