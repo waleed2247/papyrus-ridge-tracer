@@ -10,6 +10,7 @@ import numpy as np
 from scipy.ndimage import label
 
 from continuous import CASES
+from growpatch import options,trial
 from generate_cases import check_source, digest, metadata
 
 
@@ -74,7 +75,7 @@ def main():
     cli.add_argument('method',choices=('pilot','wide','transport','expanded','growpatch','snap','smooth'))
     cli.add_argument('--jobs',type=int,default=1)
     cli.add_argument('--chunk',type=int,default=200)
-    cli.add_argument('--second',action='store_true')
+    options(cli)
     a=cli.parse_args()
     up=a.up.resolve()
     pins=check_source(up)
@@ -83,9 +84,9 @@ def main():
     torch.set_num_threads(1)
     rows=metadata(up)
     direct=a.method in ('growpatch','snap','smooth')
-    if a.second and not direct:
-        cli.error('second applies only to direct comparisons')
-    names=([CASES[2]] if a.second else CASES[:1]) if direct else CASES
+    if (a.second or a.trial) and not direct:
+        cli.error('trial selection applies only to direct comparisons')
+    names=[trial(a)] if direct else CASES
     jobs=[(a.method,name,a.predictions/(name+'.npz'),a.cases/name,
            pins['cases'][name],rows[name],a.out,a.chunk) for name in names]
     a.out.mkdir()

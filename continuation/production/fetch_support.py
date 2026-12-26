@@ -8,7 +8,7 @@ import time
 from urllib.request import urlopen
 import numpy as np
 from snap import profile
-from growpatch import CASE,SECOND
+from growpatch import options,trial
 
 BASE=('https://vesuvius-challenge-open-data.s3.amazonaws.com/'
       'PHerc0139/representations/predictions/surfaces/'
@@ -63,9 +63,9 @@ def main():
     cli.add_argument('level',type=Path)
     cli.add_argument('manifest',type=Path)
     cli.add_argument('--pins',type=Path)
-    cli.add_argument('--second',action='store_true')
+    options(cli)
     a=cli.parse_args()
-    name=SECOND if a.second else CASE
+    name=trial(a)
     with np.load(a.gp/(name+'.npz'),allow_pickle=False) as raw:
         q=raw['Q'][raw['VQ']].reshape(320,360,3)
     need=['.zarray']+keys(q)

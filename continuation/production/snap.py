@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from scipy import ndimage as nd
 
-from growpatch import CASE, SECOND
+from growpatch import options,trial
 
 OFFSETS=np.arange(-5,5.01,.5)
 
@@ -114,10 +114,10 @@ def main():
     p=ArgumentParser(description=__doc__)
     for k in ('gp','m7level','output'):
         p.add_argument(k,type=Path)
-    p.add_argument('--second',action='store_true')
+    options(p)
     p.add_argument('--smooth',action='store_true')
     a=p.parse_args()
-    name=SECOND if a.second else CASE
+    name=trial(a)
     mode=snap
     if a.smooth:
         from coherent import coherent

@@ -1,4 +1,4 @@
-"""Run pinned upstream GrowPatch G on the first full-width extension, without scoring."""
+"""Run pinned upstream GrowPatch G on one full-width extension, without scoring."""
 from argparse import ArgumentParser
 from pathlib import Path
 import hashlib
@@ -10,6 +10,21 @@ from generate_cases import check_source, digest
 
 CASE = '0139_w056__07_extend_side_k40_s320__L0'
 SECOND = '0139_w057__07_extend_side_k40_s320__L1'
+TRIALS = dict(A=CASE, B=SECOND, C='0139_w057__07_extend_side_k40_s320__L0',
+              D='0139_w058__07_extend_side_k40_s320__L0',
+              E='0139_w058__07_extend_side_k40_s320__L1')
+
+
+def options(parser):
+    g=parser.add_mutually_exclusive_group()
+    g.add_argument('--second',action='store_true')
+    g.add_argument('--trial',choices=tuple(TRIALS))
+
+
+def trial(args):
+    return TRIALS['B' if args.second else args.trial or 'A']
+
+
 RUNNER = '0c857fc1da404cda0bf2cda5d9d93611850d2849e3ef566a41ee3b667253596a'
 
 
@@ -21,7 +36,7 @@ def run(up,case,app,m7,normal,out):
     import bench
     from surfnet.infer.grow import grow_sheet
     from surfnet.common import tifxyz
-    if case.name not in (CASE,SECOND) or not app.is_file() or not (normal/'metadata.json').exists():
+    if case.name not in TRIALS.values() or not app.is_file() or not (normal/'metadata.json').exists():
         raise ValueError('check case and inputs')
     with np.load(case/'arrays.npz',allow_pickle=False) as src:
         if digest(src)!=pins['cases'][case.name]:
@@ -55,7 +70,7 @@ if __name__=='__main__':
     for key in ('up','cases','app','normal','out'):
         cli.add_argument(key,type=Path)
     cli.add_argument('m7')
-    cli.add_argument('--second',action='store_true')
+    options(cli)
     a=cli.parse_args()
-    run(a.up.resolve(),a.cases.resolve()/(SECOND if a.second else CASE),a.app.absolute(),a.m7,
+    run(a.up.resolve(),a.cases.resolve()/trial(a),a.app.absolute(),a.m7,
         a.normal.resolve(),a.out.resolve())
