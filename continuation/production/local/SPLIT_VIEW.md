@@ -34,3 +34,21 @@ The pair compares the M7-smoothed GrowPatch fit with the same fit after the loca
 </details>
 
 To evaluate practical use, try an [operator run](OPERATOR.md) on an eligible new patch. Report whether the output opened, which regions you kept or rejected and where it introduced an extra correction. A runnable input description and the first error message are useful even if the tool did not run. Omit private paths, credentials and restricted data.
+
+## Inspect the neighboring planes
+
+With the same cache, compute matched native XY sections at the central plane and at ±6 slices. Run from this directory with the work and prediction paths above.
+
+```sh
+python slices.py "$W" "$PRED" "$W/split-ct" "$W/PHerc139-neighboring-slices.png"
+```
+
+The columns correspond to the two rows of the discussion card. The orange contour is A and the blue dots are B throughout. The underlying algorithms switch letters between cases. The six planes are spaced by 56.172 µm within each case. The contours are intersections with each specific CT plane. The left panel in each pair shows the scan alone. The reference continuation is hidden.
+
+For review, record three decisions separately.
+
+* Does the path appear to move onto a neighboring sheet?
+* Might it be following a different layer within one sheet, or crossing between those layers?
+* Would you keep the path for flattening, edit it, or leave it unresolved?
+
+Uncertainty is a valid answer to either interpretation. A numerical miss against one mesh can occur in all of these situations. Neither a split between layers nor a change in the number of threshold errors independently establishes a sheet jump. Examine more planes or a longer stretch whenever the visible context is insufficient. Keep the original scores intact and record operator judgments separately.
