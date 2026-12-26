@@ -55,11 +55,25 @@ def cases(prefix,suffix):
         flags.update(low=seen<50,few=seen<30,split=20*top<19*seen,
                      changed=all(strong) and r['start_lead']!=r['growth_lead'])
         flags['extended'] = any(flags[k] for k in ('review','low','few','split','changed'))
-        if suffix=='_next':
-            f = read('flags_next')[key]
+        if suffix in ('_next','_lower'):
+            f = read('flags'+suffix)[key]
             if (int(f['voted'])!=seen or int(f['agree'])!=top or int(f['base'])!=flags['review']
                     or any(int(f[k])!=flags[k] for k in CHECKS[2:])):
                 raise ValueError('New decision changed '+key)
+        if suffix=='_lower':
+            x = read('stable_lower')[key]
+            with (HERE/'phases_lower.csv').open() as f:
+                rows = [q for q in csv.DictReader(f) if q['patch']==key]
+            if [q['offset'] for q in rows]!=['0','1','2','all'] or rows[0]['growth_seen']!=r['growth_seen']:
+                raise ValueError('Missing or changed offset '+key)
+            counts = [int(q['growth_seen']) for q in rows]
+            if counts!=[int(x[c]) for c in ('n0','n1','n2','dense')] or x['base']!=r['review']:
+                raise ValueError('Phase count mismatch '+key)
+            flags['low_all_three'] = max(counts[:3])<50
+            flags['unstable'] = min(counts[:3])<50<=max(counts[:3])
+            flags['stable'] = flags['review'] or flags['low_all_three']
+            if any(int(x[k])!=flags[k] for k in ('low_all_three','unstable')) or int(x['review'])!=flags['stable']:
+                raise ValueError('Stability check changed '+key)
         yield key,0 if prefix=='reference' else int(s['failed']),flags
 
 
@@ -68,7 +82,7 @@ def tables():
         ('ATLAS','screen',['45','55'],10),('ATLAS45','screen',['45'],5),
         ('ATLAS55','screen',['55'],5),('shifted','moved',['45','55'],10),
         ('unchanged','reference',['45','55'],10),('graph','screen',['_graph'],24),
-        ('next','screen',['_next'],32)]:
+        ('next','screen',['_next'],32),('lower','screen',['_lower'],32)]:
         items = [item for group in groups for item in cases(kind,group)]
         if len({k for k,_,_ in items})!=expected:
             raise ValueError('Unexpected sample count')
@@ -76,7 +90,7 @@ def tables():
             pairs = [(fail,r) for _,fail,r in items if subset=='all' or r['complete']==(subset=='complete')]
             if subset!='all' and len(pairs) in (0,len(items)):
                 continue
-            for k in CHECKS:
+            for k in CHECKS+(['low_all_three','unstable','stable'] if label=='lower' else []):
                 fail = sum(y for y,r in pairs)
                 hit = sum(y and r[k] for y,r in pairs)
                 false = sum((1-y) and r[k] for y,r in pairs)

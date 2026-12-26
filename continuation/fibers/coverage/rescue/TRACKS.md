@@ -1,5 +1,7 @@
 # When all the votes agree but most vertices have no vote
 
+**Follow-up.** We [verified the returned vertex maps and tested on another scroll](external/RESULTS.md). The 19/19 figure below comes from the development cases. The new primary test missed two of eight failures.
+
 **Six of the seven PHerc. 139 fits that passed both OneSheet checks despite failing the benchmark had track votes on fewer than half their vertices.** For the seventh, the cutter kept 83% of the patch but only 70% of the new growth. These are two different reasons to inspect an extension.
 
 [Map track support from cached windings](#map-track-support) · [52 fits](track_support.csv) · [All scores](track_scores.csv) · [Cutoff sensitivity](track_sweep.csv) · [Reproduction](#reproduce-the-tables)
@@ -20,7 +22,7 @@ The other 39 fits are alternate CT settings at those same 13 cases. A failure me
 | Either original check plus low coverage | 18 | 8 |
 | Either original check plus low coverage and growth-only cutter warning | **19** | **8** |
 
-The last row keeps all 20 original referrals and adds seven. It sends **27 of 39** fits to review. The extra checks were combined after seeing these results. The independent operator measured the winding votes. The new rule still needs a prospective test.
+The last row keeps all 20 original referrals and adds seven. It sends **27 of 39** fits to review. The extra checks were combined after seeing these results. The independent operator measured the winding votes. The [prospective PHerc. 332 result](external/RESULTS.md) was 6/8 failures and 1/2 successes on ten primary ATLAS fits.
 
 - **Coverage** is `seen / vertices`. The denominator includes every valid stride-four vertex on the whole patch, even outside the numbered tracks’ height range. We mark low coverage when `2 × seen < vertices`. Zero support requests review even if the fit is good. Agreement only counts vertices that voted. OneSheet requires at least 30 votes and at least 95% agreement.
 - **Growth** uses the existing full cutter run. The extra warning counts only eligible quads with all four corners in new growth and checks whether fewer than 80% survived. On w059 L1, narrow principal, all 238 start quads and all 17 boundary quads survived. Of the growth quads, only 213/306 survived. This fit had 476/720 track votes and 97.27% agreement.
@@ -55,7 +57,7 @@ The script runs locally without solving tracks again. It checks the grids, upstr
 
 **Status.** The public tables contain totals. They cannot locate individual missing votes. The renderer and vote reconstruction were tested with synthetic numbered tracks on the 52 real grids (18,960 valid vertices), including rejection of mismatched results. Actual per-vertex maps await a cache replay. No vote positions have been inferred from totals.
 
-**Next test, specified before seeing the vertex maps.** Keep the four review triggers above. Separately report growth-only support below half, fewer than 30 growth votes, less than 95% agreement among growth votes, and a change of leading winding between start and growth when both meet the 30-vote and 95% tests. Use the patch angle convention throughout. Count both new failure referrals and new false alarms, keeping controls separate. A new set of patches is still needed to evaluate transfer.
+**Regional checks, specified before seeing the vertex maps.** Keep the four review triggers above. Separately report growth-only support below half, fewer than 30 growth votes, less than 95% agreement among growth votes, and a change of leading winding between start and growth when both meet the 30-vote and 95% tests. Use the patch angle convention throughout. Count both new failure referrals and new false alarms, keeping controls separate. The [returned vertices and transfer tests](external/RESULTS.md) are now available.
 
 ## Reproduce the tables
 

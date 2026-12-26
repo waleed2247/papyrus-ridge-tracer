@@ -1,5 +1,9 @@
 # First external test of the PHerc. 139 review rule
 
+[**Results on 98 new PHerc. 332 extensions**](RESULTS.md) · [Reproduce the tests](REPLAY332.md) · [Original freeze](https://github.com/waleed2247/papyrus-ridge-tracer/tree/96358a0e465269dc062d6ce9e09a5839dc786049/continuation/fibers/coverage/rescue/external)
+
+The frozen four checks referred 6/8 failures and 1/2 successes in the ten primary ATLAS cases. Later graph tests examined growth coverage and sampling stability separately. The protocol below is the original plan.
+
 Frozen before scoring new surfaces. Development used [these 39 fits](../TRACKS.md) at 13 known sites on PHerc. 139. Those fits, the original 28 extensions and their between-sample perturbations are ineligible for this test.
 
 ## Decision
