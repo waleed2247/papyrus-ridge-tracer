@@ -1,0 +1,17 @@
+# Can a local edit beat both raw and smoothed GrowPatch on long surfaces?
+
+This is a prospective **method lock on five familiar surfaces**. We know their existing scores, maps and early disagreements. In particular, w056 L0 and w058 L1 showed early neighborhoods where wide CT was closer to a public reference. These observations motivated the intervention. This cannot serve as an independent holdout. Freeze the exact [proposal](repair.py), [inference](predict.py), [geometry checks](verify.py) and [scoring](score.py) before running the new correction. Do not replace cases or tune against the results. Publish the outcome including failures.
+
+## Intervention
+
+Use all five [previous comparison trials](../README.md), the same registered 320 × 40 seed and the entire 320 × 320 extension (nominal 15.19 mm square, 47.46 µm pitch). Start from smooth. Use both existing wide and 3D transport CT predictions. They share CT and can make correlated mistakes. No new landmark, acceptance click or truth-derived spacing. The same nominal 13 × 9.4 / 9.362 voxel sheet spacing applies to all five proposals.
+
+Project the disagreement with the average CT surface along its local normals. Require both CT forecasts to agree within 0.30 nominal sheets in that direction. Require a signed majority beyond half a sheet in an 11 × 11 neighborhood centered in early growth. Expand only through connected estimates on the same side with at least a quarter-sheet separation. Smooth and taper this displacement, capping the proposal at two nominal spacings. The first 96 columns bound the edit, including an exit taper. Leave every later vertex and every approved vertex unchanged. Two sheets is a search bound, **not** a guarantee of a correct edit. The earlier M7-only edit has a much smaller two-voxel limit.
+
+Damp the displacement near triangle reversals, new sharp folds and principal stretch outside 0.5–2 relative to the input. If checks still fail after 20 rounds, leave that patch unchanged. Measure the result on the whole grid including the seam. No fallback to a different candidate using scores.
+
+## Decision
+
+Compare against **each** of unmodified and smooth GrowPatch using the same upstream CPU evaluator and all 512,000 growth positions. Charge uncovered positions and normal errors at or beyond half the benchmark's own spacing. More than 10% bad sites fails a window. Measure physical reference area on passing quads edge-connected to the first new column. Score uses the pinned upstream partial credit function. No exclusions around edits.
+
+Require higher mean score, fewer total errors, greater summed connected reference area, and no additional failed windows against either comparator. Also require unchanged checked vertices and no new folds, reversed faces, collapsed edges, degenerate faces, touched degenerate faces or severe strain against smooth. This is an aggregate test. Report every individual regression, fixed and damaged positions and connected area. Show results by growth distance and count both directions of flips at the inner and outer one-cell boundary of the edit next to unchanged vertices, including the approved band. A new failure, loss or seam error must be disclosed even if a cohort improves. Avoid claims of physical sheet identity, time saved, independent adoption or global non-intersection. A gain concentrated near the strip is not evidence of better growth deep in the patch.
