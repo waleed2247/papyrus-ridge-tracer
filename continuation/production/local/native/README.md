@@ -18,6 +18,8 @@ PATCH is the native folder containing x.tif, y.tif, z.tif and meta.json. This ex
 2. Check `audit.json` for the scan, bias, applied count, maximum shift and chunk hashes. A missing audit means the run is incomplete. `short_or_missing` leaves the mesh alone. Avoid treating an unchanged surface as evidence of correctness.
 3. Check whether the surface stays on the desired layer, including where the sheet splits into layers. An edit can pull a good fit away. Restore the original whenever you are unsure.
 
+The tool protects generation values of one or less and zero-mask cells even outside an approved rectangle. It accepts `generation`, `generations` and `mask` with either TIFF extension (`.tif` or `.tiff`) in any letter case. It refuses duplicate channels for the same role. The published comparisons used `generations.tif`. Synthetic tests cover the alternate filenames.
+
 No GPU, model training, benchmark masks, CT volume or reference mesh is required for the default. The download flag fetches just the M7 header and interpolation chunks. The server sees chunk indices. No geometry is uploaded. For offline reuse, omit the flag and keep the same cache. Pass a previous audit with `--pins` to check that every requested chunk matches. Otherwise the first run records observed hashes. Use a new output path every time. For compressed TIFFs install imagecodecs if your tifffile build needs it.
 
 ### Scope

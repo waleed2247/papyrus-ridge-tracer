@@ -69,5 +69,4 @@ def verify(folder,n,glob,arm):
 if __name__=='__main__':
     verify(ROOT/'default53',53,'geometry53.csv','native_smooth')
     verify(ROOT/'experimental53',53,'geometry53.csv','native_ct')
-    if (ROOT/'confirmation88').is_dir():
-        verify(ROOT/'confirmation88',88,'geometry88.csv','native_smooth')
+    verify(ROOT/'confirmation88',88,'geometry88.csv','native_smooth')

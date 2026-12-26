@@ -2,7 +2,11 @@
 
 **[Start here for ordinary VC3D GrowPatch TIFXYZ](continuation/production/local/native/README.md)** · [Results on 88 additional PHerc. 332 patches](continuation/production/local/native/confirmation88/summary.csv) · [Reproduce both tests](continuation/production/local/native/REPLAY.md)
 
-The native CPU command takes your original TIFXYZ and an explicitly checked side, then writes a separate review copy. No benchmark masks are required. On 88 further short PHerc. 332 extensions, bounded M7 smoothing reduced reference errors from 6,021 to 5,829. Fifteen patches improved, 69 tied and four regressed on error count. One failed window passed and none newly failed. The change in connected reference area was small, +0.444 mm². Manual time savings and physical sheet identity remain open.
+The CPU tool proposes small corrections to a GrowPatch surface next to an edge you have checked. It writes a separate TIFXYZ for inspection in VC3D and leaves the original intact. The default uses the public M7 surface prediction. It needs no benchmark masks.
+
+**What changed in the [second comparison](continuation/production/local/native/CONFIRM.md)?** The tool proposed edits on all 88 short PHerc. 332 extensions. Compared with raw GrowPatch, 15 had fewer reference errors, 69 tied and four got worse. Across 140,800 sampled positions, errors fell from 6,021 to 5,829 (4.28% to 4.14%). Connected reference area rose by 0.444 mm² over a baseline of 287.080 mm². One failed window passed and none newly failed.
+
+**What would make this useful to an unwrapper?** We still need to measure how much independently checked papyrus a person can finish per minute with and without these suggestions, including time spent rejecting edits. The current comparisons measure agreement with reference meshes. They cannot establish physical sheet identity or time saved.
 
 **CT caution.** On the first 53 short native runs, the additional CT repair harmed both cases it changed, adding 657 errors over smoothing. It is off by default on native grids. The long PHerc. 139 results below used a different, registered grid. Keep those conclusions separate.
 

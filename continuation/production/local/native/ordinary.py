@@ -18,9 +18,17 @@ from snap import samples
 from repair import proposal, unsafe, mesh
 
 
+def channel(s,*stems):
+    """Use the same TIFF aliases that grow_io accepts and preserves."""
+    names=[name for name in s.channels if Path(name).stem.lower() in stems]
+    if len(names)>1:
+        raise ValueError('ambiguous '+stems[0]+' channels')
+    return s.channels[names[0]] if names else None
+
+
 def selection(s,box):
     """Checked coordinates are *always* in input row, column order."""
-    gen=s.channels.get('generations.tif')
+    gen=channel(s,'generation','generations')
     if gen is not None and gen.dtype.kind not in 'iu':
         raise ValueError('expected integer generations')
     if box is None:
@@ -140,10 +148,12 @@ def run(source,out,scan,side,box,ct,level,download=False,pins=None):
         raise ValueError('outside scan bounds')
     checked=selection(s,box)
     movable=s.valid&~checked
-    if 'generations.tif' in s.channels:
-        movable &= s.channels['generations.tif']>1
-    if 'mask.tif' in s.channels:
-        movable &= s.channels['mask.tif']!=0
+    gen=channel(s,'generation','generations')
+    mask=channel(s,'mask')
+    if gen is not None:
+        movable &= gen>1
+    if mask is not None:
+        movable &= mask!=0
     movable=ndi.binary_erosion(s.valid,np.ones((3,3),bool))&movable
     q=io.orient(s.xyz,side)
     k=io.orient(checked,side)
