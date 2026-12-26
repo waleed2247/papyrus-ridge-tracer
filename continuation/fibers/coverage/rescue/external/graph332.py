@@ -36,7 +36,7 @@ def get(file,url,pin):
     return file
 
 
-def candidates(root,start=0,stop=300):
+def candidates(root,start=0,stop=300,z0=5500):
     inv=get(root/'raw_INVENTORY.json',BASE+'INVENTORY.json',INVENTORY)
     pins={e['path'][len(PREFIX):]:e['sha256'] for e in json.loads(inv.read_bytes())['entries']
           if e['path'].startswith(PREFIX)}
@@ -48,7 +48,7 @@ def candidates(root,start=0,stop=300):
     def eligible(name):
         meta=json.loads(file(name+'/meta.json').read_bytes())
         low,high=meta['bbox']
-        return high[2]>=5500 and low[2]<=6500 and meta['area_vx2']>72000
+        return high[2]>=z0 and low[2]<=z0+1000 and meta['area_vx2']>72000
     with ThreadPoolExecutor(8) as pool:
         chosen=[name for name,ok in zip(names[start:stop],pool.map(eligible,names[start:stop])) if ok]
         list(pool.map(file,[name+'/'+a+'.tif' for name in chosen for a in 'xyz']))
@@ -57,13 +57,13 @@ def candidates(root,start=0,stop=300):
         yield name,grid
 
 
-def sample(grid,prev,exclude=None):
+def sample(grid,prev,exclude=None,z0=5500):
     valid = (grid>0).all(2)
     r,c = [np.arange(0,n-1,CELL/20) for n in valid.shape]
     i,j = r.astype(int)[:,None], c.astype(int)[None,:]
     u,v = (r[:,None]-i)[...,None], (c[None,:]-j)[...,None]
     xyz = ((1-u)*((1-v)*grid[i,j]+v*grid[i,j+1])+u*((1-v)*grid[i+1,j]+v*grid[i+1,j+1])).astype('<f4')
-    ok=valid[i,j]&valid[i+1,j]&valid[i,j+1]&valid[i+1,j+1]&(xyz[...,2]>=5500)&(xyz[...,2]<6500)
+    ok=valid[i,j]&valid[i+1,j]&valid[i,j+1]&valid[i+1,j+1]&(xyz[...,2]>=z0)&(xyz[...,2]<z0+1000)
     if exclude is not None:
         ok[ok] = ~np.isfinite(exclude.query(xyz[ok],distance_upper_bound=2*CELL)[0])
     for trans in (False,True):
