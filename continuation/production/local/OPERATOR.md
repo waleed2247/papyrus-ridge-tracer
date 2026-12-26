@@ -1,6 +1,21 @@
 # Inspect a local repair on PHerc. 139
 
-Use scan 20250728140407, level 0 XYZ in 9.362 µm voxels. The input is a registered 47.46 µm grid with a 320 × 40 checked strip on the left and a 320 × 320 extension. Exterior padding must be −1. Use the same wrapper run for both steps. A raw GrowPatch grid or another scan will not work.
+Use scan 20250728140407 in level 0 XYZ (9.362 µm voxels). This tool accepts a 47.46 µm registered grid with 320 rows, a checked strip of 40 columns on the left and 320 growth columns. The exterior is padded with −1. It expects the [RectoLocalScrollSolvers](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9) wrapper output. Confirm registration and scan identity yourself if metadata is missing. Raw GrowPatch solver grids need registration first.
+
+## One command with a cache
+
+From this directory in Python 3.12, set RUN to the folder containing `surface/`, `known.png` and `area.png`. Keep `report.json` if available. Supply separate output and cache paths. The output path must be new.
+
+```sh
+python -m pip install -r ../requirements.txt
+python try_run.py "$RUN" ./review ./cache --download
+```
+
+This computes the M7 correction and then the two CT forecasts and local edit. It requests public chunks by their indices, so the server can see roughly which parts of the scroll you use. It never uploads the mesh or masks. For the tested strips budget several hundred MB for the cache. The helper fetches only needed M7 and level 2 CT chunks. It checks available CT hashes and lists any previously unpinned CT keys in `new-ct-keys.json`. M7 hashes are recorded on first use. Omit `--download` to require a populated cache. No GPU, reference or leaderboard is required.
+
+Compare the original with `review/smooth/surface.tifxyz` and `review/candidate/surface.tifxyz` in CT. Inspect `review/candidate/shift_vox.tif` for edit locations and `review/candidate/audit.json` for the decision. Treat any exception as an incomplete run. The original is never overwritten. Please report the scan, whether the candidate was useful, regions you reverted and any time spent correcting it. A refusal or a harmful edit is useful evidence too.
+
+## Existing offline files
 
 Run from this directory in a Python 3.12 environment with [the operator dependencies](../requirements.txt). Use existing local files. Nothing is downloaded or submitted.
 
