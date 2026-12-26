@@ -1,0 +1,42 @@
+{
+  "A": {
+    "case": "0139_w056__07_extend_side_k40_s320__L0",
+    "normals": "73f2c7a51160c7587622506a558fd36387151c3d52ed952449335b72b4b7d34b",
+    "spacing_vox": 13.363763048331275
+  },
+  "B": {
+    "case": "0139_w057__07_extend_side_k40_s320__L1",
+    "normals": "82d638023811bf66b0d01464aad4761875327a9ef0d877247b9481fca28ab5c5",
+    "spacing_vox": 11.961970238928279
+  },
+  "C": {
+    "case": "0139_w057__07_extend_side_k40_s320__L0",
+    "normals": "3a1ae73aa93eccdfe44dd6de9d5db2d8720c1d624814e0e7bca1755191dc66dc",
+    "spacing_vox": 11.961970238928279
+  },
+  "D": {
+    "case": "0139_w058__07_extend_side_k40_s320__L0",
+    "normals": "0286df7b72df2ad12d5300fd49d605657bfa459b845874c91ad54c032b0d857f",
+    "spacing_vox": 12.41671770505891
+  },
+  "E": {
+    "case": "0139_w058__07_extend_side_k40_s320__L1",
+    "normals": "a1c185a09baa915f37d1b31650f1269b32e5a6ab081abf27dceaf45bcfcbb33d",
+    "spacing_vox": 12.41671770505891
+  },
+  "F": {
+    "case": "0139_w056__07_extend_side_k40_s320__F",
+    "normals": "fb716029d05de6b6694959a4f3c510ec719a011ff43c1598f20bd722c8ceabde",
+    "spacing_vox": 13.363763048331275
+  },
+  "G": {
+    "case": "0139_w058__07_extend_side_k40_s320__G",
+    "normals": "7a0101329aa34c35aead0a1059b4d81a0798b3854715e10d4b59e178820d8092",
+    "spacing_vox": 12.41671770505891
+  },
+  "H": {
+    "case": "0139_w059__07_extend_side_k40_s320__H",
+    "normals": "232c8e43c7b0630a33299a13e45e040b0ebf993fb3d2fd106e9940358289cae7",
+    "spacing_vox": 12.65629699110618
+  }
+}

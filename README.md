@@ -10,6 +10,10 @@ The CPU tool proposes small corrections to a GrowPatch surface next to an edge y
 
 **CT caution.** On the first 53 short native runs, the additional CT repair harmed both cases it changed, adding 657 errors over smoothing. It is off by default on native grids. The long PHerc. 139 results below used a different, registered grid. Keep those conclusions separate.
 
+**[Selective review on continuous PHerc. 139 extensions](continuation/production/local/selective/README.md)** · [Three matched strips with Udeme Ekanem’s tiled blend](continuation/production/local/selective/results/strip.csv) · [Timed review protocol](continuation/production/local/selective/CLOCK.md)
+
+On eight previously studied registered extensions, limiting edits to 128 of 512 blocks gained 6.75 mm² of connected reference area over GrowPatch. Full smoothing gained 17.04 mm² with 510 blocks changed. On the three narrow strips the selective method tied GrowPatch and missed the predeclared three-way goal. The blend had fewer errors on two strips, with a larger loss on the third. Human productivity remains unmeasured.
+
 ## Registered PHerc. 139 experiment
 
 **Find and repair local disagreements near a checked papyrus edge.** This CPU experiment starts from a registered VC3D GrowPatch surface, aligns it to the public M7 prediction, then uses two CT traces to propose a local correction. The checked strip stays fixed. The operator gets separate TIFXYZ candidates, a displacement map and an audit record. Inspect both results on CT before accepting a change.
