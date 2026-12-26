@@ -6,7 +6,7 @@ We grew one CT surface from each point without seeing the continuation or being 
 
 [Plan before fitting](https://github.com/waleed2247/papyrus-ridge-tracer/blob/14805bdffb0bb3b5f08ebe7b2a409b7d06a68822/continuation/contact139/PROTOCOL.md) · [Locked solver before running](https://github.com/waleed2247/papyrus-ridge-tracer/tree/f178dcc9d5c89388af2f132dbce4fec828dd71b6/continuation/contact139) · [Archive and per-patch commitments](lock.json)
 
-**[Local recovery follow-up](recovery/README.md).** After unblinding, the revised fit passed six of these twelve development walks. On 20 fresh registered walks, two gains and two losses left it tied at 6/20 with shorter mean retention. The original blind results below stand.
+**[Local recovery follow-up](recovery/README.md).** After unblinding, the revised fit passed six of these twelve development walks. On 20 fresh registered walks, two gains and two losses left it tied at 6/20 with shorter mean retention. On another 20 walks the single-guide method produced no passes. [Replay both follow-ups from public data](recovery/PUBLIC.md). The original blind results below stand.
 
 ## Where the surface goes
 

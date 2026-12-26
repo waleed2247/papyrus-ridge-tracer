@@ -1,5 +1,7 @@
 # Replaying contact recovery
 
+For the two registered samples, start with the [public replay](PUBLIC.md). It reconstructs the selected walks, fits the surfaces and checks the scores. The historical steps below cover the development set, original exclusions and first experiment.
+
 Run from `continuation/contact139/recovery` in a clean checkout. Use a fresh output path. The runs used CPython 3.12, NumPy 2.3.5, SciPy 1.17.0, tifffile 2026.12.12, requests and OpenCV 4.12.0. The fitter has no OpenCV dependency. The evaluator uses it for interpolation. Keep the fitting and evaluation directories separate. Check your environment with the synthetic test first.
 
 ```sh
@@ -49,4 +51,4 @@ PYTHONPATH="$EVAL:$PYTHONPATH" python evaluate.py "$W/new" 20 predictions.json \
 
 The scoring wrapper calls AndreasHad's original walk and checks each event using its unrounded sample index. `over` is the first sample strictly more than 4.5 voxels from the interpolated surface. `edge` records the last supported point before the boundary. `walk_end` records the last sample when the supplied trace ends first. These last two distances are lower bounds. The 240-voxel registered walks support only about 2.24 mm. `hole` would stop at the last supported sample before missing coverage. A return never erases an excursion.
 
-The results CSV records proposed mesh angles, even for refusals. The delivered geometry in refused cases is the original. Patch timing excludes downloads, geometry checks, file I/O and human review. Repeated wall-clock times will differ. If the external data or original scorer is unavailable, the summary tables and prediction digests remain readable, but the full test cannot be independently rerun from this repository alone.
+The results CSV records proposed mesh angles, even for refusals. The delivered geometry in refused cases is the original. Patch timing excludes downloads, geometry checks, file I/O and human review. Repeated wall-clock times will differ. Rebuilding the development experiment and auditing all exclusions requires the original starts. The public replay uses a separate scorer for the registered walks.

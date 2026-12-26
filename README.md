@@ -16,6 +16,8 @@ On eight previously studied registered extensions, limiting edits to 128 of 512 
 
 **[Independent CT review of twelve single-point patches](continuation/contact139/README.md).** [AndreasHad](https://github.com/AndreasHad04/) deliberately picked contacts where his own [VOLUTA PHerc. 139 v1.1](https://github.com/AndreasHad04/pherc139-unrolled) turns lost a hand-traced fibre. See his [interactive viewer](https://andreashad04.github.io/pherc139/) and [viewer repository](https://github.com/AndreasHad04/pherc139). Our frozen CT fit held to 2 mm on **2/12** starts. On two others, the first distance warning came about 0.4 mm before the visible move to a neighbouring sheet. This separate experiment tests where to inspect a contact. It does not measure GrowPatch correction speed.
 
+**[CT contact recovery](continuation/contact139/recovery/README.md).** On 20 fresh registered fibre walks the automatic method gained two 2 mm passes and lost two. On a separate 20, a simulated guide at 1.5 mm produced no passes. Both methods remain experimental. [Reproduce both comparisons from public data](continuation/contact139/recovery/PUBLIC.md).
+
 ## Registered PHerc. 139 experiment
 
 **Find and repair local disagreements near a checked papyrus edge.** This CPU experiment starts from a registered VC3D GrowPatch surface, aligns it to the public M7 prediction, then uses two CT traces to propose a local correction. The checked strip stays fixed. The operator gets separate TIFXYZ candidates, a displacement map and an audit record. Inspect both results on CT before accepting a change.
