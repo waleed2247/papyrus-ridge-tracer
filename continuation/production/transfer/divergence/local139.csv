@@ -1,0 +1,16 @@
+trial,case,method,full,row,col,gap,half,crossed,ct_center,ct_bad,ct_mean,gp_center,gp_bad,gp_mean,smooth_center,smooth_bad,smooth_mean
+A,0139_w056__07_extend_side_k40_s320__L0,wide,holes or irregular footprint,160,45,18.644078519,6.681881524,1,0,0,0.17742,1,121,14.71613,1,121,15.63871
+A,0139_w056__07_extend_side_k40_s320__L0,transport,holes or irregular footprint,162,45,16.818608632,6.681881524,1,0,3,4.25806,1,121,14.71613,1,121,15.63871
+A,0139_w056__07_extend_side_k40_s320__L0,expanded,holes or irregular footprint,162,45,16.818608632,6.681881524,1,0,3,4.25806,1,121,14.71613,1,121,15.63871
+B,0139_w057__07_extend_side_k40_s320__L1,wide,holes or irregular footprint,283,55,6.015121797,5.980985119,1,0,25,1.0129,0,0,0.53226,0,0,0.0
+B,0139_w057__07_extend_side_k40_s320__L1,transport,holes or irregular footprint,5,58,6.05153527,5.980985119,1,0,21,0.6,0,0,0.92258,0,0,0.0
+B,0139_w057__07_extend_side_k40_s320__L1,expanded,holes or irregular footprint,5,58,6.05153527,5.980985119,1,0,21,0.6,0,0,0.92258,0,0,0.0
+C,0139_w057__07_extend_side_k40_s320__L0,wide,accepted,214,55,6.187951683,5.980985119,1,0,84,5.42581,0,0,0.0,0,0,0.0
+C,0139_w057__07_extend_side_k40_s320__L0,transport,accepted,5,69,6.070757183,5.980985119,1,0,51,0.82581,0,0,0.03548,0,0,0.03548
+C,0139_w057__07_extend_side_k40_s320__L0,expanded,accepted,5,69,6.070757183,5.980985119,1,0,51,0.82581,0,0,0.03548,0,0,0.03548
+D,0139_w058__07_extend_side_k40_s320__L0,wide,holes or irregular footprint,303,49,6.359655478,6.208358853,1,0,0,0.78065,0,0,0.0,0,0,0.0
+D,0139_w058__07_extend_side_k40_s320__L0,transport,holes or irregular footprint,125,74,6.565222199,6.208358853,1,0,0,0.0,0,0,0.0,0,0,0.0
+D,0139_w058__07_extend_side_k40_s320__L0,expanded,collapsed or reversed grid line,285,62,6.252296947,6.208358853,1,0,0,0.0,0,0,0.0,0,0,0.0
+E,0139_w058__07_extend_side_k40_s320__L1,wide,accepted,192,45,6.757580145,6.208358853,1,0,0,0.0,1,45,3.0871,1,52,2.83871
+E,0139_w058__07_extend_side_k40_s320__L1,transport,accepted,188,47,6.352725963,6.208358853,1,0,0,0.24839,1,86,4.4,1,86,4.11613
+E,0139_w058__07_extend_side_k40_s320__L1,expanded,accepted,188,47,6.352725963,6.208358853,1,0,0,0.24839,1,86,4.4,1,86,4.11613

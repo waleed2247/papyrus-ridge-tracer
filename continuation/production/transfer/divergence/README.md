@@ -2,7 +2,7 @@
 
 **Yes for one simulated decision, with an important limit.** On 43 previously scored PHerc. 332 windows we kept the same 21 requests and changed the point within each patch. The guarded CT selector gained 2.29 mm² of connected reference area and two more patches passed. Simply using GrowPatch without a guide still did better than either guided CT strategy.
 
-[Try the split locator on two registered meshes](LOCATE.md) · [See the additional test starting from refined GrowPatch](#does-it-add-anything-to-refined-growpatch)
+[Try the split locator on two registered meshes](LOCATE.md) · [See the additional test starting from refined GrowPatch](#does-it-add-anything-to-refined-growpatch) · [See the five PHerc. 139 comparisons](EARLY139.md)
 
 [Locked plan](https://github.com/waleed2247/papyrus-ridge-tracer/blob/26e80a6f3dd364a3e1d9f81ab489178ef6d25db8/continuation/production/transfer/divergence/PLAN.md) · [Point choices](points.csv) · [Per-window outcomes](decisions.csv) · [All comparisons](comparison.csv)
 
