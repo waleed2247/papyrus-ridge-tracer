@@ -1,0 +1,104 @@
+{
+  "unreviewed_benchmark": true,
+  "rows": [
+    {
+      "place": "002",
+      "status": "candidate",
+      "shape": [
+        9,
+        122
+      ],
+      "sha256": "945f03d44b999bccef80ec428f00775694b7985c6e782a03e2d760e818823343",
+      "length_mm": 1.22799,
+      "end_um": 13.37
+    },
+    {
+      "place": "012",
+      "status": "candidate",
+      "shape": [
+        9,
+        107
+      ],
+      "sha256": "c522ad8eb5ed66fa9e2993907475a833a84c838be758647313e98419f96300dd",
+      "length_mm": 1.05342,
+      "end_um": 32.78
+    },
+    {
+      "place": "017",
+      "status": "candidate",
+      "shape": [
+        9,
+        107
+      ],
+      "sha256": "cae1d7bfbc34eef8f49c7c5f3c1c21939447c7222cb2f401812ade4d884539fd",
+      "length_mm": 1.06135,
+      "end_um": 34.04
+    },
+    {
+      "place": "028",
+      "status": "candidate",
+      "shape": [
+        9,
+        108
+      ],
+      "sha256": "f5aa9ce3d28787eb2981bbe73b0b92784c0c0bd40f96e1b81ea14b0ab0edf4fc",
+      "length_mm": 1.06077,
+      "end_um": 17.53
+    },
+    {
+      "place": "039",
+      "status": "candidate",
+      "shape": [
+        9,
+        102
+      ],
+      "sha256": "deff7235d2017db78ac57689f0bc4e5bc7223a5f7944516f34bbb4927bf1bd75",
+      "length_mm": 1.02585,
+      "end_um": 32.75
+    },
+    {
+      "place": "048",
+      "status": "candidate",
+      "shape": [
+        9,
+        100
+      ],
+      "sha256": "f782ecc5442a1b65345a772a8e7dc8c875861d7a4b6e28fecc3a82c016e9d223",
+      "length_mm": 1.02191,
+      "end_um": 13.32
+    },
+    {
+      "place": "052",
+      "status": "candidate",
+      "shape": [
+        9,
+        104
+      ],
+      "sha256": "c680f813dc0cfb2a3cbc556028929ab91ae0e8e9eca7d0238ff5814bd224b5d9",
+      "length_mm": 1.04389,
+      "end_um": 3.84
+    },
+    {
+      "place": "060",
+      "status": "candidate",
+      "shape": [
+        9,
+        114
+      ],
+      "sha256": "403ecdd86bd814871acaf8f3e70b770824949cf2573ad7400c516f9ac9b38531",
+      "length_mm": 1.14384,
+      "end_um": 9.89
+    },
+    {
+      "place": "098",
+      "status": "candidate",
+      "shape": [
+        9,
+        105
+      ],
+      "sha256": "516d50d592a5f612ce5a5a7bb770c7463f1ca4727918815166f370ec736631d2",
+      "length_mm": 1.04556,
+      "end_um": 10.64
+    }
+  ]
+}

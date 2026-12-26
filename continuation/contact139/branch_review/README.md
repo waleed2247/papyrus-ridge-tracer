@@ -1,8 +1,8 @@
 # Where should an unwrapper look first?
 
-**Inspect a choice between two unrollings on real PHerc. 139 CT.** Open an offline review file to follow a sheet from P through five parallel sections, toggle the CT trace, and export A, B or uncertain. A choice exports full-resolution XYZ for checking in VC3D. Neither source mesh is edited.
+**Inspect a choice between two unrollings on real PHerc. 139 CT.** Open an offline review file to follow a sheet from P through five parallel sections, toggle the CT trace, and export A, B or uncertain. A choice exports full-resolution XYZ for checking in VC3D. A supported choice can generate a separate narrow TIFXYZ strip. Neither source mesh is edited. The post-test strip exporter also generated the known miss at 048, so inspect every route.
 
-[Rebuild the review file](REPLAY.md) · [Use a new places CSV](REPLAY.md#use-your-own-places) · [Run the timed trial](TRIAL.md) · [Frozen plan](PLAN.md) · [Scorecard](results.json)
+[Rebuild the review file](REPLAY.md) · [Export a reviewed TIFXYZ strip](STRIPS.md) · [Use a new places CSV](REPLAY.md#use-your-own-places) · [Run the timed trial](TRIAL.md) · [Frozen plan](PLAN.md) · [Scorecard](results.json)
 
 ## Result at 100 places
 
