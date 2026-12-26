@@ -1,0 +1,21 @@
+# PHerc. 1451 paired surfaces | prospective localization protocol
+
+Twenty pairs provided by AndreasHad, selected by Abd Elilah. VOLUTA v1.0 and spiral-fit-repair v1.2 are different unrollings of scan 20260319101107, 2.399 µm. This experiment tests a geometric disagreement locator. Neither is a GrowPatch run or a verified physical sheet. No input patches or annotations will be published here.
+
+The existing locator assumes a shared checked edge and equal grids. These cuts have no disclosed origin, different sampling (20 vs 64 voxels) and unknown relative orientation. Before testing we saw archive names, the README and example metadata structure. Keep the supplied annotation member closed. First publish this protocol and code after synthetic checks. Use lock.py on all pairs. Publish the input, map, correspondence and ordered prediction digests before accessing any annotations. Preserve all misses and unavailable cases. Only then implement the conversion from the delivered annotation schema.
+
+## Frozen prediction
+
+No fitting or alignment. Distances in scanner coordinates. Each valid interior vertex on the denser surface queries up to 16 nearby opposite triangle centroids. Choose the nearest perpendicular foot inside such a triangle with compatible normals (absolute cosine ≥0.65) and distance ≤1 mm. This local search is approximate. Missing matches are unknown. Ignore an exterior ring, holes and their immediate neighbors. Take the median in an 11 × 11 neighborhood requiring ≥80% support and a supported center. Repeat independently in the other direction with 5 × 5 neighborhoods as a sensitivity test. Never select the better direction after scoring.
+
+A suggested inspection site must have median gap ≥61.1 µm, the prior nominal half-spacing from the earlier experiment, and a nearby median below half that threshold. Rank by capped local range times an exponential preference for the first threshold crossing, as specified in compare.py. No global direction is inferred. Keep at most three, mutually at least 1.5 mm apart. Absence of a site is an abstention.
+
+## Locked endpoints
+
+1. Primary discrimination. On the dense grid count pairs whose gap at the supplied divergent mark strictly exceeds the gap at the supplied common point, out of 20. Also report both threshold counts, tied, reversed and missing pairs. A higher value alone does not establish an effective threshold. Report the reverse direction separately. Convert full-surface indices with metadata offsets and nearest integer. Use only the value there. If only physical points are available, use the closest vertex within 0.25 mm. No snapping to a better score.
+2. Primary localization. Count the first suggestion within 1 mm Euclidean XYZ of the supplied divergent mark on the same surface. Denominator 20 including abstentions. Report median distance for available suggestions, 0.5 and 2 mm counts, and best of up to three within 1 mm. Use the central valid vertex nearest the grid center as a crop-only baseline. Report expected one-hit count from uniform physical area across supported vertices (vertex area from incident triangles). Both marks were included when making the cuts, so central placement may be a powerful shortcut.
+3. These are descriptive paired outcomes. Report a localization advantage only if top-one hits strictly exceed both baseline counts. No search for a new threshold or pruning cases. Selected disagreements cannot measure prevalence, field false alarms, physical sheet identity, correct repair or human effort.
+
+Synthetic checks cover flat surfaces at different resolution and reversed direction, a uniform offset, a ramp, truncation and missing values. Reproduce with Python 3.12 and the [production requirements](../../../requirements.txt) plus imagecodecs if needed for compressed files. From this folder run `python -m unittest test_compare`, then `python lock.py ARCHIVE FRESH_DIRECTORY`.
+
+Credits for the underlying data, licensed CC BY-NC 4.0, go to the [Vesuvius Challenge](https://scrollprize.org/data), [VOLUTA](https://github.com/AndreasHad04/voluta-pherc1451) and [spiral-fit-repair](https://github.com/TAUIL-Abd-Elilah/spiral-fit-repair). No endorsement or independent validation implied.
