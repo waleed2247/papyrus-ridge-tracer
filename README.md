@@ -2,6 +2,14 @@
 
 Grow a small papyrus surface from a checked starting band, trace fibers from a mask and choose paths for inspection. Everything runs on CPU.
 
+## Growing a checked strip on PHerc. 332
+
+[Run a CPU example from CT to TIFXYZ](continuation/joint/REPLAY.md) · [Inspect the 98 cases, including regressions](continuation/joint/README.md) · [Try one extra guide](continuation/joint/README.md#does-an-extra-point-help)
+
+On 74 comparison cases, a fixed wide setting and a new joint fit each failed on **37 of 74** extensions, down from 54 with our original automatic mode. Fixed wide had fewer total errors. Joint CT covered more positions and helped a three-way selector when given a precise simulated guide. A three-voxel guide error in one direction reversed the gain. This retrospective test compares geometry against published meshes. It includes a pilot fallback on crop exit. The other 24 cases were used for development.
+
+![A bend on PHerc. 332 where joint growth follows the reference more closely. This is the largest improvement, with median and worst cases in the report.](continuation/joint/next_4500_029.svg)
+
 ## How far can we trust a growing patch?
 
 [Inspect a failure on PHerc. 139](continuation/README.md) · [Map fiber support on 28 extensions](continuation/fibers/coverage/README.md) · [Reproduce the tests](continuation/RUN.md) · [Score a TIFXYZ extension](continuation/RUN.md#exchange-one-prediction)
