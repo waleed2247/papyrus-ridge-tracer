@@ -15,6 +15,36 @@ Of 808,000 withheld cells, the reference unrolling confidently assigned 685,218 
 
 Long extensions frequently left the target winding or became unassignable. Five 320-cell cases contribute 512,000 cells. Shorter tests also differ in location, context and coverage, so this pattern does not establish a causal effect of length. Several trials reuse the same locations. These totals weight individual cells, whereas the benchmark averages case scores. They answer different questions. Inspect early and often before relying on a generated extension.
 
+## w059 with VOLUTA 1.1
+
+**The first distance warnings preceded the first clear winding disagreements.** In the middle eight columns, 194 of 320 proposed points exceeded the 45 µm distance limit. All 320 corresponding points on the withheld reference were within it. All three winding disagreements were in the final eight columns. These are positions along a completed fit. We have yet to test whether a live warning based on distance would help an unwrapper.
+
+This follow-up uses just the original 1.9 mm CT extension `0139_w059__04_extend_side_k40_s40__L0`. The [VOLUTA 1.1 table](https://github.com/AndreasHad04/pherc139-unrolled/tree/5a50e3dfe3fd573639f54eb86853d7fea7a5db87#every-turn) lists w059 on both turns 58 and 59. We matched the coordinates again in each release, keeping the CT fit fixed. The 28-case table above still uses the earlier meshes.
+
+| Columns of new growth | Reference beyond 45 µm | Proposal beyond 45 µm | Clear reference | Same | Different | Unresolved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1–8 | 0 | 0 | 313 | 290 | 0 | 23 |
+| 9–16 | 0 | 17 | 312 | 260 | 0 | 52 |
+| 17–24 | 0 | 194 | 320 | 121 | 0 | 199 |
+| 25–32 | 0 | 168 | 319 | 145 | 0 | 174 |
+| 33–40 | 31 | 159 | 285 | 116 | 3 | 166 |
+| **Total** | **31** | **538** | **1,549** | **932** | **3** | **614** |
+
+The two distance columns count **all 320 positions per band** separately for each surface. The last three columns partition only positions with a clear reference assignment. Of the 614 unresolved proposals there, 520 exceeded the distance limit and 94 were ambiguous. The 51 remaining reference positions have no paired verdict. A point far from the meshes can reflect an error in the fit, a missing or displaced turn, or both. The three disagreements are grid points on one patch. They cannot tell us how many physical sheet changes occurred.
+
+The original release gave 929 same, 4 different and 587 unresolved among 1,520 clear reference positions. Restricting both versions to the **same 1,513 clear reference positions** gives 926 / 4 / 583 for 1.0 and 917 / 3 / 593 for 1.1. One fewer disagreement comes with more uncertainty.
+
+[Counts by band and release](voluta_w059.csv) · [Comparison code](voluta_w059.py) · [1.1 input hashes](voluta_w059_pins.json)
+
+The 1.1 check uses turns 050–066, the VC team's hand-set centre line and the sampling, distance, runner-up and seam rules below. Neither of the two closest candidates hit the range limits. We require mark 1 at all contributing vertices. Allowing bridges and stretched regions as well (marks 1–3) gives identical counts here. The CSV includes nested subsets. Use one release, mask rule and cohort at a time.
+
+To reproduce, use the [original CT predictions](RUN.md) and the 1.0 cache from [Reproduce](#reproduce). The first run downloads only the 1.1 centre line and 17 sets of XYZ and mark TIFFs. Add `--offline` for a populated cache and choose a fresh output path.
+
+```sh
+python voluta_w059.py "$CASES" "$PRED" "$WORK/turns" "$WORK/voluta11" "$WORK/w059-voluta.csv"
+cmp voluta_w059.csv "$WORK/w059-voluta.csv"
+```
+
 ## Measurement
 
 - **Alignment.** Use all target cells `S` at identical grid indices on the withheld surface `P` and proposal `Q`. Verify the benchmark input hashes. Count any absent proposal cell (`VQ` false) as missing. Raw coordinates are XYZ in scan 20250728140407 at 9.362 µm per voxel. No registration, normal shift or fitting to the comparison mesh is applied. The turn check is evaluation only.
