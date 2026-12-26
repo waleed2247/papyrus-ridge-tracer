@@ -6,6 +6,8 @@ We grew one CT surface from each point without seeing the continuation or being 
 
 [Plan before fitting](https://github.com/waleed2247/papyrus-ridge-tracer/blob/14805bdffb0bb3b5f08ebe7b2a409b7d06a68822/continuation/contact139/PROTOCOL.md) · [Locked solver before running](https://github.com/waleed2247/papyrus-ridge-tracer/tree/f178dcc9d5c89388af2f132dbce4fec828dd71b6/continuation/contact139) · [Archive and per-patch commitments](lock.json)
 
+**[Local recovery follow-up](recovery/README.md).** After unblinding, the revised fit passed six of these twelve development walks. On 20 fresh registered walks, two gains and two losses left it tied at 6/20 with shorter mean retention. The original blind results below stand.
+
 ## Where the surface goes
 
 AndreasHad walked along each Vesuvius Challenge hand trace and measured the nearest distance to a densely interpolated patch. **First over** is the distance along the fibre in mm to the first sample more than 4.5 voxels (42.1 µm) away. A later return does not erase a crossing. **+** marks a patch that ended in tolerance. All twelve walks were evaluable through 2 mm. A single fibre tests one path across a patch. It cannot establish the writing face, whole-patch accuracy or reading time.
