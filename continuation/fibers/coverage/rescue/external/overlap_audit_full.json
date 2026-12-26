@@ -1,0 +1,12 @@
+{
+  "common_tracks": 198244,
+  "overlap_only_tracks": 9954,
+  "overlap_only_points": 1137970,
+  "common_points": 14173529,
+  "primary_numbered_on_common": 14054122,
+  "overlap_numbered_on_common": 14056916,
+  "numbered_in_both": 14042454,
+  "primary_selected_on_common": 4684655,
+  "overlap_selected_on_common": 4685594,
+  "identical_source_points": 1131421
+}
