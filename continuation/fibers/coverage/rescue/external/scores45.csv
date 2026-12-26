@@ -1,0 +1,6 @@
+patch,mode,cells,uncovered,distant,wrong,wrong_pct,failed,full,winding,sparse,growth,original,review,complete
+atlas_4500_000,wide_principal,1600,2,321,323,20.1875,1,0,0,1,0,0,1,1
+atlas_4500_001,wide_regression,1600,82,660,742,46.375,1,0,0,1,0,0,1,1
+atlas_4500_002,wide_principal,1600,57,44,101,6.3125,0,0,0,0,0,0,0,1
+atlas_4500_003,narrow_regression,1600,140,257,397,24.8125,1,0,0,0,0,0,0,1
+atlas_4500_004,narrow_regression,1600,397,545,942,58.875,1,1,1,1,1,1,1,1
