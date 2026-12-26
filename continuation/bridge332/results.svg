@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="610" viewBox="0 0 850 610" role="img" aria-labelledby="title desc">
+<title id="title">Papyrus Ridge passed 14 of 153 full windows</title>
+<desc id="desc">Two endpoints — Papyrus Ridge 14, Local CT walk 8, Intensity only 4, Straight line 2. With midpoint — Papyrus Ridge 24, Local CT walk 16, Intensity only 8, Straight line 3. The primary target required at least 77 passes and a lead over every control.</desc>
+<rect width="850" height="610" fill="white"/>
+<g font-family="sans-serif">
+<rect x="0" y="0" width="850" height="5" fill="#006E68"/>
+<text x="28" y="32" font-size="14" fill="#006E68" font-weight="700" text-anchor="start">PAPYRUS RIDGE   /   PHerc. 332</text>
+<text x="822" y="32" font-size="14" fill="#465C6B" font-weight="400" text-anchor="end">51 hand-traced lines   ·   3 windows per line</text>
+<text x="28" y="69" font-size="27" fill="#122E40" font-weight="700" text-anchor="start">Papyrus Ridge passed 14 of 153 full windows</text>
+<text x="28" y="96" font-size="16" fill="#465C6B" font-weight="400" text-anchor="start">Each 2.399 mm path had to stay within 38 µm of the reference in both directions.</text>
+<rect x="28" y="114" width="794" height="1" fill="#C8D4D9"/>
+<text x="28" y="147" font-size="18" fill="#122E40" font-weight="700" text-anchor="start">Two endpoints</text>
+<text x="822" y="147" font-size="14" fill="#AB4021" font-weight="700" text-anchor="end">Primary goal   ≥ 77 passes and a lead over every control</text>
+<rect x="192.0" y="165" width="1" height="124" fill="#A7BAC5"/>
+<text x="192.0" y="308" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">0</text>
+<rect x="344.0" y="165" width="1" height="124" fill="#DEE6EA"/>
+<text x="344.0" y="308" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">20</text>
+<rect x="496.0" y="165" width="1" height="124" fill="#DEE6EA"/>
+<text x="496.0" y="308" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">40</text>
+<rect x="648.0" y="165" width="1" height="124" fill="#DEE6EA"/>
+<text x="648.0" y="308" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">60</text>
+<rect x="800.0" y="165" width="1" height="124" fill="#DEE6EA"/>
+<text x="800.0" y="308" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">80</text>
+<text x="28" y="184" font-size="15" fill="#006E68" font-weight="700" text-anchor="start">Papyrus Ridge</text>
+<rect x="192" y="170" width="106.4" height="18" fill="#006E68"/>
+<rect x="303.4" y="168" width="94" height="22" fill="white"/>
+<text x="308.4" y="184" font-size="15" fill="#006E68" font-weight="700" text-anchor="start">14  (9.2%)</text>
+<text x="28" y="216" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">Local CT walk</text>
+<rect x="192" y="202" width="60.8" height="18" fill="#617A92"/>
+<rect x="257.8" y="200" width="94" height="22" fill="white"/>
+<text x="262.8" y="216" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">8  (5.2%)</text>
+<text x="28" y="248" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">Intensity only</text>
+<rect x="192" y="234" width="30.4" height="18" fill="#617A92"/>
+<rect x="227.4" y="232" width="94" height="22" fill="white"/>
+<text x="232.4" y="248" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">4  (2.6%)</text>
+<text x="28" y="280" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">Straight line</text>
+<rect x="192" y="266" width="15.2" height="18" fill="#617A92"/>
+<rect x="212.2" y="264" width="94" height="22" fill="white"/>
+<text x="217.2" y="280" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">2  (1.3%)</text>
+<line x1="777.2" y1="165" x2="777.2" y2="289" stroke="#AB4021" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="618" y="168" width="154" height="22" fill="white"/>
+<text x="767.2" y="184" font-size="15" fill="#AB4021" font-weight="700" text-anchor="end">63 passes short</text>
+<text x="28" y="350" font-size="18" fill="#122E40" font-weight="700" text-anchor="start">Two endpoints + exact midpoint</text>
+<text x="822" y="350" font-size="14" fill="#465C6B" font-weight="400" text-anchor="end">Simulated extra point   ·   Both halves must pass</text>
+<rect x="192.0" y="368" width="1" height="124" fill="#A7BAC5"/>
+<text x="192.0" y="511" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">0</text>
+<rect x="344.0" y="368" width="1" height="124" fill="#DEE6EA"/>
+<text x="344.0" y="511" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">20</text>
+<rect x="496.0" y="368" width="1" height="124" fill="#DEE6EA"/>
+<text x="496.0" y="511" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">40</text>
+<rect x="648.0" y="368" width="1" height="124" fill="#DEE6EA"/>
+<text x="648.0" y="511" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">60</text>
+<rect x="800.0" y="368" width="1" height="124" fill="#DEE6EA"/>
+<text x="800.0" y="511" font-size="13" fill="#465C6B" font-weight="400" text-anchor="middle">80</text>
+<text x="28" y="387" font-size="15" fill="#006E68" font-weight="700" text-anchor="start">Papyrus Ridge</text>
+<rect x="192" y="373" width="182.4" height="18" fill="#006E68"/>
+<rect x="379.4" y="371" width="94" height="22" fill="white"/>
+<text x="384.4" y="387" font-size="15" fill="#006E68" font-weight="700" text-anchor="start">24  (15.7%)</text>
+<text x="28" y="419" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">Local CT walk</text>
+<rect x="192" y="405" width="121.6" height="18" fill="#617A92"/>
+<rect x="318.6" y="403" width="94" height="22" fill="white"/>
+<text x="323.6" y="419" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">16  (10.5%)</text>
+<text x="28" y="451" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">Intensity only</text>
+<rect x="192" y="437" width="60.8" height="18" fill="#617A92"/>
+<rect x="257.8" y="435" width="94" height="22" fill="white"/>
+<text x="262.8" y="451" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">8  (5.2%)</text>
+<text x="28" y="483" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">Straight line</text>
+<rect x="192" y="469" width="22.8" height="18" fill="#617A92"/>
+<rect x="219.8" y="467" width="94" height="22" fill="white"/>
+<text x="224.8" y="483" font-size="15" fill="#122E40" font-weight="400" text-anchor="start">3  (2.0%)</text>
+<rect x="28" y="529" width="794" height="1" fill="#C8D4D9"/>
+<text x="28" y="555" font-size="15" fill="#122E40" font-weight="700" text-anchor="start">With two endpoints, Papyrus Ridge gained 7 windows and lost 1 against the local CT walk.</text>
+<text x="28" y="580" font-size="15" fill="#465C6B" font-weight="400" text-anchor="start">Bars count whole windows passing out of 153. Windows on one line are correlated.</text>
+</g>
+</svg>

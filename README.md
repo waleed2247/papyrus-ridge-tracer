@@ -1,5 +1,15 @@
 # Papyrus Ridge
 
+## Guided tracing on PHerc. 332
+
+**[Try three real CT comparisons](continuation/bridge332/README.md#run-it)** · [Reproduce the guide-point test](continuation/bridge332/REPLAY.md) · [All 102 windows](continuation/bridge332/finalbudget.csv)
+
+On short stretches, following CT after every small correction can add work. We tested switching to straight interpolation below 0.324 mm. On a further 102 windows from the same 51 reference lines, the rule needed 163 simulated additional points against 191 with CT throughout and 224 with straight lines throughout. Including all initial anchors, that is 4.0% and 8.3% fewer points. This assumes perfect error detection and anchor placement. We have no timed human result.
+
+[See the failures and the separate TIFXYZ experiment](continuation/bridge332/README.md#where-two-points-failed). With just two endpoints the surface tracer passed 14/153 windows. Keep a human in the loop.
+
+## Existing GrowPatch surfaces
+
 **[Start here for ordinary VC3D GrowPatch TIFXYZ](continuation/production/local/native/README.md)** · [Results on 88 additional PHerc. 332 patches](continuation/production/local/native/confirmation88/summary.csv) · [Reproduce both tests](continuation/production/local/native/REPLAY.md)
 
 The CPU tool proposes small corrections to a GrowPatch surface next to an edge you have checked. It writes a separate TIFXYZ for inspection in VC3D and leaves the original intact. The default uses the public M7 surface prediction. It needs no benchmark masks.

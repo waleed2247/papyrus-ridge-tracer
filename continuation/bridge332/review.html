@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHerc. 332 · Compare two surfaces</title>
+<style>
+*{box-sizing:border-box}body{background:#11171b;color:#f3f1e7;max-width:1080px;padding:18px;margin:auto;font:16px/1.4 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+select{height:44px;min-width:86px;line-height:normal;padding:0 4px!important}header{font-size:13px;letter-spacing:.08em;color:#bad1d0;border-bottom:1px solid #374849;padding-bottom:12px}
+h1{font-size:clamp(20px,3.8vw,29px);margin:.5em 0}p{margin:.4em 0 .8em;color:#c2cecf}button,select{font:inherit;cursor:pointer;color:inherit;background:#213138;border:1px solid #456065;padding:8px 13px;border-radius:6px}button:hover,button:focus-visible{border-color:#e8dba7}button[aria-pressed=true],#save{background:#b9ecdf;color:#14312f;border-color:#b9ecdf}
+#images{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}article{min-width:0;background:#1b262d;border-radius:8px;overflow:hidden}article div{padding:6px 12px;color:#fcd796;font-weight:bold}canvas,img{display:block;width:100%;background:#090d10}article img{width:calc(100% - 24px);margin:0 auto 12px}small,summary{color:#b7cbcb}small{display:block;margin:7px 12px}nav{justify-content:flex-start}#choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#next{margin-left:auto}details{margin:14px 0}summary{cursor:pointer}#coord{font:13px monospace;color:#bad1d0}#status{margin:6px 0;font-size:14px}
+@media(max-width:620px){body{font-size:14px;padding:10px}button,select{padding:8px}#images{gap:4px}small{font-size:11px;margin:4px}article img{width:100%}}
+</style>
+<header><b>PAPYRUS RIDGE &nbsp; / &nbsp; PHERC. 332</b><span id="count"></span><button id="save">Save CSV</button></header>
+<h1>Which surface follows the same sheet?</h1>
+<p>Compare the orange cuts with the underlying scan. Check both neighbouring slices. If the writing face is unclear, flag it separately.</p>
+<div class="row"><nav><label style="position:relative;padding:8px 12px;background:#213138;border-radius:6px">Jump to ▾<select style="position:absolute;inset:0;width:100%;opacity:0" aria-label="Site" id="sites"></select></label><span id="coord"></span></nav>
+<nav><button data-z="0">−77 µm</button><button data-z="1">Centre</button><button data-z="2">+77 µm</button>
+<label><input type="checkbox" id="marks" checked> Cuts</label></nav></div>
+<div id="images"></div>
+<div id="choices"></div>
+<div class="row"><label><input type="checkbox" id="face"> Possible same-sheet face drift</label>
+<nav><button id="prev">Previous</button><button id="next">Next →</button></nav></div>
+<div id="status" role="status"></div>
+<details><summary>How these views were made</summary>
+<p>Scan 20251211183505 at 9.596 µm per sampled voxel. Each panel shows the same XY slice rotated along the chord. The line is the intersection of the triangular mesh with that slice. A missing line can mean the strip ended. The white bar spans 0.2 mm. Each lower image samples CT on the mesh at zero offset. These are narrow strips with approximate aspect ratios. Fibre contrast and layer identity can be ambiguous.</p>
+<p>Choose A or B only if one is more convincing. Both, neither and uncertain are valid. A/B order varies. No result changes any surface. The CSV records choices and seconds visible per case after images load, including revisits. Hidden tabs pause timing. This estimates screen exposure only. Save before closing. Nothing is uploaded.</p>
+<p>Derived views from Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri (CC BY-NC 4.0). Source geometries by Brilliant Nodes and Papyrus Ridge. For local research review.</p>
+</details>
+<script>
+const cases=/*CASES*/[], $=s=>document.getElementById(s), answers=cases.map(()=>({decision:'',face:false,ms:0})), options=['A','B','Both','Neither','Uncertain'];
+let i=0,z=1,last=null,version=0,ready=false;
+const tick=()=>{const now=performance.now();if(last!==null)answers[i].ms+=now-last;last=ready&&!document.hidden?now:null}
+document.addEventListener('visibilitychange',tick);
+cases.forEach((r,j)=>$('sites').add(new Option(r.site,j)));
+for(let a of ['A','B'])$('images').insertAdjacentHTML('beforeend','<article><div>'+a+' · XY</div><canvas></canvas><small>CT on surface '+a+'</small><img alt="Flat render '+a+'"></article>');
+function status(){const answer=answers[i];$('face').checked=answer.face;$('count').textContent=answers.filter(a=>a.decision).length+' / '+cases.length+' reviewed';
+document.querySelectorAll('#choices button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===answer.decision));
+$('status').textContent=answer.decision?'Saved in this tab · '+answer.decision:'No decision recorded'}
+for(let name of options){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(!ready)return;tick();answers[i].decision=answers[i].decision===name?'':name;status()};$('choices').append(b)}
+$('face').onchange=()=>answers[i].face=$('face').checked;
+function show(j){ready=false;tick();i=j;let r=cases[i],ver=++version;$('sites').value=i;$('coord').textContent=r.site+' · XYZ ≈ '+r.xyz.join('  ');status();
+$('prev').disabled=!i;$('next').disabled=i===cases.length-1;
+document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.z===z));
+let scan=new Image();scan.src='data:image/png;base64,'+r.ct[z];
+let panels=[...document.querySelectorAll('article')];let pending=[scan.decode()];
+panels.forEach((a,k)=>{let f=a.querySelector('img');f.src='data:image/png;base64,'+r.surface[k];pending.push(f.decode())});
+Promise.all(pending).then(()=>{if(ver!==version)return;panels.forEach((a,k)=>{let cv=a.querySelector('canvas'),c=cv.getContext('2d');cv.width=scan.width*5;cv.height=scan.height*5;c.scale(5,5);c.drawImage(scan,0,0);
+if($('marks').checked){c.strokeStyle='#ffb43d';c.lineCap='round';c.lineWidth=.64;c.beginPath();for(let [p,q] of r.paths[k][z]){c.moveTo(...p);c.lineTo(...q)}c.stroke()}
+c.fillStyle='#fff';c.fillRect(4,scan.height-5,200/r.um,.8)});ready=true;tick()}).catch(()=>{if(ver===version)$('status').textContent='Images failed to load. Do not score this site.'})}
+$('sites').onchange=e=>show(+e.target.value);$('marks').onchange=()=>show(i);
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{z=+b.dataset.z;show(i)});
+$('prev').onclick=()=>show(Math.max(0,i-1));$('next').onclick=()=>show(Math.min(cases.length-1,i+1));
+$('save').onclick=()=>{tick();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['site,choice,possible_face_drift,visible_s\n'+answers.map((r,j)=>[cases[j].site,r.decision||'Pending',+r.face,(r.ms/1000).toFixed(2)].join(',')).join('\n')+'\n'],{type:'text/csv'}));a.download='PHerc332-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+show(0)
+</script></html>
