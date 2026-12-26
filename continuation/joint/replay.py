@@ -70,12 +70,22 @@ def predict_one(args):
     errors[~valid.all(axis=(1,2))] = np.inf
     offers, valid = edge.march(b, 40, t, lo, factor, f, n)
     choice = int(np.argmin(errors))
-    if not np.isfinite(errors[choice]) or not valid[[choice, 3]].all():
-        raise ValueError('incomplete pilot or wide baseline')
-    extensions = [offers[choice], offers[3],
-                  candidate.solve(b, ct, lo, factor, couple=False),
-                  candidate.solve(b, ct, lo, factor)]
-    item = dict(group=group, patch=name)
+    if not np.isfinite(errors[choice]) or not valid[choice].all():
+        raise ValueError('incomplete pilot')
+    # A crop exit is a refusal. Preserve the exact old pilot in that case.
+    pilot_surface = offers[choice]
+    item = dict(group=group, patch=name, wide_refused=int(not valid[3].all()))
+    extensions = [pilot_surface, pilot_surface if item['wide_refused'] else offers[3]]
+    for method in ('uncoupled', 'joint'):
+        try:
+            extensions.append(candidate.solve(b, ct, lo, factor, couple=method == 'joint'))
+            item[method+'_refused'] = 0
+        except ValueError as e:
+            if str(e) not in ('growth outside CT tensor crop', 'no CT gradient support'):
+                raise
+            extensions.append(pilot_surface)
+            item[method+'_refused'] = 1
+            print(name, method, str(e), flush=True)
     meshes = {}
     for mode, extension in zip(METHODS, extensions, strict=True):
         q = np.concatenate([b, extension], axis=1).astype('<f4')
@@ -130,6 +140,11 @@ def score(work, out):
             if not np.allclose(np.linalg.norm(n, axis=-1), 1):
                 raise ValueError('invalid normals')
             data = dict(group=group, patch=name)
+            for mode in METHODS[1:]:
+                key = mode+'_refused'
+                if pin[key] not in ('0', '1') or (pin[key]=='1' and pin[mode]!=pin['pilot']):
+                    raise ValueError('invalid refusal')
+                data[key] = int(pin[key])
             with np.load(out/(name+'.npz'), allow_pickle=False) as src:
                 for mode in METHODS:
                     q = src[mode]
