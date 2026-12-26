@@ -54,3 +54,28 @@ python review_clock.py report STUDY BLIND
 ```
 
 Each method's rate is 3,600 times the sum of credited mm² divided by all elapsed seconds. Uncertain operator responses and unresolved judgments earn zero and cost their full time. Report all methods and refusals. The script checks roster balance, file hashes, positive durations and area limits. It cannot establish assessor independence, valid geometry or honest timing on its own. The pilot measures the review stage on three related strips. It cannot establish whole-scroll productivity or unique area recovered.
+
+## Optional second endpoint for reading
+
+Choose the protocol for all tasks before review. A mesh can stay on the intended physical sheet while crossing between its layers. The second endpoint measures independently confirmed alignment with the intended writing face. It cannot establish that ink is present or legible. The original sheet endpoint and all frozen geometry comparisons are unchanged.
+
+For this option, give the assessor the same CT and any permitted supporting views across all arms. Agree on the intended face from independent evidence in the checked region before following the extension. Inspect neighbouring sections through contacts. A large distance, a particular fibre direction or a single image is insufficient to establish sheet identity or the intended face. If face orientation cannot be established, retain that uncertainty.
+
+Use one 16 × 320 integer mask named `BLIND/<code>.layers.tif` for each verified decision **in place of** drawing the binary mask. Use these site codes.
+
+| Code | CT decision | Sheet credit eligible | Face credit eligible |
+|---|---|---|---|
+| 0 | Unresolved, missing or not judged | No | No |
+| 1 | Intended sheet and independently supported target face | Yes | Yes |
+| 2 | Intended sheet, following the other face | Yes | No |
+| 3 | Intended sheet, face uncertain | Yes | No |
+| 4 | Confirmed different sheet | No | No |
+
+Keep the same verified or unresolved entries in areas.csv. For fully unresolved tasks use no masks and enter zero. Before returning the blinded decisions, the assessor runs the first command to derive binary sheet masks. The coordinator runs the second command privately after handoff.
+
+```sh
+python face_review.py derive BLIND
+python face_review.py rates TRIAL STUDY BLIND
+```
+
+The second calculation repeats the four-corner connectivity test using only code 1. Both rates use all elapsed review time. The site counts describe verified CT reads, including those with an uncertain operator response. A whole unresolved task contributes zero area and no site classifications. Operator uncertainty always earns zero area. Publish the unknown fraction and both rates together. A small confirmed face area may reflect uncertainty in the evidence. Do not count unknown sites as confirmed jumps.
