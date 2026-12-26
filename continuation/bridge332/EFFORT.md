@@ -1,0 +1,9 @@
+# Simulated correction burden
+
+Follow-up experiment after the long-interval method missed its target. This is a new local polyline interpolator. The long surface test stands unchanged. Developed after seeing the first benchmark. Plan locked before assessing the following positions.
+
+Take the same 51 public slice paths and two different 2.399 mm intervals per path, centred at ±3,336 native voxels of arc length from its midpoint. Disjoint along the reference from the prior intervals. These share the same lines, scan and potentially the same CT neighbourhoods. They cannot establish cross-scroll or independent generalization.
+
+Give each method five ideal positions equally spaced along the target, defining four intervals of about 0.60 mm. Count each interval as solved if its entire path is within 38 µm symmetric sampled distance. Every missed interval gets a perfect halfway point from the reference. Repeat separately on failed children down to 1/32 of the full length. No extra point on a final miss. Count all splits and unresolved leaves. The comparison includes straight interpolation, brightness, the previous two-anchor CT solver and a version with an extra distance penalty toward the chord and slightly stronger curvature penalty. CT methods use the same local section, checks and support rules. They only predict lines here. No lateral surfaces or workflow integration are being scored.
+
+Primary decision rule for guided interpolation is fewer total extra points than each of the other methods and no more unresolved leaves than any of them. Include all 102 windows, failures and the initial 510 supplied anchors in the accounting. Publish results either way. Perfect reference positions and error detection are deliberately unrealistic. No recorded human clicks, time, readable ink or accepted area. No automatic acceptance.
