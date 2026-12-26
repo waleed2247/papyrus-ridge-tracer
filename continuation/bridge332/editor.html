@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papyrus Ridge · Edit a CT trace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e171b;color:#f4f3e9;font:16px/1.45 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{border-bottom:1px solid #3c5057;padding-bottom:12px;color:#94e2cc;font-size:14px;letter-spacing:.06em}button{font:600 14px system-ui,sans-serif;cursor:pointer;padding:10px 14px;background:#20343d;color:inherit;border:1px solid #415e67;border-radius:6px;min-height:40px}button:disabled{opacity:.42;cursor:auto}button:enabled:hover,button:focus-visible{outline:2px solid #e7ba74;outline-offset:2px}#export,#accept{background:#94e2cc;color:#0c2122}h1{font:normal 30px Georgia,serif;margin:16px 0 6px}p{margin:10px 0}.muted,summary{color:#b0c8c9;font-size:14px}#map{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}#map button{padding:6px;min-width:34px;min-height:34px}#map .ok{background:#294f43;color:#befbe3}#map .active{outline:2px solid #ffc26b}#board{background:#05090b;border-radius:8px;padding:4px;margin:12px 0}canvas{display:block;max-width:100%;margin:auto;touch-action:none;cursor:crosshair}#state{color:#ffc26b;font-weight:600}.row{justify-content:flex-start}details{margin:14px 0}summary{cursor:pointer}#coords{font:13px monospace}#err{color:#ffb48c}@media(max-width:600px){main{padding:10px}h1{font-size:25px}button{font-size:13px;padding:8px}#board{margin:8px 0}}
+</style>
+<main>
+<header><strong>PAPYRUS RIDGE</strong><span>PHerc. 332 &nbsp; / &nbsp; 20251211183505</span></header>
+<h1>Trace between guides</h1>
+<p>Follow the same sheet from one green point to the other. Tap the scan to replace the suggestion with straight segments through your points.</p>
+<div id="map"></div>
+<nav><strong id="label"></strong><span id="state" role="status"></span></nav>
+<div id="board"><canvas id="ct"></canvas></div>
+<div class="row"><button id="hide">Hide line</button><button id="undo">Undo</button><button id="reset">Restore suggestion</button><button id="accept">Confirm section</button></div>
+<p id="coords"></p><p id="err" role="status"></p>
+<nav><span class="muted" id="progress"></span><button id="export" disabled>Save XYZ trace</button></nav>
+<details><summary>How to use this editor</summary><p>Each panel is a separate section through the scan rotated along the chord. The CT is sampled at 9.596 µm. When present, the white bar marks 0.1 mm horizontally. Use Hide line to inspect a dark gap. Keep the original path only where it follows the same sheet. Any edit clears that section's confirmation. To remove an edit, use Undo. If a section is ambiguous, leave it unconfirmed and reconsider your input points.</p>
+<p>The exported XYZ CSV contains all supplied guide points and the approved lines between them in native coordinates. This is a line for further inspection. It does not change a mesh or verify the writing face. Save before closing. Edits remain in this tab only.</p>
+<p class="muted">Adapted CT views from Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri · CC BY-NC 4.0</p></details>
+</main>
+<script>
+const parts=/*SECTIONS*/null,$=id=>document.getElementById(id),cv=$('ct'),ctx=cv.getContext('2d');
+const edits=parts.map(()=>[]),ok=parts.map(()=>false),undo=parts.map(()=>[]),images=parts.map(p=>{const a=new Image();a.src='data:image/png;base64,'+p.image;return a});
+let ix=0,on=true,ready=false;
+const tabs=parts.map((p,i)=>{let b=document.createElement('button');b.textContent=String(i+1);b.onclick=()=>{ix=i;on=true;render()};$('map').append(b);return b});
+function draw(){
+ const p=parts[ix],img=images[ix],aspect=(p.width-1)/89;
+ const w=Math.min($('board').clientWidth-8,Math.max(200,window.innerHeight*.54*aspect/.9)),h=Math.min(520,Math.max(210,w*.9/aspect));
+ cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*3);cv.height=Math.round(h*3);
+ ctx.scale(cv.width/w,cv.height/h);
+ const step=.9*w/(p.width-1);
+ ctx.drawImage(img,.05*w-step/2,0,.9*w+step,h);
+ const xy=([t,y])=>[(.05+.90*t)*w,(.5+y/89)*h];
+ const pts=edits[ix].length?[[0,0],...edits[ix],[1,0]]:p.points;
+ function dot(p,color){ctx.beginPath();ctx.arc(...xy(p),4.8,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#11252b';ctx.lineWidth=1.5;ctx.stroke()}
+ if(on){
+  ctx.lineJoin='round';ctx.beginPath();pts.forEach((a,j)=>j?ctx.lineTo(...xy(a)):ctx.moveTo(...xy(a)));
+  ctx.strokeStyle='#14262baa';ctx.lineWidth=3.7;ctx.stroke();ctx.strokeStyle='#ffbf61';ctx.lineWidth=1.7;ctx.stroke();
+  edits[ix].forEach(p=>dot(p,'#ffbf61'))
+ }
+ dot([0,0],'#8dffce');dot([1,0],'#8dffce');
+ if(p.scale>=120){ctx.fillStyle='white';ctx.fillRect(.06*w,h-12,100*.9*w/p.scale,3)}
+}
+function render(){
+ if(!ready)return;
+ const p=parts[ix];
+ $('err').textContent='';
+ $('label').textContent='Section '+(ix+1)+' of '+parts.length+' · '+(p.scale/1000).toFixed(3)+' mm chord';
+ $('coords').textContent=p.pair.map(a=>a.map(x=>x.toFixed(1)).join(', ')).join(' → ');
+ $('state').textContent=ok[ix]?'Confirmed':edits[ix].length?edits[ix].length+' edits':p.fallback?'CT refused · straight fallback':Math.hypot(...p.pair[0].map((x,i)=>p.pair[1][i]-x))<=135?'Short straight span':'CT suggestion';
+ $('undo').disabled=!undo[ix].length;$('reset').disabled=!edits[ix].length;
+ $('hide').textContent=on?'Hide line':'Show line';$('accept').disabled=!on||ok[ix];
+ $('progress').textContent=ok.filter(Boolean).length+' of '+ok.length+' confirmed';
+ $('export').disabled=!ok.every(Boolean);
+ tabs.forEach((b,i)=>{b.className=(ok[i]?'ok ':'')+(i===ix?'active':'');b.textContent=(i+1)+(ok[i]?' ✓':'')});
+ draw()
+}
+function edit(pts){undo[ix].push(edits[ix]);edits[ix]=pts;ok[ix]=false;on=true;render()}
+cv.onclick=e=>{
+ if(!ready||!on)return;
+ const r=cv.getBoundingClientRect(),t=((e.clientX-r.left)/r.width-.05)/.9,y=((e.clientY-r.top)/r.height-.5)*89;
+ if(t<=0||t>=1||Math.abs(y)>44||edits[ix].some(a=>a[0]===t))return;
+ edit(edits[ix].concat([[t,y]]).sort((a,b)=>a[0]-b[0]))
+};
+$('hide').onclick=()=>{on=!on;render()};
+$('undo').onclick=()=>{if(undo[ix].length){edits[ix]=undo[ix].pop();ok[ix]=false;on=true;render()}};
+$('reset').onclick=()=>{if(edits[ix].length)edit([])};
+$('accept').onclick=()=>{if(!ready||!on)return;ok[ix]=true;let j=ok.findIndex(a=>!a);if(j>=0)ix=j;render()};
+$('export').onclick=()=>{
+ if(!ready||!ok.every(Boolean))return;
+ let all=[];
+ parts.forEach(({pair:[a,b],v,initial},i)=>{
+  const points=edits[i].map(([t,y])=>a.map((x,k)=>x+t*(b[k]-x)+4*y*v[k]));
+  const path=points.length?[a,...points,b]:initial;
+  all.push(...path.slice(i?1:0))
+ });
+ let link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob(['x,y,z\n'+all.map(p=>p.map(x=>x.toFixed(8)).join(',')).join('\n')+'\n'],{type:'text/csv'}));
+ link.download='PHerc332-edited.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+};
+window.addEventListener('resize',()=>{if(ready)draw()});
+Promise.all(images.map(a=>a.decode())).then(()=>{ready=true;render()}).catch(()=>$('err').textContent='The images could not load. Open the file in a desktop browser.');
+</script>
+</html>

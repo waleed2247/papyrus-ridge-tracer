@@ -2,6 +2,10 @@
 
 ## Guided tracing on PHerc. 332
 
+**[Try the offline CT line editor](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/continuation/bridge332/PHerc332-Editor.html)** · [Edit your own guides](continuation/bridge332/PILOT.md) · [Internal review and visual controls](continuation/bridge332/REVIEW.md)
+
+Download the HTML and open it in a browser. Inspect a PHerc. 332 section, place points on the sheet and export a corrected native XYZ line. The [timed study](continuation/bridge332/CLOCK.md) measures whether different starting suggestions change the rate of reference-matching line work.
+
 **[Try three real CT comparisons](continuation/bridge332/README.md#run-it)** · [Reproduce the guide-point test](continuation/bridge332/REPLAY.md) · [All 102 windows](continuation/bridge332/finalbudget.csv)
 
 On short stretches, following CT after every small correction can add work. We tested switching to straight interpolation below 0.324 mm. On a further 102 windows from the same 51 reference lines, the rule needed 163 simulated additional points against 191 with CT throughout and 224 with straight lines throughout. Including all initial anchors, that is 4.0% and 8.3% fewer points. This assumes perfect error detection and anchor placement. We have no timed human result.

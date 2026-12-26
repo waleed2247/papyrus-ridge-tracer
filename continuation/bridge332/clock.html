@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHerc. 332 · Trace a sheet</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f4ed;--soft:#afc2c5;--accent:#84ebcb;--panel:#172628;--edge:#33484a;--gold:#ffd58b}
+*{box-sizing:border-box}body{background:#0c1619;color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:0}
+main{width:min(100%,1140px);margin:auto;padding:16px 22px}button,.file{appearance:none;background:#1d3033;border:1px solid #476164;color:var(--ink);border-radius:7px;padding:9px 14px;font:600 14px/1.3 system-ui;cursor:pointer;min-height:40px;touch-action:manipulation}
+button:disabled{opacity:.43;cursor:default}button:focus-visible,button:enabled:hover,.file:hover{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--accent);color:#102823;border-color:transparent}button.warn{color:var(--gold)}
+header,.bar,.tools,.actions,.tag{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;font-size:13px;color:var(--soft);border-bottom:1px solid var(--edge);padding-bottom:10px}
+header b{color:var(--accent);letter-spacing:.09em}#count{font-variant-numeric:tabular-nums}
+#intro{max-width:790px;margin:5vh auto}h1{font:500 clamp(27px,5vw,44px)/1.16 Georgia,serif;margin:10px 0 18px}h2{font-size:21px;margin:10px 0}p{margin:10px 0}
+#help,#between{max-width:775px;margin:35px auto}
+.note,small{color:var(--soft)}.gold{color:var(--gold)}.mint{color:var(--accent)}
+#intro ol{padding-left:25px;margin:15px 0}li{margin:9px 0}
+#welcome{border-top:1px solid var(--edge);padding-top:18px;font-size:14px} #go{font-size:17px;min-width:180px;padding:12px 22px}
+#idle{margin:auto;max-width:790px}.bar{justify-content:space-between;margin:10px 0 7px}#clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
+progress{width:100%;display:block;height:4px;accent-color:var(--accent)}
+#panes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+article{background:var(--panel);border:1px solid var(--edge);border-radius:7px;min-width:0;overflow:hidden}
+.tag{padding:3px 8px;justify-content:space-between;font-size:13px;gap:2px;color:var(--soft)}
+.tag button{border:0;font:inherit;min-height:33px;padding:4px 6px;color:var(--gold);background:transparent}
+canvas{display:block;width:100%;height:clamp(220px,min(33vw,52vh),390px);touch-action:none;cursor:crosshair;background:#040809}
+.actions{justify-content:space-between;margin-top:14px}.tools{gap:7px}
+#hint{font-size:14px;margin:9px 0}#save{margin-left:0}#store{font-size:13px;color:#f2cb96}#loader{color:var(--soft)}#complete{padding:2em 0}
+[hidden]{display:none!important}.file input{display:none}#example{display:flex;gap:14px;align-items:center}#example svg{display:block;width:220px;max-width:40%;border-radius:6px;flex-shrink:0}#example p{font-size:14px;color:var(--soft)}
+@media(max-width:760px){main{padding:9px 10px}header{font-size:12px;padding-bottom:6px}#panes{grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}canvas{height:clamp(132px,min(57vw,calc((100svh - 300px)/2)),305px)}
+.tag{padding:0 6px}.tag button{min-height:29px}button,.file{padding:8px 9px;font-size:13px;min-height:38px}.bar{margin:6px 0}.tools{gap:5px}.actions{gap:7px;margin-top:8px}.actions .tools:last-child{margin-left:auto}#hint{font-size:13px;margin:6px 0}#intro{margin-top:16px;font-size:15px}#example{gap:8px}#example p{font-size:13px}#clock{font-size:16px}#task{font-size:15px}}
+@media(orientation:landscape) and (max-height:540px){#panes{grid-template-columns:repeat(4,1fr)}canvas{height:46vh}#hint{font-size:12px}main{padding:5px 10px}header{display:none}}
+</style>
+<main>
+<header><b>PAPYRUS RIDGE</b><span>PHerc. 332 &nbsp; / &nbsp; CT tracing</span><span id="count">Preparing</span></header>
+<section id="idle">
+<div id="intro">
+<h1>Follow one papyrus sheet</h1>
+<p>Each round shows four consecutive sections. Each section has been rotated so the two fixed endpoints line up. <strong>Keep the line on the same bright sheet between the green dots.</strong></p>
+<div id="example">
+<svg viewBox="0 0 220 90" aria-label="Teaching diagram showing a bright rising band and one added point between two fixed endpoints" role="img"><rect width="220" height="90" fill="#1e282c"/><path d="M-5 72Q80 22 125 38T230 65" stroke="#7d8887" stroke-width="10" fill="none" transform="translate(0 25)"/><path d="M-3 61L100 19L225 60" stroke="#bbc3c1" stroke-width="11" fill="none"/><path d="M10 56L100 19L210 56" stroke="#ffc15d" stroke-width="2" fill="none"/><g stroke="#091013" stroke-width="2"><circle cx="100" cy="19" r="5" fill="#ffc15d"/><circle cx="10" cy="56" r="5" fill="#84ebcb"/><circle cx="210" cy="56" r="5" fill="#84ebcb"/></g></svg>
+<p>Example only. The orange point keeps the trace on the bend. A dark gap can separate two sheets.</p></div>
+<ol><li>Inspect all four sections. If the <span class="gold">orange line</span> already follows the sheet, leave it alone.</li>
+<li>Tap or click the sheet where the line should go. The first tap replaces that section's suggestion. Add more points to trace a bend. <b>Undo</b> goes back one step. <b>Reset</b> restores a section.</li>
+<li>Use <b>Hide lines</b> to inspect the scan. Choose <b>Finish trace</b> when all four are ready or <b>Cannot trace</b> if you cannot follow the sheet.</li></ol>
+<p id="welcome">Two practice rounds, then 24 timed rounds. Aim for an accurate trace at your normal working pace. You have up to 90 seconds per round, including time away from this tab. Rest between rounds.</p>
+<p class="note">Use a browser on one device. Keep this file open. Your edits and elapsed time stay on this device. Save the result at the end. No data is uploaded.</p>
+</div>
+<div id="between" hidden><h1 id="headline"></h1><p id="pause"></p><p class="note">The timer is stopped. The next round starts when you are ready.</p></div>
+<div id="complete" hidden><h1>Tracing complete</h1><p>Save your results and return the JSON file. The scoring program will compare the finished lines to the references separately.</p></div>
+<p id="loader">Preparing images…</p>
+<div class="tools"><button class="primary" id="go" disabled>Start practice</button><button id="save" hidden>Save progress</button><label class="file" id="restore">Resume from file<input type="file" accept="application/json,.json" id="load"></label></div>
+<p id="store" role="status"></p>
+<details><summary>Study information</summary>
+<p class="note">PHerc. 332 · scan 20251211183505. Each section spans about 0.60 mm of reference path. CT sections have been rotated and scaled separately for editing. The vertical field covers about 0.85 mm. Starting traces vary by method. The interface records edits and hidden-tab time. The two practice rounds do not count. Closing a timed round and reopening the study may count that round as a timeout.</p>
+<small>Resampled sections from Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri · CC BY-NC 4.0. Papyrus Ridge · Local operator study.</small></details>
+</section>
+<section id="work" hidden>
+<div class="bar"><strong id="task"></strong><span class="note" id="points"></span><span id="clock"></span></div>
+<progress id="time" value="90" max="90"></progress>
+<div id="panes"></div>
+<div class="actions"><div class="tools"><button id="undo">Undo</button><button id="toggle">Hide lines</button></div><div class="tools"><button id="skip" class="warn">Cannot trace</button><button class="primary" id="done">Finish trace</button></div></div>
+<p id="hint" class="note">Follow the same bright band between green endpoints. Tap a bend to add a point. Check all four sections.</p>
+</section>
+</main>
+<script>
+'use strict';
+const packet=/*PACKET*/null;
+const $=s=>document.getElementById(s), key='papyrus-clock-'+packet.packet, MAX=90000;
+let records=[], running=false, active, edits, undo, events, origin, visible=true, hiddenAt=null, hiddenMs=0, ready=false;
+let storeOK=true;
+const images=packet.cases.map(c=>c.spans.map(s=>{let im=new Image();im.src='data:image/png;base64,'+s.image;return im}));
+const clock=()=>Math.min(MAX,Math.max(0,Math.round(performance.now()-origin)));
+const panes=[];
+for(let j=0;j<4;j++){
+ let art=document.createElement('article');
+ art.innerHTML='<div class="tag"><b>Section '+(j+1)+'</b><button aria-label="Reset section '+(j+1)+'">Reset</button></div><canvas></canvas>';
+ $('panes').append(art);const cv=art.querySelector('canvas'),reset=art.querySelector('button');panes.push({cv,reset});
+ reset.onclick=()=>{if(edits[j].length)change('clear',j)};
+ cv.addEventListener('click',e=>{
+   if(!running||!visible)return;
+   let r=cv.getBoundingClientRect(),t=((e.clientX-r.left)/r.width-.055)/.89;
+   let y=((e.clientY-r.top)/r.height-.5)*89;
+   if(t<=0||t>=1||Math.abs(y)>44)return;
+   if(edits[j].some(p=>p[0]===t)){$('hint').textContent='That column already has a point. Undo it or tap slightly to the side.';return}
+   change('add',j,t,y)
+ });
+}
+function snapshot(){return {protocol:packet.protocol,packet:packet.packet,records}}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({...snapshot(),open:running?{id:active.id,events,final:edits}:null}))}
+ catch(e){storeOK=false;$('store').textContent='Automatic resume is unavailable. Save progress between rounds.'}
+}
+function draw(){
+ if(!running)return;
+ panes.forEach(({cv,reset},j)=>{
+  const span=active.spans[j],w=cv.width=864,h=cv.height=1160,c=cv.getContext('2d');
+  const xy=([t,y])=>[w*(.055+.89*t),h*(.5+y/89)];
+  let im=images[records.length][j],dx=.89*w/(span.width-1);
+  c.fillStyle='#091012';c.fillRect(0,0,w,h);c.drawImage(im,.055*w-dx*.5,0,.89*w+dx,h);
+  c.lineJoin='round';c.lineCap='round';
+  if(visible){
+    const points=edits[j].length?[[0,0],...edits[j],[1,0]]:span.points;
+    c.beginPath();points.forEach((p,i)=>{const a=xy(p);if(i)c.lineTo(...a);else c.moveTo(...a)});
+    c.strokeStyle='rgba(0,0,0,.75)';c.lineWidth=11;c.stroke();c.strokeStyle='#ffbc4e';c.lineWidth=6;c.stroke()
+  }
+  function dot(p,color){let a=xy(p);c.beginPath();c.arc(...a,16,0,Math.PI*2);c.fillStyle=color;c.fill();c.strokeStyle='#092022';c.lineWidth=5;c.stroke()}
+  if(visible)edits[j].forEach(p=>dot(p,'#ffbc4e'));dot([0,0],'#84ebcb');dot([1,0],'#84ebcb');
+  reset.disabled=!edits[j].length;cv.style.cursor=visible?'crosshair':'default'
+ });
+ $('points').textContent=edits.flat().length+' added';
+ $('undo').disabled=!undo.length;
+ $('toggle').textContent=visible?'Hide lines':'Show lines';
+ $('hint').textContent=visible?'Check all four sections. Tap a bend to add a point. Reset restores the original line.':'Line editing paused. Select Show lines to continue. The timer is still running.'
+}
+function tick(){
+ if(!running)return;
+ let ms=clock();$('clock').textContent=Math.ceil((MAX-ms)/1000)+' s';$('time').value=(MAX-ms)/1000;
+ if(ms>=MAX)finish('timeout')
+}
+function change(op,span,t,y){
+ if(!running||document.hidden)return;
+ const ms=clock();if(ms>=MAX)return finish('timeout');
+ if(op==='undo'){if(!undo.length)return;let [j,p]=undo.pop();edits[j]=p;events.push({ms,op})}
+ else{undo.push([span,edits[span]]);if(op==='add'){edits[span]=edits[span].concat([[t,y]]).sort((a,b)=>a[0]-b[0]);events.push({ms,op,span,t,y})}
+ else{edits[span]=[];events.push({ms,op,span})}}
+ visible=true;draw();persist()
+}
+function finish(status){
+ if(!running)return;
+ const ms=Math.max(1,clock());if(ms===MAX)status='timeout';
+ if(document.hidden&&status!=='timeout')return;
+ running=false;
+ let hidden_ms=hiddenMs+(hiddenAt===null?0:ms-hiddenAt);
+ records.push({id:active.id,status,ms,hidden_ms,events,final:edits});persist();idle()
+}
+function idle(){
+ $('work').hidden=true;$('idle').hidden=false;
+ const n=records.length,complete=n===packet.cases.length;
+ $('intro').hidden=n>0;$('between').hidden=n===0||complete;$('complete').hidden=!complete;
+ $('count').textContent=Math.max(0,n-2)+' / 24 scored rounds';
+ $('go').disabled=!ready;$('go').hidden=complete;
+ $('go').textContent=n<2?'Start practice '+(n+1):'Start round '+(n-1);
+ $('restore').hidden=n>0;$('save').hidden=!n;$('save').textContent=complete?'Save results (.json)':'Save progress';
+ if(n>0&&!complete){
+  $('headline').textContent=n===2?'Ready for the timed rounds':n===14?'Halfway through':records[n-1].status==='timeout'?'Time limit reached':'Round recorded';
+  $('pause').textContent=n===1?'One practice round left.':(26-n)+' timed rounds left. Finish only when you can follow the sheet across all four sections.'
+ }
+ window.scrollTo(0,0)
+}
+$('go').onclick=()=>{
+ if(running||document.hidden||!ready||records.length>=packet.cases.length)return;
+ active=packet.cases[records.length];edits=[[],[],[],[]];events=[];undo=[];hiddenAt=null;hiddenMs=0;visible=true;
+ $('task').textContent=active.practice?'Practice '+(+active.id)+' / 2':'Round '+(records.length-1)+' / 24';
+ $('idle').hidden=true;$('work').hidden=false;window.scrollTo(0,0);
+ running=true;origin=performance.now();draw();persist();tick()
+};
+$('undo').onclick=()=>change('undo');
+$('toggle').onclick=()=>{visible=!visible;draw()};
+$('done').onclick=()=>finish('done');$('skip').onclick=()=>finish('skip');
+document.addEventListener('visibilitychange',()=>{
+ if(!running)return;let ms=clock();if(ms===MAX)return finish('timeout');
+ if(document.hidden&&hiddenAt===null){events.push({ms,op:'hide'});hiddenAt=ms}
+ else if(!document.hidden&&hiddenAt!==null){events.push({ms,op:'show'});hiddenMs+=ms-hiddenAt;hiddenAt=null}
+ persist()
+});
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));
+ a.download=records.length===26?'Papyrus-Trace-Results.json':'Papyrus-Progress-'+records.length+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+};
+function resume(s,local){
+ if(!s||s.packet!==packet.packet||s.protocol!==packet.protocol||!Array.isArray(s.records)||s.records.length>26||
+    s.records.some((r,i)=>r.id!==packet.cases[i].id||!['done','skip','timeout'].includes(r.status)))throw Error('different packet');
+ records=s.records;
+ if(local&&s.open&&records.length<26){
+  let h=null,total=0;
+  for(const e of s.open.events){if(e.op==='hide')h=e.ms;if(e.op==='show'&&h!==null){total+=e.ms-h;h=null}}
+  records.push({...s.open,ms:MAX,hidden_ms:total+(h===null?0:MAX-h),status:'timeout'});
+  $('store').textContent='An interrupted round was counted as a timeout.'
+ }
+ persist();idle()
+}
+$('load').onchange=async e=>{
+ try{let file=e.target.files[0];if(!file||running||records.length)return;const data=JSON.parse(await file.text());if(!running&&!records.length)resume(data,false)}
+ catch(err){$('store').textContent='Choose the progress file for this packet.'}
+};
+setInterval(tick,125);
+Promise.all(images.flat().map(im=>im.decode())).then(()=>{
+ ready=true;$('loader').hidden=true;
+ let s;try{s=JSON.parse(localStorage.getItem(key))}catch(e){s=null}
+ if(s)resume(s,true);else idle()
+}).catch(()=>{$('loader').textContent='Could not load this study. Open the original file in a desktop browser.'});
+</script>
+</html>

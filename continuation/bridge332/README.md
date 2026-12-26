@@ -6,6 +6,14 @@
 
 [Run it](#run-it) · [Result table](finalbudget.csv) · [Earlier failed test](#where-two-points-failed) · [Rebuild everything](REPLAY.md) · [Frozen comparison](CONFIRM.md)
 
+## Edit a real trace
+
+[Download a ready-to-use offline CT editor](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/continuation/bridge332/PHerc332-Editor.html) · [Use your own XYZ guides](PILOT.md) · [Timed pilot protocol](CLOCK.md)
+
+Open the downloaded HTML in a browser. Check the orange trace against the scan, tap to correct bends and save the confirmed XYZ line. No installation is needed for the example. A generated file can cover up to 32 intervals.
+
+One internal reviewer preferred the proposed strip alone in 150 of 152 paired images. The brightness and mesh density checks show how easily these methods can be distinguished. This is a visual preference result. [Read the review and controls](REVIEW.md) before using it.
+
 ## Run it
 
 Clone the full repository. Run the commands below with Python 3.12 and a fresh virtual environment. The quick example downloads the Sheetstack geometry and 12 public CT chunks, about 70 MiB altogether. No labels, GPU or credentials required for this demo.
