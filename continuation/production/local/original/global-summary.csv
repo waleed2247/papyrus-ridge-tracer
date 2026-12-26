@@ -1,0 +1,4 @@
+method,cases,score,valid_nodes,failed,bad,uncovered,distant,connected_mm2
+growpatch,5,75.534,512000,3,73614,19582,54032,962.960445
+smooth,5,80.006,512000,3,68555,20091,48464,976.193721
+local,5,80.248,512000,3,67002,20031,46971,979.747222
