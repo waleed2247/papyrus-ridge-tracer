@@ -1,0 +1,122 @@
+[
+  {
+    "nr": 1,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "425dbe4932ebd02de901756b0ff415dd45caec02b637b8f5954915da35e4c819"
+  },
+  {
+    "nr": 2,
+    "decision": "edit",
+    "changed": 2073,
+    "xyz": "5a920a6c4f29e5155c3a79ecf411b7505ded1f89361d3c4c43ac73c2646c6070"
+  },
+  {
+    "nr": 3,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "9a53408b5f92582cdb61d94c4e59b70b1049b17176b55a9d4894eb8faa646b88"
+  },
+  {
+    "nr": 4,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "ad8a92fb8f11cdef38f62d644a49a26a26d0c8188d00fc91949f16b47d817ab3"
+  },
+  {
+    "nr": 5,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "038152bcfe4e36e092f71e3fa9bee957a3b6a887addb5f5333b30bc67118f674"
+  },
+  {
+    "nr": 6,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "3ffc7fea191925983f8b22de5bbe099fe1853ee21c19abdcbd884b9fec35cfb8"
+  },
+  {
+    "nr": 7,
+    "decision": "edit",
+    "changed": 2116,
+    "xyz": "1e8ba37c121891a26cbe08fbd6c602627a2c271588f86a04b381e57976f2e4ea"
+  },
+  {
+    "nr": 8,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "76af137f5f83d775a552397de2554064fad489812c19b4ac90358e1432c81039"
+  },
+  {
+    "nr": 9,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "be85b101b12e3169be23f28d7011ade5cdf235a5b6a3e5fe96f8cd043ab5372f"
+  },
+  {
+    "nr": 10,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "79abc473efb29e92aced097b91d4ab8448d82b272599488afccec1f2c464b026"
+  },
+  {
+    "nr": 11,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "6e39353e716ef03f71f5fa2716ea279ce9a76a318870e2f444f0555391a175db"
+  },
+  {
+    "nr": 12,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "8f1733875b190f506cf696fd0f57f319b6f1e0754695039bcad815150d63fdb7"
+  },
+  {
+    "nr": 13,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "33c878997f57e47c8f34cec406564d31e21dd7f76ce970b2462294128b2ccadb"
+  },
+  {
+    "nr": 14,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "1e82828c4e5358ae41c37f1b1f15682b37a61eebd806f42f685eb5de47c2dddd"
+  },
+  {
+    "nr": 15,
+    "decision": "edit",
+    "changed": 1862,
+    "xyz": "1712f6857764e7427068d8bd5e07dc1abcb347f19b3545f45e5ba962a3aa476b"
+  },
+  {
+    "nr": 16,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "47bb4de6a26173a4c3af692ef5a2cb440b6186ad636fce20be98500eb0420d52"
+  },
+  {
+    "nr": 17,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "1beab3ba9c6a584b0332fd67697d9efdd8cc83f32dc9450576376db6874add61"
+  },
+  {
+    "nr": 18,
+    "decision": "edit",
+    "changed": 1809,
+    "xyz": "acf9262e34c697fdbcea550d9fa681ffae03969c398ffe71e59e2efaeebbd403"
+  },
+  {
+    "nr": 19,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "b268d6fd66607db9a63f58cf2bd6da12973c24fa4b1abd90e6a8214fe07af516"
+  },
+  {
+    "nr": 20,
+    "decision": "keep",
+    "changed": 0,
+    "xyz": "e0e9c504371d3d1b5226a1aab8ede6ec195d1e339d6c9cf3deaf1177a05ffd7f"
+  }
+]
