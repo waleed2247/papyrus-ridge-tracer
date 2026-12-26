@@ -1,12 +1,37 @@
 # Papyrus Ridge
 
-Grow a small papyrus surface from a checked starting band, trace fibers from a mask and choose paths for inspection. Everything runs on CPU.
+**Try a small correction to an existing VC3D GrowPatch surface.** The CPU tool checks the approved strip, samples the public M7 surface prediction along the mesh normals and writes a separate TIFXYZ candidate. It leaves the checked vertices untouched and limits each edit to two scan voxels. Inspect the change in CT before accepting it. Local alignment can improve while a whole sheet is still wrong.
 
-## Five continuous surfaces grown with VC3D
+[PHerc. 139 long extensions](continuation/production/README.md) · [PHerc. 332 transfer and failure cases](continuation/production/transfer/README.md) · [Where to put a guide](continuation/production/transfer/divergence/README.md)
 
-[See the paired error maps and all five results](continuation/production/README.md) · [Refine a registered surface](continuation/production/REPLAY.md) · [Check the numbers offline](continuation/production/REPLAY.md#check-the-included-results-offline)
+## Run one registered surface
 
-We reran GrowPatch on five 15.2 mm extensions on PHerc. 139. A small M7 correction improved the benchmark score and connected reference area on each of three follow-up windows. Across all five, including one used to develop the correction, the mean score rose from **75.53 to 80.01**. The correction fixed 6,215 positions and damaged 1,156, gaining **13.23 mm²** of connected reference area. Three of five patches still failed. The trial measures reference agreement. Whether operators can save manual work remains open.
+From this checkout in a Python 3.12 environment, set `RUN` to a registered [RectoLocalScrollSolvers GrowPatch run](continuation/production/REPLAY.md#start-with-a-registered-growpatch-surface). Choose `139` for scan 20250728140407 in L0 coordinates or `332` for scan 20251211183505 in L2 coordinates. Confirm the scan yourself if its metadata is absent.
+
+```sh
+python -m pip install -r continuation/production/requirements.txt
+python continuation/production/apply.py "$RUN" ./candidate --scan 332 --download ./m7-cache
+```
+
+* The run needs `surface/` with float32 x, y and z TIFFs and `meta.json`, plus aligned `known.png` and `area.png` binary masks. Use a filled rectangle with 16–512 rows and columns, at least eight checked columns on the left, 47.46 µm grid spacing and −1 padding. The raw solver grid needs the wrapper's registration first. Preserve `report.json` if present so failed or entirely bridged inputs can be rejected.
+* The command downloads only the required M7 chunks. For a local copy replace `--download ./m7-cache` with `--level /path/to/m7.zarr/0`. No GPU, reference mesh or local GrowPatch executable is needed for this step.
+* Inspect `candidate/surface.tifxyz/` alongside the original. `candidate/audit.json` records input and output hashes, M7 source hashes, calibration and displacement. Choose a new output directory each time. Our first 40 × 40 PHerc. 332 extension took 26 seconds from an empty cache and 0.33 seconds locally. The five 320 × 320 PHerc. 139 edits took 6.6–13.1 seconds locally, excluding solver time. Hardware, cache and network matter.
+
+## What improved?
+
+Paired local runs against public references. Each row compares the same registered GrowPatch result before and after one smooth pass, with no guide. An error is an uncovered or out-of-tolerance reference position. A patch fails when more than 10% of its growth positions are errors.
+
+| Surface set | Growth width | Mean score ↑ | Errors ↓ | Failed patches ↓ | Connected area gained |
+|---|---:|---:|---:|---:|---:|
+| [139 · 5 continuous windows](continuation/production/direct.csv) | 15.2 mm | 75.53 → 80.01 | 73,614 → 68,555 | 3 → 3 | 13.23 mm² |
+| [332 · 10 ATLAS windows](continuation/production/transfer/paired.csv) | 1.9 mm | 75.90 → 80.84 | 1,244 → 986 | 2 → 0 | 0.781 mm² |
+| [332 · 43 graph windows](continuation/production/transfer/paired.csv) | 1.9 mm | 94.93 → 95.59 | 2,193 → 2,085 | 3 → 2 | 0.259 mm² |
+
+PHerc. 139 includes a development example. The published GrowPatch mean there was 76.08. Our comparison uses our own matched reruns. We fixed the [PHerc. 332 plan](continuation/production/transfer/PLAN.md) before running the two methods on those previously studied windows. Five lost connected area. These totals measure agreement with meshes that can themselves be wrong. They do not establish physical sheet identity, unique area recovered or human time saved.
+
+**Check the numbers without a scan** using `python continuation/production/transfer/audit332.py`. To examine one example in the underlying CT, follow the [matched cross-section replay](continuation/production/transfer/ATLAS_VIEW.md).
+
+**Outside use.** OneSheet [rebuilt 28 earlier extensions](https://github.com/praysimanjuntak/onesheet/blob/e893ecf259fba352053b045a3a8f69fdd7a836f5/docs/unwrapping.md#L90-L110) and [checked 18,960 vertices on 52 related patches](https://github.com/praysimanjuntak/onesheet/commit/2d9185adbdd8f0733e2e926b2edc918fce7aedef). An independent test of this GrowPatch edit is still needed. An especially useful report would state the scan, starting strip size, number of edits accepted or reverted, and correction time with and without refinement.
 
 ## Growing a checked strip on PHerc. 332
 
