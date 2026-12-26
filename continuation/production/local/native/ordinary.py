@@ -122,10 +122,11 @@ def correct(rect,m,scan,level,download,pins):
 
 
 def run(source,out,scan,side,box,ct,level,download=False,pins=None):
+    """Pass ct=None for the supported M7-only operator."""
     volume,l,pitch,shape,_=SCANS[scan]
     if out.exists() or out.is_symlink() or out.resolve().is_relative_to(source.resolve()):
         raise FileExistsError('use a fresh output outside the original')
-    for folder in (ct,level):
+    for folder in ((level,) if ct is None else (ct,level)):
         if folder.resolve().is_relative_to(source.resolve()) or folder.resolve().is_relative_to(out.resolve()):
             raise ValueError('use separate caches')
     s=io.read(source,volume=volume,level=l,pitch_um=pitch)
@@ -153,11 +154,13 @@ def run(source,out,scan,side,box,ct,level,download=False,pins=None):
     a=b=q
     if reg is not None:
         rect,m,*_=reg
-        seed=rect[:,:m].copy()
-        hashes=forecast.stage(seed,ct,None if pins is None else pins['ct'],scan,download=download)
-        wide,tr=forecast.from_cache(seed,ct,hashes,scan)
         smooth,bias,mp=correct(rect,m,scan,level,download,None if pins is None else pins['m7'])
-        fit,stats=proposal(smooth,wide[:,:rect.shape[1]],tr[:,:rect.shape[1]],m,13*9.4/pitch)
+        fit,hashes,stats=smooth,{},None
+        if ct is not None:
+            seed=rect[:,:m].copy()
+            hashes=forecast.stage(seed,ct,None if pins is None else pins['ct'],scan,download=download)
+            wide,tr=forecast.from_cache(seed,ct,hashes,scan)
+            fit,stats=proposal(smooth,wide[:,:rect.shape[1]],tr[:,:rect.shape[1]],m,13*9.4/pitch)
         a,j=transfer(q,allow,reg,smooth)
         b,h=transfer(q,allow,reg,fit)
         if h<0:
@@ -189,9 +192,10 @@ if __name__=='__main__':
     group.add_argument('--box',type=int,nargs=4,metavar=('ROW','COL','HEIGHT','WIDTH'))
     group.add_argument('--approve-generation-one',action='store_true')
     p.add_argument('--download',action='store_true')
+    p.add_argument('--experimental-ct',action='store_true',help='Research replay only. Introduced new failures on PHerc. 332.')
     p.add_argument('--pins',type=Path)
     a=p.parse_args()
     root=a.cache/a.scan
-    result=run(a.source,a.out,a.scan,a.checked_side,a.box,root/'ct',root/'m7',
+    result=run(a.source,a.out,a.scan,a.checked_side,a.box,root/'ct' if a.experimental_ct else None,root/'m7',
                a.download,json.loads(a.pins.read_text()) if a.pins else None)
     print(result['status'],result['changed'],'changed vertices. Inspect candidate on CT before use.')
