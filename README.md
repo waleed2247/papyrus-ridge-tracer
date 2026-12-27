@@ -1,5 +1,13 @@
 # Papyrus Ridge
 
+## Repair a small region on an existing surface
+
+**[Try a TIFXYZ repair](continuation/patch_fill/README.md#try-a-proposal)** · [Six CT comparisons, including both largest losses](continuation/patch_fill/README.md#where-the-mesh-score-fails) · [Frozen study](continuation/patch_fill/PLAN.md)
+
+When you can verify two intact rings around a suspect region, Papyrus Ridge proposes a 7 × 7 replacement. Inspect it in CT and choose whether to save a new full surface. The original stays untouched.
+
+On 10,539 withheld regions from two scrolls, 7,468 matched the reference within 38 µm at every hidden vertex, compared with 1,470 for Volume Cartographer’s optional inpainting kernel. **226 regions lost a passing result.** Reference meshes sometimes depart from visible papyrus. This measures reconstruction of withheld geometry. Recovery of real defects, writing-face alignment and operator time remain open.
+
 ## Guided tracing on PHerc. 332
 
 **[Try the offline CT line editor](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/continuation/bridge332/PHerc332-Editor.html)** · [Edit your own guides](continuation/bridge332/PILOT.md) · [Internal review and visual controls](continuation/bridge332/REVIEW.md)
@@ -8,7 +16,7 @@ Download the HTML and open it in a browser. Inspect a PHerc. 332 section, place 
 
 **[Try three real CT comparisons](continuation/bridge332/README.md#run-it)** · [Reproduce the guide-point test](continuation/bridge332/REPLAY.md) · [All 102 windows](continuation/bridge332/finalbudget.csv)
 
-On short stretches, following CT after every small correction can add work. We tested switching to straight interpolation below 0.324 mm. On a further 102 windows from the same 51 reference lines, the rule needed 163 simulated additional points against 191 with CT throughout and 224 with straight lines throughout. Including all initial anchors, that is 4.0% and 8.3% fewer points. This assumes perfect error detection and anchor placement. We have no timed human result.
+On short stretches, following CT after every small correction can add work. We tested switching to straight interpolation below 0.324 mm. On a further 102 windows from the same 51 reference lines, the rule needed 163 simulated additional points against 191 with CT throughout and 224 with straight lines throughout. Including all initial anchors, that is 4.0% and 8.3% fewer points. This assumes perfect error detection and anchor placement. A productivity gain has yet to be established.
 
 [See the failures and the separate TIFXYZ experiment](continuation/bridge332/README.md#where-two-points-failed). With just two endpoints the surface tracer passed 14/153 windows. Keep a human in the loop.
 

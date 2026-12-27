@@ -1,0 +1,293 @@
+{
+  "paris": {
+    "0": {
+      "villa": {
+        "n": 3048,
+        "pass38": 558,
+        "median": 60.41229382016306,
+        "p95": 131.97516875379776,
+        "over100": 436,
+        "median_normal_max": 59.79318322419304,
+        "mean_error": 24.59988455848784,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "harmonic": {
+        "n": 3048,
+        "pass38": 225,
+        "median": 78.80001579517584,
+        "p95": 173.65958945826156,
+        "over100": 967,
+        "median_normal_max": 78.52022129660139,
+        "mean_error": 38.5136109891454,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "bend": {
+        "n": 3048,
+        "pass38": 942,
+        "median": 48.83112338768646,
+        "p95": 115.39106844018153,
+        "over100": 261,
+        "median_normal_max": 48.51022560206273,
+        "mean_error": 19.769764167498096,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "ridge": {
+        "n": 3048,
+        "pass38": 1927,
+        "median": 32.00263716607012,
+        "p95": 75.94843445708784,
+        "over100": 57,
+        "median_normal_max": 31.498210212946393,
+        "mean_error": 12.052588448860007,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "vs_villa": {
+        "recovered": 1457,
+        "lost": 88,
+        "smaller_max": 2630,
+        "larger_max": 418,
+        "median_change": -26.03348831845799
+      },
+      "vs_bend": {
+        "recovered": 1098,
+        "lost": 113,
+        "smaller_max": 2465,
+        "larger_max": 583,
+        "median_change": -15.311266636139347
+      },
+      "examples": {
+        "gain": {
+          "id": 1007,
+          "set": "paris",
+          "segment": "20231016151002",
+          "row": "278",
+          "column": "720"
+        },
+        "loss": {
+          "id": 1261,
+          "set": "paris",
+          "segment": "20231016151002",
+          "row": "410",
+          "column": "654"
+        },
+        "typical": {
+          "id": 758,
+          "set": "paris",
+          "segment": "20231016151002",
+          "row": "168",
+          "column": "731"
+        }
+      }
+    },
+    "1": {
+      "villa": {
+        "n": 3048,
+        "pass38": 1097,
+        "median": 44.76894379763964,
+        "p95": 92.42441116678854,
+        "over100": 112,
+        "median_normal_max": 44.52502969849432,
+        "mean_error": 17.801187374761106,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "harmonic": {
+        "n": 3048,
+        "pass38": 380,
+        "median": 63.4139515157264,
+        "p95": 135.08688262235225,
+        "over100": 476,
+        "median_normal_max": 63.242157797456585,
+        "mean_error": 28.66145413146965,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 2
+      },
+      "bend": {
+        "n": 3048,
+        "pass38": 1648,
+        "median": 36.13549327685871,
+        "p95": 82.43856785977691,
+        "over100": 63,
+        "median_normal_max": 36.00570244116744,
+        "mean_error": 13.757261716570952,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "ridge": {
+        "n": 3048,
+        "pass38": 2341,
+        "median": 26.783950080548667,
+        "p95": 61.62911476535005,
+        "over100": 9,
+        "median_normal_max": 26.42812155980576,
+        "mean_error": 9.355353294253817,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "vs_villa": {
+        "recovered": 1322,
+        "lost": 78,
+        "smaller_max": 2673,
+        "larger_max": 375,
+        "median_change": -16.889319963561753
+      },
+      "vs_bend": {
+        "recovered": 768,
+        "lost": 75,
+        "smaller_max": 2440,
+        "larger_max": 608,
+        "median_change": -8.525802112894414
+      }
+    }
+  },
+  "interior": {
+    "0": {
+      "villa": {
+        "n": 7491,
+        "pass38": 912,
+        "median": 72.282924257732,
+        "p95": 158.64860859222836,
+        "over100": 2033,
+        "median_normal_max": 70.91003339320743,
+        "mean_error": 32.348839752767304,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "harmonic": {
+        "n": 7491,
+        "pass38": 505,
+        "median": 94.96779161232946,
+        "p95": 209.79057164855334,
+        "over100": 3468,
+        "median_normal_max": 94.4454854047567,
+        "mean_error": 49.393746339773294,
+        "flipped_tiles": 0,
+        "nonpositive_triangles": 0
+      },
+      "bend": {
+        "n": 7491,
+        "pass38": 2651,
+        "median": 48.03822400269358,
+        "p95": 115.15778226659933,
+        "over100": 695,
+        "median_normal_max": 46.55138321262036,
+        "mean_error": 20.800965503034003,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "ridge": {
+        "n": 7491,
+        "pass38": 5541,
+        "median": 26.932971797930197,
+        "p95": 64.85810815873708,
+        "over100": 57,
+        "median_normal_max": 25.85059589572066,
+        "mean_error": 11.12357194740067,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "vs_villa": {
+        "recovered": 4767,
+        "lost": 138,
+        "smaller_max": 6954,
+        "larger_max": 537,
+        "median_change": -42.89393824440441
+      },
+      "vs_bend": {
+        "recovered": 3124,
+        "lost": 234,
+        "smaller_max": 6236,
+        "larger_max": 1255,
+        "median_change": -19.043567439395666
+      },
+      "examples": {
+        "gain": {
+          "id": 160,
+          "set": "interior",
+          "segment": "1667",
+          "row": "128",
+          "column": "7760"
+        },
+        "loss": {
+          "id": 1405,
+          "set": "interior",
+          "segment": "1667",
+          "row": "194",
+          "column": "6473"
+        },
+        "typical": {
+          "id": 2493,
+          "set": "interior",
+          "segment": "1667",
+          "row": "238",
+          "column": "8453"
+        }
+      }
+    },
+    "1": {
+      "villa": {
+        "n": 7491,
+        "pass38": 1779,
+        "median": 51.252231447953534,
+        "p95": 96.04327965209117,
+        "over100": 289,
+        "median_normal_max": 49.96534993732769,
+        "mean_error": 21.963017719630177,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "harmonic": {
+        "n": 7491,
+        "pass38": 845,
+        "median": 73.86542955623177,
+        "p95": 152.67483478216474,
+        "over100": 1932,
+        "median_normal_max": 73.43734610230321,
+        "mean_error": 36.10625958836071,
+        "flipped_tiles": 3,
+        "nonpositive_triangles": 4
+      },
+      "bend": {
+        "n": 7491,
+        "pass38": 5160,
+        "median": 28.98683016040371,
+        "p95": 71.02565664640247,
+        "over100": 62,
+        "median_normal_max": 28.353778248422373,
+        "mean_error": 12.504821461496228,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "ridge": {
+        "n": 7491,
+        "pass38": 6855,
+        "median": 19.318374528654406,
+        "p95": 43.69887106991779,
+        "over100": 3,
+        "median_normal_max": 18.53463546585594,
+        "mean_error": 7.46492972431597,
+        "flipped_tiles": 1,
+        "nonpositive_triangles": 1
+      },
+      "vs_villa": {
+        "recovered": 5113,
+        "lost": 37,
+        "smaller_max": 7216,
+        "larger_max": 275,
+        "median_change": -30.629001341818345
+      },
+      "vs_bend": {
+        "recovered": 1785,
+        "lost": 90,
+        "smaller_max": 6220,
+        "larger_max": 1271,
+        "median_change": -9.23664213337681
+      }
+    }
+  },
+  "primary": true
+}

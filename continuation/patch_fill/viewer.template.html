@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papyrus Ridge · Surface repair review</title>
+<style>
+*{box-sizing:border-box} body{background:#101719;color:#f1f6f3;font:15px/1.45 system-ui,sans-serif;margin:auto;padding:20px;max-width:1110px}
+h1{font:normal 29px Georgia,serif;margin:2px 0} b,.gold{color:#ffd180} p{margin:6px 0}
+header,nav,.tools,.labels,.buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+header{margin-bottom:16px}small,#loc,footer{color:#b6c7ca;font:13px/1.5 system-ui}
+button,select{border:1px solid #516668;border-radius:6px;background:#172529;color:#f0f5f5;padding:8px;font:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true],select:focus{border-color:#ffd180;color:#ffd180}
+#z{font:14px monospace}.tools{margin:12px 0 10px}nav{border-top:1px solid #415255;padding-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+canvas{width:100%;background:#050909;display:block}
+.labels{margin:8px 0;min-height:22px} .name{font-weight:600;color:#ffe3ad}.stat{font:13px monospace}
+#foot{margin-top:12px;padding:10px 0;border-top:1px solid #435a5e}#loc{overflow-wrap:anywhere}
+#hint{color:#e0ebed}#detail{padding:8px 0} .tag{font:600 12px system-ui;letter-spacing:.14em;color:#a6dcd8}
+textarea{width:100%;font:inherit;color:inherit;background:#172529;border:1px solid #516668;border-radius:6px;padding:8px;margin-top:8px}
+input{accent-color:#efbe76}label{cursor:pointer}footer{margin-top:16px}a{color:#a6dcd8}#scroller{overflow:auto}
+@media(max-width:730px){body{padding:12px}.grid{width:760px}.stat{font-size:12px}h1{font-size:24px}#scroller{padding-bottom:6px}select{max-width:100%}}
+</style>
+<header><div><div class="tag">PAPYRUS RIDGE &nbsp; / &nbsp; CT REVIEW</div><h1>Does the repair follow the sheet?</h1></div>
+<div class="buttons"><button id="prev" aria-label="Previous case">←</button><select id="picker" aria-label="Case"></select><button id="next" aria-label="Next case">→</button></div></header>
+<nav><strong id="caption"></strong><span id="loc"></span></nav>
+<p id="hint">Follow the same band through the box. Check both joins in XY, then step through the nearby slices. The reference can drift too.</p>
+<div class="tools"><div class="buttons"><button id="less" aria-label="Lower slice">−</button><span id="z"></span><button id="more" aria-label="Higher slice">+</button></div>
+<label><input type="checkbox" id="lines" checked> Show outlines</label>
+<label><input type="checkbox" id="ref"> Add dashed reference</label>
+<button id="score" aria-pressed="false">Reveal errors</button></div>
+<div id="scroller"><div class="grid" id="plate"></div></div>
+<div id="detail">Top row shows surface CT. Missing context is black. The box includes the 7 × 7 predictions and their joins. Bottom row shows the same XY slice. White bar = 0.5 mm. Scroll sideways on a phone.</div>
+<div id="foot"><div class="tools"><label>Ridge assessment &nbsp;<select id="rating"><option value="">Unreviewed</option><option>Same sheet and plausible writing face</option><option>Same sheet, possible face drift</option><option>Possible sheet switch</option><option>Reference or rim looks suspect</option><option>Cannot tell</option></select></label><button id="save">Export review notes</button></div>
+<textarea id="notes" rows="2" placeholder="Where does the path leave the band? Include the slice if useful." aria-label="Review notes"></textarea>
+<small>Exploratory, named examples. No timed study. Your notes stay in this tab until exported. Changing cases retains them until you close or reload.</small></div>
+<footer>Six examples chosen by a fixed rule on two scrolls. Typical means closest to the median change in worst vertex error. Gain and loss refer to the largest changes in either direction. Surface panels share one contrast window per case. XY views share another. A bright band alone cannot identify the writing face.<br>
+CT and meshes adapted from EduceLab-Scrolls, © EduceLab / University of Kentucky, and G. Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/patch_fill">Methods and code</a>.</footer>
+<script>
+const cases=/*RECORDS*/[];
+const $=id=>document.getElementById(id);
+const titles=['Public reference','Villa inpaint','Papyrus Ridge'], colors=['#ffe595','#ffbb83','#50f1e3'];
+const notes=cases.map(c=>({segment:c.site.segment,top_left_rc:[+c.site.row,+c.site.column],assessment:'',notes:''}));
+let k=0,j=1,shown=false,frame=0;
+function label(c){return c.scroll==='paris'?'PHerc. Paris. 4':'PHerc. 1667'}
+const local=cases[0].role==='local';
+if(local){
+ titles[0]='Input surface';titles[1]='CT difference / raw XY';
+ for(const id of ['prev','next','score'])$(id).hidden=true;
+ $('detail').textContent='Top row shows input, absolute CT change and proposal. Black can indicate missing data. For a missing input, change is measured from zero. Bottom row shows XY with the input, raw scan and proposal. Bar = 0.5 mm.';
+ $('hint').textContent='Follow the band on the raw CT first. Check the original rim and both joins. Reject the repair if the sheet or face is unclear.';
+ $('ref').parentElement.lastChild.textContent=' Add dashed input';
+ document.querySelector('footer').firstChild.textContent='Inspect more slices in your unwrapping tool before accepting. Source and proposal use the same CT window. ';
+}
+cases.forEach((c,i)=>$('picker').add(new Option((i+1)+' / '+cases.length+'   ·   '+label(c),i)));
+for(let i=0;i<3;i++){
+ const d=document.createElement('div');
+ d.innerHTML='<div class="labels"><span class="name">'+titles[i]+'</span><span class="stat" id="s'+i+'"></span></div><canvas width="417" height="417" id="a'+i+'"></canvas><div style="height:6px"></div><canvas width="562" height="562" id="b'+i+'"></canvas>';
+ $('plate').appendChild(d);
+}
+function draw(id,src,run,overlay){
+ const ctx=$(id).getContext('2d'),im=new Image();
+ im.onload=()=>{if(run!==frame)return;ctx.setTransform(id[0]==='b'?2:1,0,0,id[0]==='b'?2:1,0,0);ctx.drawImage(im,0,0);overlay(ctx)};
+ im.src=src;
+}
+function path(ctx,lines,color,dashed){
+ ctx.save();ctx.translate(.5,.5);ctx.strokeStyle=color;ctx.lineWidth=dashed?.95:1.35;
+ if(dashed)ctx.setLineDash([3,2]);
+ ctx.beginPath();for(const [a,b] of lines){ctx.moveTo(...a);ctx.lineTo(...b)}ctx.stroke();ctx.restore();
+}
+function render(){
+ const run=++frame,c=cases[k],p=c.scroll==='paris';
+ $('picker').value=k;
+ $('caption').textContent=label(c)+'   ·   '+(p?'7.91 µm CT':'9.596 µm CT, level 2')+(shown?'   ·   '+({loss:'largest loss',gain:'largest gain',typical:'typical change'})[c.role]:'');
+ $('loc').textContent=(local?'Scan '+(p?'20230205180739':'20251217075048'):'Segment '+(p?c.site.segment:'20260612121456'))+'   ·   centre row '+(+c.site.row+5)+', column '+(+c.site.column+5);
+ $('z').textContent='XY   z '+c.z[j]+'   ('+(j+1)+'/3)';
+ $('less').disabled=j===0;$('more').disabled=j===2;
+ $('score').setAttribute('aria-pressed',String(shown));$('score').textContent=shown?'Hide errors':'Reveal errors';
+ $('rating').value=notes[k].assessment;$('notes').value=notes[k].notes;
+ for(let i=0;i<3;i++){
+  $('s'+i).textContent=shown?(i?c.error[i-1].toFixed(1)+' µm max':'XYZ target'):'';
+  draw('a'+i,c.surf[i],run,ctx=>{if($('lines').checked){ctx.lineWidth=1.7;ctx.strokeStyle=colors[i];ctx.strokeRect(144,144,128,128)}});
+  draw('b'+i,c.xy[j],run,ctx=>{
+   if($('lines').checked)path(ctx,c.lines[i][j],colors[i],false);
+   if((i===2||(!local&&i===1))&&$('ref').checked)path(ctx,c.lines[0][j],colors[0],true);
+   ctx.fillStyle='#0009';ctx.fillRect(9,265,72.5,9);ctx.fillStyle='#fff';ctx.fillRect(14,268,62.5,2.5);
+  });
+ }
+}
+function select(i){k=(i+cases.length)%cases.length;j=1;shown=false;render()}
+$('picker').onchange=e=>select(+e.target.value);$('prev').onclick=()=>select(k-1);$('next').onclick=()=>select(k+1);
+$('less').onclick=()=>{j=Math.max(0,j-1);render()};$('more').onclick=()=>{j=Math.min(2,j+1);render()};
+$('lines').onchange=$('ref').onchange=render;$('score').onclick=()=>{shown=!shown;render()};
+$('rating').onchange=e=>notes[k].assessment=e.target.value;$('notes').oninput=e=>notes[k].notes=e.target.value;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:'application/json'}));a.download='patch-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+render();
+</script></html>
