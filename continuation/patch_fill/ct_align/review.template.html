@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Follow the sheet · Round 2</title>
+<style>
+:root{color-scheme:dark;--ink:#eef5f6;--sub:#b2c1c6;--dim:#94acb3;--base:#0d1519;--box:#152329;--stroke:#31454e;--mint:#99e3ca;--gold:#ffda82;--cyan:#59efe9}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1140px;padding:16px 24px 32px;background:var(--base);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}
+h1,h2,p,ul{margin:0}
+h1,h2{font:normal 29px/1.17 Georgia,serif}
+h2{font-size:25px;margin:5px 0 10px}
+small,.small{font-size:13px;line-height:1.45;color:var(--sub)}
+header,.bar,.spread,.symbol{display:flex;align-items:center;gap:9px}
+header,.spread{flex-wrap:wrap;justify-content:space-between}
+header{padding:2px 0 14px;border-bottom:1px solid var(--stroke);margin-bottom:15px}
+.brand{display:flex;gap:12px;align-items:center}
+.symbol{width:43px;height:43px;background:#172f32;border-radius:12px;justify-content:center}
+.eyebrow{color:var(--mint);font-size:11px;letter-spacing:1.75px;font-weight:680}
+#counter{font-size:14px;font-variant-numeric:tabular-nums}
+#progress{display:flex;gap:4px;margin-top:6px}
+#progress i{display:block;width:9px;height:4px;border-radius:3px;background:#344a52}
+#progress i.filled{background:var(--mint)}
+#progress i.current{background:var(--gold)}
+#tools{gap:6px;flex-wrap:wrap}
+button,textarea{font:inherit;border:1px solid #465e68;color:var(--ink);background:#1b2c33;border-radius:8px;line-height:1.2}
+button{padding:10px 12px;min-height:40px;font-size:14px;font-weight:560;cursor:pointer;touch-action:manipulation}
+button:hover:enabled{border-color:#aad6c6}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.primary{background:var(--mint);color:#102621;border:1px solid var(--mint);font-weight:700;min-height:43px}
+button.primary:hover:enabled{background:#b9f5e2}
+button[aria-pressed=true]{background:#1d413e;border-color:var(--mint);color:#c4f8e7}
+button[aria-pressed=true]:hover:enabled{border-color:#effcfe}
+#tools button{min-height:36px;padding:8px 11px}
+#left{align-self:start}
+.columns{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(378px,1fr);align-items:start;gap:clamp(16px,2vw,28px)}
+#frame{max-width:595px;margin:auto}
+#scene{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:9px;background:#060c0f;touch-action:manipulation}
+#views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#views button{position:relative}
+#views button b{font-size:10px;color:var(--sub);font-weight:500;margin-left:6px}
+#planes{display:flex;flex-wrap:nowrap;gap:5px}
+#planes button{position:relative;font-size:15px;padding:6px;min-width:38px}
+#planes button.must:after{content:"";height:2px;position:absolute;bottom:4px;left:27%;right:27%;border-radius:3px;background:#6a868d}
+#planes button.done:after{background:var(--mint)}
+#strip{margin-top:9px}
+#caption{margin-top:7px;gap:4px}
+#caption,#cap{font-size:13px;color:var(--sub)}
+#caption b{font-weight:650;color:var(--ink)}
+#err{font-size:14px;color:var(--gold)}
+.panel{background:var(--box);border-radius:13px;padding:19px;border:1px solid var(--stroke)}
+.card{max-width:665px;margin:7vh auto;padding:26px}
+.card h2{font-size:29px}
+.card ul{padding-left:20px;margin-top:13px}
+.card li{margin-top:8px}
+.card p+p{margin-top:10px}
+.split{border-top:1px solid var(--stroke);margin-top:14px;padding-top:14px}
+#timeOpt{display:flex;align-items:start;gap:8px;margin-bottom:6px}
+input[type=checkbox]{accent-color:var(--mint);height:17px;width:17px;margin:3px 0;flex-shrink:0}
+#start,#saveEnd{margin-top:15px}
+.question{font-weight:610;display:block;margin:15px 0 7px}
+.wide{display:block;width:100%;margin-top:11px}
+.three,.ratings{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.three button{padding:8px 4px}
+#pinHint{font-size:14px;margin-top:9px}
+#remove{margin-top:7px;min-height:32px;padding:6px 9px}
+#firstHint,#nextHint{margin:9px 0 0}
+.gold{color:var(--gold)}
+.cyan{color:var(--cyan)}
+#pathHint{color:var(--sub);font-size:13px}
+#ratings{margin:10px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#ratings button{padding:9px 4px;grid-column:span 2}
+#ratings button:nth-child(n+4){grid-column:span 3}
+#jump{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:5px;align-items:center;text-align:center;color:var(--sub);font-size:13px;margin-top:12px}
+#jump strong{color:var(--ink);padding-right:6px}
+#jump button{font-size:13px;min-height:33px;padding:6px 3px}
+#jump button.empty{font-weight:400;color:var(--dim);background:#112027}
+#jump button.empty[aria-pressed=true]{color:var(--mint)}
+#tag{font-size:13px;color:var(--sub)}
+#notes{display:block;margin-top:7px;padding:9px 11px;line-height:1.4;font-size:15px;min-height:56px;resize:vertical;max-width:100%;width:100%;background:#0f1b20}
+#notes::placeholder{color:#9bb1b6}
+#advance{width:100%;margin-top:10px}
+#rubric{margin-top:13px;font-size:14px;color:var(--sub);line-height:1.44}
+#rubric strong{color:var(--ink)}#rubric p{margin:7px 0}
+summary{font-weight:600;color:var(--mint);cursor:pointer}
+footer{font-size:12px;line-height:1.5;color:#9eb4bb}
+footer p+p{margin-top:7px}
+#autosave{color:#c5d5d7}
+#timerBar{color:#b2c1c6;margin-top:5px}
+a{color:var(--mint)}[hidden]{display:none!important}
+@media(min-width:821px) and (max-height:820px){#frame{max-width:max(410px,calc(100dvh - 232px))}.panel{padding:15px}body{padding-top:11px}header{margin-bottom:10px;padding-bottom:10px}}
+@media(max-width:925px){body{padding:12px 14px}.symbol{display:none}h1{font-size:26px}.panel{padding:14px}}
+@media(max-width:820px){.columns{grid-template-columns:minmax(0,1fr);gap:11px}#frame{max-width:min(545px,100%)}body{padding:11px;max-width:650px}header{margin-bottom:11px;padding-bottom:10px;gap:9px}h1{font-size:23px}.card{margin:10px 0;padding:17px}.card h2{font-size:26px}.symbol{display:none}.eyebrow{font-size:10px;letter-spacing:1.5px}.panel{padding:12px}.card .split{line-height:1.4}#progress{gap:3px}#progress i{width:7px}#tools{width:100%;justify-content:flex-end;gap:6px}#tools button{flex:1;padding:6px;min-height:33px}#views button b{display:none}#views button{min-height:35px;padding:6px}#strip{margin-top:7px}#planes button{min-width:34px;min-height:37px}#markers{font-size:13px;padding:7px;min-height:36px}#caption{gap:5px;font-size:12px;margin-top:5px}#counter{font-size:13px}h2{font-size:22px}.question{margin-top:11px}#notes{font-size:16px}.small{font-size:13px}#jump button{font-size:12px}#jump strong{padding-right:1px}.keyboard{display:none}}
+@media(max-width:380px){body{padding:9px}.bar{gap:4px}#planes{gap:4px}#planes button{min-width:31px}#counter{font-size:12px}#progress i{width:6px}#progress{gap:2px}#ratings button,.three button{font-size:13px}#jump button{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="symbol" aria-hidden="true"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" stroke="#99e3ca" stroke-width="1.7" stroke-linecap="round"><path d="M4 12 Q10 5 18 11 T32 10 M4 19 Q10 12 18 18 T32 17 M4 26 Q10 19 18 25 T32 24"/><circle cx="6" cy="17.5" r="2.4" fill="#172f32" stroke="#ffda82"/><circle cx="30" cy="18.5" r="2.4" fill="#172f32" stroke="#ffda82"/></svg></div>
+<div><div class="eyebrow">SURFACE REVIEW &nbsp; / &nbsp; 02</div><h1>Follow the sheet</h1></div></div>
+<div><div id="counter"></div><div id="progress" aria-hidden="true"></div></div>
+<div class="bar" id="tools"><button id="pause" hidden>Pause</button><button id="resume">Import notes</button><button id="export" hidden>Export notes</button><input type="file" hidden id="import" accept=".json,application/json"></div>
+</header>
+<noscript>Save this HTML file and open it in a web browser with JavaScript enabled.</noscript>
+<section class="panel card" id="intro">
+<div class="eyebrow">PRIVATE &nbsp; / &nbsp; OFFLINE</div>
+<h2>Two paths, one slice at a time</h2>
+<p id="brief"></p>
+<ul>
+<li>Check the scan on slices <b>2, 3 and 4</b>. Decide whether the two gold rings look reliable and whether one band connects them.</li>
+<li>You can mark a point on slice 3 before you see either path. Skip it whenever you’re uncertain.</li>
+<li>Score each path on each of those three slices. Slices 1 and 5 provide extra context. Identical ratings and “Unsure” are valid.</li>
+</ul>
+<div class="split"><label id="timeOpt"><input type="checkbox" id="opt"><span>Include active review time in my export <small>(optional)</small></span></label>
+<p class="small">Timing starts when you begin. It excludes paused and hidden tabs and stops after 60 seconds without input until you interact again. Only local review time is measured. No names or data leave this page.</p></div>
+<button class="primary wide" id="start">Begin review</button>
+</section>
+<section class="panel card" id="rest" hidden>
+<div class="eyebrow">PAUSED</div><h2>Continue your review</h2><p id="returnText"></p>
+<p>Your first look and any ratings already entered are saved in this tab. Export before closing it.</p>
+<button class="primary wide" id="proceed">Continue</button></section>
+<main class="columns" id="task" hidden>
+<section id="left"><div id="frame">
+<div id="views"><button id="scan">Scan only <b>S</b></button><button id="va">Path A <b>A</b></button><button id="vb">Path B <b>B</b></button></div>
+<canvas id="scene" width="903" height="903" aria-label="Horizontal CT slice. The two gold rings mark the boundary of the region under review."></canvas>
+<div class="spread" id="strip"><div class="bar" id="planes"></div><button id="markers">Hide marks</button></div>
+<div class="spread" id="caption"><b id="stamp"></b><span id="scale"></span></div>
+<div class="small" id="err" role="alert"></div>
+</div></section>
+<section>
+<div class="panel">
+<div class="spread"><span class="eyebrow" id="number"></span><span id="tag"></span></div>
+<div id="step1">
+<h2>Check the boundary first</h2>
+<p>The <span class="gold">gold rings</span> mark where the proposed paths will join the existing surface. Follow the strip from each end towards the middle. Check slices 2, 3 and 4.</p>
+<div class="question" id="boundaryQuestion">Do the rings sit on the intended strip?</div>
+<div id="boundary" class="three" role="group" aria-labelledby="boundaryQuestion"></div>
+<div class="question" id="beforeQuestion">Can you follow one band between them?</div>
+<div id="before" class="three" role="group" aria-labelledby="beforeQuestion"></div>
+<div class="split" id="pinHint">Optional on slice 3 · Tap the strip about halfway across to mark where you would go. Skip if unsure.</div>
+<button id="remove" hidden>Remove my point</button>
+<p id="firstHint" class="small"></p>
+<button class="primary wide" id="lock">Lock first look and reveal paths</button>
+</div>
+<div id="step2" hidden>
+<h2 id="which">Inspect each path</h2>
+<p id="pathHint"></p>
+<div id="ratings" role="group" aria-labelledby="which"></div>
+<div id="jump" aria-label="Ratings by slice"></div>
+<p class="small" id="nextHint"></p>
+<button id="next" class="wide"></button>
+<div class="split"><label for="notes">Notes <small>· optional</small></label>
+<textarea id="notes" rows="2" placeholder="Slice number, location and what you saw"></textarea>
+<button class="primary" id="advance">Save item</button></div>
+</div>
+</div>
+<details id="rubric"><summary>How to rate a path</summary>
+<p><strong>Follows</strong> · The line follows the same strip from ring to ring.</p>
+<p><strong>Edge drift</strong> · The path appears to stay on the strip but slides towards its other edge.</p>
+<p><strong>Off band</strong> · The line leaves visible material and you cannot follow it onto a neighbouring strip.</p>
+<p><strong>Switch</strong> · The line appears to cross onto a different strip. Check whether the original strip continues separately.</p>
+<p><strong>Unsure</strong> · The scan, a contact or a boundary mark makes the judgment unclear.</p>
+<p>Judge each slice separately. Smoothness, brightness or one dark spot alone cannot settle the question. There is no need to identify ink or a writing face.</p>
+</details>
+<p class="small keyboard" style="margin-top:10px">Keys &nbsp; S, A, B switch views · ← → change slice · 1–5 rate in button order · N visits the next unrated path.</p>
+<div id="timerBar" class="small"></div>
+</section>
+</main>
+<section class="panel card" id="done" hidden><div class="eyebrow">REVIEW COMPLETE</div><h2>Keep your observations</h2>
+<p>Save the JSON file and attach it in the conversation. Your first impressions, points and path ratings are included. Method names and scores stay hidden.</p>
+<button class="primary wide" id="saveEnd">Export my review</button></section>
+<footer class="split">
+<p id="autosave"></p>
+<p>Internal review of horizontal CT slices. Paths A and B use the same display settings. Some locations may recur. Export a partial review to continue later with Import notes. Your first look locks when you reveal the paths. Each completed item locks when you save it.</p>
+<p id="credit">CT views adapted from EduceLab-Scrolls, © EduceLab / University of Kentucky, and G. Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. Resampled and contrast-windowed views with surface overlays. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p>
+</footer>
+<script>
+const DATA=__DATA__;
+'use strict';
+const $=id=>document.getElementById(id),size=DATA.items.length,storeKey='rim-review-v2-'+DATA.set;
+const grades=[['follows','Follows'],['edge','Edge drift'],['off','Off band'],['switch','Switch'],['unknown','Unsure']];
+const first=[['clear','Yes'],['ambiguous','Splits or fades'],['unknown','Unsure']];
+const ends=[['credible','Both look right'],['suspect','One or both off'],['unknown','Unsure']];
+const slices=[2,3,4],labels=['Scan','Path A','Path B'],views=['scan','va','vb'];
+const order=[['a',3],['b',3],['a',2],['b',2],['a',4],['b',4]];
+const ratingMap=Object.fromEntries(grades);
+const blank=()=>({2:'',3:'',4:''});
+const fresh=()=>({before:'',boundary:'',point:null,locked:false,a:blank(),b:blank(),notes:'',seen:[[],[],[]],saved:false,active_ms:null});
+let rows=DATA.items.map(fresh),i=0,z=3,view=0,marks=true,active=false,started=false,timed=false,loaded=false,epoch=0;
+const row=()=>rows[i],item=()=>DATA.items[i],arm=()=>['','a','b'][view];
+const editable=()=>active&&loaded&&i<size&&!row().saved;
+let last=0,until=0;
+function settle(){
+ const t=performance.now();
+ if(timed&&active&&i<size&&last>0&&last<until){
+  row().active_ms+=Math.max(0,Math.floor(Math.min(t,until)-last));
+ }
+ last=t;
+}
+function wake(){
+ if(!active||!timed||document.hidden)return;
+ settle();until=last+60000;
+ $('timerBar').textContent='Local review timing is on. Use Pause for a break.';
+}
+function beginClock(){
+ if(timed&&active&&!document.hidden){last=performance.now();until=last+60000}
+}
+function stopClock(){settle();until=last=0}
+for(const ev of ['pointerdown','keydown','input','wheel'])document.addEventListener(ev,wake,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{
+ if(!active||!timed)return;
+ if(document.hidden){stopClock();persist()}else{beginClock()}
+});
+window.addEventListener('pagehide',()=>{if(active){stopClock();persist()}});
+window.addEventListener('pageshow',()=>{if(active)beginClock()});
+setInterval(()=>{
+ if(!active||!timed||document.hidden)return;
+ settle();if(last>=until)$('timerBar').textContent='Timing paused after 60 seconds without input. It will resume when you interact.';
+ persist()
+},5000);
+function snapshot(){
+ return {study:'rim-review-v2',packet:DATA.set,kind:'internal-masked-CT',timing:timed?'visible-input-60s':'off',
+ responses:rows.map((r,k)=>({...r,index:DATA.items[k].record}))}
+}
+function persist(){
+ if(!started)return;
+ try{localStorage.setItem(storeKey,JSON.stringify(snapshot()));$('autosave').textContent='Saved locally where supported. Export a copy before closing.'}
+ catch{$('autosave').textContent='Automatic save is unavailable. Export your review before closing.'}
+}
+function complete(r){return order.every(([a,j])=>r[a][j]&&r.seen[a==='a'?1:2].includes(j))}
+function lookReady(r){return r.before&&r.boundary&&slices.every(j=>r.seen[0].includes(j))}
+function accepts(v,table){return v===''||table.some(([code])=>v===code)}
+function decode(data){
+ if(data.study!=='rim-review-v2'||data.packet!==DATA.set||data.kind!=='internal-masked-CT'||!Array.isArray(data.responses)||data.responses.length!==size||!['off','visible-input-60s'].includes(data.timing))throw Error('Choose the JSON exported by this review.');
+ let saved=0;const hasClock=data.timing!=='off';
+ const out=data.responses.map((r,k)=>{
+  const validSeen=Array.isArray(r.seen)&&r.seen.length===3&&r.seen.every(list=>Array.isArray(list)&&new Set(list).size===list.length&&list.every(n=>Number.isInteger(n)&&n>=1&&n<=5));
+  const validPoint=r.point===null||(Array.isArray(r.point)&&r.point.length===2&&r.point.every(x=>Number.isFinite(x)&&x>=0&&x<=300));
+  const validTime=hasClock?(Number.isSafeInteger(r.active_ms)&&r.active_ms>=0):r.active_ms===null;
+  if(JSON.stringify(r.index)!==JSON.stringify(DATA.items[k].record)||!validSeen||!validPoint||!validTime||
+     typeof r.notes!=='string'||typeof r.locked!=='boolean'||typeof r.saved!=='boolean'||
+     !accepts(r.boundary,ends)||!accepts(r.before,first)||!r.a||!r.b||
+     !order.every(([a,j])=>accepts(r[a][j],grades)&&(!r[a][j]||r.seen[a==='a'?1:2].includes(j)))||
+     (r.locked&&!lookReady(r))||(!r.locked&&(r.seen[1].length||r.seen[2].length||r.notes.length))||
+     (r.saved&&(!r.locked||!complete(r)||k!==saved))||
+     (k>saved&&(r.locked||r.before||r.boundary||r.point||r.seen[0].length))){
+    throw Error('Invalid entry at item '+(k+1)+'.')
+  }
+  if(r.saved)saved++;
+  return Object.fromEntries(Object.keys(fresh()).map(k=>[k,r[k]]))
+ });
+ if(started){
+  if(hasClock!==timed||saved<i)throw Error('A different or older review is already open.');
+  for(let k=0;k<i;k++){
+   if(JSON.stringify(rows[k])!==JSON.stringify(out[k]))throw Error('A previously saved item differs.');
+  }
+  if(i<size&&rows[i].locked&&(!out[i].locked||['point','boundary','before'].some(key=>JSON.stringify(rows[i][key])!==JSON.stringify(out[i][key])))){
+   throw Error('The locked first look differs.')
+  }
+ }
+ return {out,saved,hasClock};
+}
+function adopt(data){
+ const d=decode(data);
+ rows=d.out;i=d.saved;timed=d.hasClock;started=true;active=false;
+ display();persist()
+}
+function exportNotes(){
+ settle();persist();
+ const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='sheet-review-v2-'+i+'-of-'+size+'.json';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function pause(){
+ if(!active)return;stopClock();active=false;display();persist();window.scrollTo(0,0)
+}
+$('resume').onclick=()=>{pause();$('import').click()};
+$('import').onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f)return;
+  const obj=JSON.parse(await f.text());
+  decode(obj);
+  if(started&&!confirm('Use the imported review? Any unsaved changes to the current item may be replaced.'))return;
+  adopt(obj)
+ }catch(err){alert('Could not import this review. '+err.message)}
+ finally{e.target.value=''}
+};
+$('export').onclick=$('saveEnd').onclick=exportNotes;
+$('pause').onclick=pause;
+$('brief').textContent='Review '+size+' items with the method names hidden. In each item, follow the same physical strip of papyrus between two boundary marks.';
+for(let k=0;k<size;k++)$('progress').appendChild(document.createElement('i'));
+function buildOptions(id,table,handler){
+ for(const [value,text] of table){
+  const b=document.createElement('button');b.textContent=text;b.dataset.code=value;
+  b.onclick=()=>handler(value);$(id).appendChild(b);
+ }
+}
+for(const [name,values] of [['boundary',ends],['before',first]]){
+ buildOptions(name,values,value=>{if(!editable()||row().locked)return;row()[name]=value;controls();persist()});
+}
+for(let j=1;j<=5;j++){
+ const b=document.createElement('button');b.textContent=j;b.ariaLabel='Slice '+j;if(slices.includes(j))b.className='must';
+ b.onclick=()=>move(view,j);$('planes').appendChild(b)
+}
+function score(code){
+ if(!editable()||!row().locked||!view||!slices.includes(z)||!row().seen[view].includes(z))return;
+ row()[arm()][z]=code;controls();persist()
+}
+buildOptions('ratings',grades,score);
+for(const [k,b] of [...$('ratings').children].entries())b.title='Key '+(k+1);
+$('jump').append(document.createElement('span'));
+for(const j of slices){const e=document.createElement('span');e.textContent='Slice '+j;$('jump').append(e)}
+for(const key of ['a','b']){
+ const label=document.createElement('strong');label.textContent='Path '+key.toUpperCase();$('jump').append(label);
+ for(const j of slices){
+  const b=document.createElement('button');b.id='jump-'+key+j;b.onclick=()=>move(key==='a'?1:2,j);
+  $('jump').append(b)
+ }
+}
+function nextMissing(){
+ const r=row(),pos=order.findIndex(([a,j])=>a===arm()&&j===z);
+ for(let k=1;k<=order.length;k++){
+  const [a,j]=order[(pos+k)%order.length];if(!r[a][j])return [a,j]
+ }
+ return null
+}
+function move(v,j){
+ if(!active||i>=size||(!row().locked&&v!==0)||j<1||j>5||v<0||v>2)return;
+ z=j;view=v;paint()
+}
+function nextRating(){
+ if(!editable()||!row().locked)return;
+ const m=nextMissing();if(!m)return;
+ move(m[0]==='a'?1:2,m[1]);bringFrame();
+}
+$('next').onclick=nextRating;
+views.forEach((id,k)=>$(id).onclick=()=>move(k,z));
+function pressed(b,yes){b.setAttribute('aria-pressed',yes?'true':'false')}
+function controls(){
+ const r=row();
+ $('step1').hidden=r.locked;$('step2').hidden=!r.locked;
+ $('tag').textContent=r.locked?'2 / 2  ·  Rate paths':'1 / 2  ·  Scan only';
+ $('number').textContent='ITEM '+(i+1)+' / '+size;
+ views.forEach((id,k)=>{pressed($(id),k===view);$(id).disabled=k!==0&&!r.locked});
+ for(const [k,b] of [...$('planes').children].entries()){
+  pressed(b,k+1===z);b.classList.toggle('done',slices.includes(k+1)&&(r.locked?!!(r.a[k+1]&&r.b[k+1]):r.seen[0].includes(k+1)))
+ }
+ $('stamp').textContent='Slice '+z+' / 5   ·   '+labels[view];
+ $('markers').textContent=marks?'Hide marks':'Show marks';
+ $('scene').style.cursor=(!r.locked&&z===3)?'crosshair':'default';
+ if(!r.locked){
+  for(const key of ['boundary','before']){
+   for(const b of $(key).children){b.disabled=!loaded;pressed(b,r[key]===b.dataset.code)}
+  }
+  $('remove').hidden=!r.point;
+  $('pinHint').textContent=r.point?'Your point on slice 3 is saved. Tap that slice again to move it.':'Optional on slice 3 · Tap the strip about halfway across to mark where you would go. Skip if unsure.';
+  const missing=slices.filter(j=>!r.seen[0].includes(j));
+  $('lock').disabled=!loaded||!lookReady(r);
+  $('firstHint').textContent=missing.length?'Still to view on the scan — '+missing.join(', ')+'.':!lookReady(r)?'Answer both questions to unlock the paths.':'Your choices and optional point will lock before you see either path.';
+ }else{
+  const canRate=loaded&&!!view&&slices.includes(z);
+  $('which').textContent=view&&slices.includes(z)?'Rate '+labels[view]+' on slice '+z:!slices.includes(z)?'Context slice '+z:'Scan only · Slice '+z;
+  $('pathHint').textContent=!slices.includes(z)?'Use this slice for context. Rate only slices 2, 3 and 4.':!view?'Choose Path A or Path B to rate this slice.':'Trace the cyan line between both joins. You can give both paths the same rating.';
+  for(const b of $('ratings').children){b.disabled=!canRate;pressed(b,canRate&&r[arm()][z]===b.dataset.code)}
+  for(const [key,j] of order){
+   const b=$('jump-'+key+j),value=r[key][j];b.className=value?'':'empty';
+   b.textContent=value?ratingMap[value]:'Rate';
+   b.ariaLabel='Path '+key.toUpperCase()+' slice '+j+' · '+(value?ratingMap[value]:'not rated');
+   pressed(b,arm()===key&&z===j)
+  }
+  const next=nextMissing(),count=order.filter(([a,j])=>r[a][j]).length;
+  $('nextHint').textContent=count+' of 6 rated. '+(count===6?'Select any cell to check or revise it before saving.':'Select a cell to open that path and slice.');
+  $('next').hidden=!next;
+  if(next)$('next').textContent='Next unrated · Path '+next[0].toUpperCase()+' on slice '+next[1];
+  $('advance').disabled=!complete(r)||!loaded;
+  $('advance').textContent=i===size-1?'Save final item':'Save item and continue'
+ }
+}
+function drawLine(ctx,lines,colour,width){
+ ctx.beginPath();ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';
+ for(const [a,b] of lines){ctx.moveTo(...a);ctx.lineTo(...b)}ctx.stroke()
+}
+function ring(ctx,p,colour,r){
+ ctx.beginPath();ctx.arc(p[0],p[1],r,0,2*Math.PI);ctx.strokeStyle='#000c';ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle=colour;ctx.stroke()
+}
+const pictures=new Map();
+function picture(id){
+ if(!pictures.has(id)){
+  const im=new Image();
+  pictures.set(id,new Promise((ok,fail)=>{im.onload=()=>ok(im);im.onerror=fail;im.src=DATA.bank[id]}));
+ }
+ return pictures.get(id)
+}
+async function paint(){
+ if(!active||i>=size)return;
+ const job=++epoch,q=item(),r=row(),c=$('scene'),ctx=c.getContext('2d'),k=z-1;
+ loaded=false;controls();$('err').textContent='';
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);
+ try{
+  const im=await picture(q.src[k]);
+  if(job!==epoch||!active)return;
+  const w=im.naturalWidth,h=im.naturalHeight;
+  if(!w||!h||w!==h)throw Error('Image error');
+  ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.drawImage(im,0,0);
+  ctx.save();ctx.translate(.5,.5);
+  if(view)drawLine(ctx,q.lines[view-1][k],'#49efec',1.02);
+  if(marks){drawLine(ctx,q.rim[k],'#ffce65',1.1);for(const p of q.ends[k])ring(ctx,p,'#ffd674',4)}
+  if(!r.locked&&r.point&&z===3)ring(ctx,r.point,'#fda8ed',3.1);
+  ctx.restore();
+  const px=500/q.record.pixel_um;
+  if(Number.isFinite(px)&&px>0&&px<w-16){
+   ctx.fillStyle='#0009';ctx.fillRect(7,h-14,px+10,9);ctx.fillStyle='#fff';ctx.fillRect(12,h-11,px,2);
+   $('scale').textContent='White bar = 0.5 mm'
+  }else $('scale').textContent='';
+  loaded=true;if(!r.seen[view].includes(z))r.seen[view].push(z);
+  controls();persist();
+ }catch(e){if(job===epoch)$('err').textContent='Image unavailable. Export your progress and reopen the downloaded HTML file in a browser.'}
+}
+function display(){
+ epoch++;loaded=false;
+ $('counter').textContent=i+' of '+size+' saved';
+ Array.from($('progress').children).forEach((b,k)=>b.className=k<i?'filled':k===i?'current':'');
+ $('intro').hidden=started;$('task').hidden=!active;$('pause').hidden=!active;
+ $('export').hidden=!started;$('resume').hidden=i===size;
+ $('done').hidden=i!==size;$('rest').hidden=!started||active||i===size;
+ if(!active&&i<size)$('returnText').textContent='Next up · Item '+(i+1)+' of '+size+' · '+(row().locked?'First look locked':'First look in progress')+'.';
+ if(!active)return;
+ view=0;z=3;marks=true;
+ $('notes').value=row().notes;
+ $('timerBar').textContent=timed?'Local review timing is on. Use Pause for a break.':'Review timing is off.';
+ for(const id of item().src)picture(id).catch(()=>{});
+ paint();
+}
+function bringFrame(){
+ if(window.innerWidth<=820)$('frame').scrollIntoView({block:'start'});
+}
+function begin(){
+ if(i>=size)return;
+ if(!started){
+  timed=$('opt').checked;started=true;
+  if(timed)rows.forEach(r=>r.active_ms=0)
+ }
+ active=true;beginClock();display();persist();window.scrollTo(0,0)
+}
+$('start').onclick=$('proceed').onclick=begin;
+$('scene').onclick=e=>{
+ if(!editable()||row().locked||z!==3)return;
+ const c=$('scene'),box=c.getBoundingClientRect(),lastPixel=item().record.grid_center*2;
+ row().point=[(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height].map(a=>Math.max(0,Math.min(lastPixel,Math.round((a*(lastPixel+1)-.5)*100)/100)));
+ paint()
+};
+$('markers').onclick=()=>{marks=!marks;paint()};
+$('remove').onclick=()=>{if(editable()&&!row().locked){row().point=null;paint()}};
+$('lock').onclick=()=>{
+ if(!editable()||row().locked||!lookReady(row()))return;
+ row().locked=true;persist();marks=true;move(1,3);bringFrame()
+};
+$('notes').oninput=e=>{if(active&&row().locked){row().notes=e.target.value;persist()}};
+$('advance').onclick=()=>{
+ if(!editable()||!row().locked||!complete(row()))return;
+ settle();row().saved=true;i++;if(i===size){active=false;last=until=0}
+ display();persist();window.scrollTo(0,0)
+};
+document.addEventListener('keydown',e=>{
+ if(!active||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,textarea,[contenteditable=true]'))return;
+ const key=e.key.toLowerCase();
+ if(['s','a','b'].includes(key)){move(['s','a','b'].indexOf(key),z)}
+ else if(key==='arrowleft'||key==='arrowright')move(view,z+(key==='arrowleft'?-1:1));
+ else if(key==='n')nextRating();
+ else if(/^[1-5]$/.test(key))score(grades[+key-1][0]);
+ else return;
+ e.preventDefault()
+});
+display();
+try{const raw=localStorage.getItem(storeKey);if(raw)adopt(JSON.parse(raw))}
+catch{$('autosave').textContent='Could not restore any saved progress. You can import an exported file.'}
+</script>
+</body></html>

@@ -6,6 +6,10 @@ An unwrapper has found a bad spot, can follow **two good rings all the way aroun
 
 Save the HTML file and open it locally. The same CT appears in all three lower panels. Turn outlines off, follow the band from both sides, then compare the three slices with outlines on. Use the dashed reference to see where the paths diverge. The examples are named, untimed and for inspection. Notes export locally.
 
+## Experimental CT alignment and boundary checks
+
+The [opt-in CT workflow](ct_align/) adds a bounded normal adjustment, records weak rim locations and blocks export on warnings. It uses separate commands and leaves the original workflow unchanged. If you are taking the masked review, finish it before reading the trial results.
+
 ## What the comparison measures
 
 We hid the central 7 × 7 vertices of intact regions in **real public meshes**. A pass requires all 49 XYZ positions to be within 38 µm of their original grid positions. This is a demanding interpolation test. A public mesh can be smooth and still miss the sheet. The score gives no licence to accept a repair automatically.

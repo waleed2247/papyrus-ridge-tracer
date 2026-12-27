@@ -31,7 +31,7 @@ def get(url,**opts):
             if wait==20:raise
 
 
-def ensure(cache,key):
+def ensure(cache,key,*,review_context=False):
     folder=ct._folder('1667',cache)
     name='_'.join(map(str,key))
     url=ct.URL['1667']+'/'.join(map(str,key))
@@ -54,8 +54,20 @@ def ensure(cache,key):
         doc=ET.fromstring(listing.content)
         keys=[k.text for k in doc.findall('.//{*}Key')]
         if (doc.findtext('{*}Prefix')!=prefix or doc.findtext('{*}IsTruncated')!='false'
-                or doc.findtext('{*}KeyCount')!=str(len(keys)) or not keys or object_name in keys):
+                or doc.findtext('{*}KeyCount')!=str(len(keys)) or object_name in keys):
             raise ValueError('sparse key could not be confirmed')
+        if not keys:
+            # A wider review image can extend beyond the masked scroll.
+            # Inference still requires a nonempty listing at this level.
+            if not review_context:raise ValueError('missing directory in inference')
+            parent=prefix.rsplit('/',2)[0]+'/'
+            req=get('https://'+parts.netloc+'/',params={'list-type':2,'prefix':parent,'delimiter':'/'})
+            req.raise_for_status()
+            top=ET.fromstring(req.content)
+            siblings=[k.text for k in top.findall('{*}CommonPrefixes/{*}Prefix')]
+            if (top.findtext('{*}Prefix')!=parent or top.findtext('{*}IsTruncated')!='false'
+                    or not siblings or prefix in siblings or not all(s.startswith(parent) for s in siblings)):
+                raise ValueError('missing directory could not be verified')
         info=json.loads((folder/'zarray.json').read_text())
         if (info['zarr_format']!=2 or info['dtype']!='|u1' or info['fill_value']!=0
                 or info['chunks']!=[128]*3 or info['compressor'] is not None):
