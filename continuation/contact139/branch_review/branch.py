@@ -16,8 +16,10 @@ from trace import walk
 NAMES=('AndreasHad04','Abd Elilah')
 OFFSETS=(-6,-3,0,3,6)
 
-def predict(ct,points):
-    if (ct.shape!=(25,301,161) or points.shape!=(3,2) or not np.isfinite(ct).all() or
+def predict(ct,points,length=300):
+    if type(length) is not int or length < 300 or length > 900 or length % 2:
+        raise ValueError("invalid frame length")
+    if (ct.shape!=(25,length+1,161) or points.shape!=(3,2) or not np.isfinite(ct).all() or
         not np.isfinite(points).all() or not np.allclose(points[0],[24,80])):
         raise ValueError('expected a complete centred strip')
     # Both candidate marks define the section. Neither constrains where a walk ends.
@@ -26,7 +28,7 @@ def predict(ct,points):
         view=gaussian_filter(ct.astype('f'),sigma)
         for offset in OFFSETS:
             y=walk(view[12+offset,24:])
-            x=np.arange(24,301,2)
+            x=np.arange(24,length+1,2)
             ok=(y>3)&(y<157)&(view[12+offset,x,y]>1)
             n=np.logical_and.accumulate(ok).sum()
             tracks.append(np.stack((x,y),1)[:n])

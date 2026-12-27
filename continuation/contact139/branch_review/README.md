@@ -4,6 +4,8 @@
 
 [Rebuild the review file](REPLAY.md) · [Export a reviewed TIFXYZ strip](STRIPS.md) · [Use a new places CSV](REPLAY.md#use-your-own-places) · [Run the timed trial](TRIAL.md) · [Frozen plan](PLAN.md) · [Scorecard](results.json)
 
+**[Why we missed 081 and what happened on two scrolls](TRANSFER_RESULTS.md).** The short view matched 13 of 15 calls on 78 additional rows. It left 63 unanswered. A longer view added five matches and four errors, including three errors on PHerc. 1451. The short view remains the default.
+
 ## Result at 100 places
 
 A 20-place review list included **5 of 8** OneSheet errors against a hand-fibre endpoint key. The strongest simple rule included 4. Separately, the CT tracer offered 9 suggestions among 38 OneSheet abstentions. **8 matched the key and 1 missed.** Keep a human in the loop. These are checks of a queue and suggestions. No reviewer has yet demonstrated a time saving.

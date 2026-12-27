@@ -37,7 +37,9 @@ def rows(path,benchmark=True):
             raise ValueError('Expected numeric place and three rows')
         yield key,np.array([g[k] for k in ('P','AndreasHad04','Abd Elilah')])
 
-def frame(points):
+def frame(points, length=300):
+    if type(length) is not int or length < 300 or length > 900 or length % 2:
+        raise ValueError("invalid frame length")
     p,a,b=points
     def unit(u):
         n=np.linalg.norm(u)
@@ -49,16 +51,16 @@ def frame(points):
     y=np.cross(z,x)
     basis=np.array([x,y,z])
     view=(points-p)@basis.T+ZERO
-    if (view[:,:2]<2).any() or (view[:,:2]>EXTENT[:2]-2).any():
+    if (view[:,:2]<2).any() or (view[:,:2]>np.array([length,160])-2).any():
         raise ValueError('marks outside review window')
     return p-ZERO@basis,basis,view[:,:2]
 
-def chunks(points):
-    o,b,_=frame(points)
+def chunks(points, length=300, shape=SHAPE):
+    o,b,_=frame(points,length)
     # An 8-voxel lattice with a conservative interpolation halo.
-    grid=np.stack(np.meshgrid(*(np.unique(np.r_[np.arange(0,i,8),i]) for i in EXTENT)),-1)
+    grid=np.stack(np.meshgrid(*(np.unique(np.r_[np.arange(0,i,8),i]) for i in (length,160,24))),-1)
     q=grid.reshape(-1,3)@b+o
-    if (q<0).any() or (q>=np.array(SHAPE)-1).any():
+    if (q<0).any() or (q>=np.array(shape)-1).any():
         raise ValueError('section outside scan')
     ids=set()
     for offset in np.ndindex(2,2,2):
@@ -69,12 +71,12 @@ def chunks(points):
 def name(key):
     return '_'.join(map(str,key))
 
-def fetch(cache,key):
+def fetch(cache,key,source=SOURCE):
     dest=cache/name(key)
     if not dest.exists():
         if not hasattr(local,'s'):
             local.s=requests.Session()
-        url=SOURCE+name(key).replace('_','/')
+        url=source+name(key).replace('_','/')
         for i in range(6):
             try:
                 r=local.s.get(url,timeout=45)
@@ -94,8 +96,8 @@ def fetch(cache,key):
         raise IOError(dest)
     return sha256(data).hexdigest()
 
-def sample(points,cache,pins):
-    keys=chunks(points)
+def sample(points,cache,pins,length=300,shape=SHAPE):
+    keys=chunks(points,length,shape)
     lo=np.min(keys,axis=0)*SIDE
     end=(np.max(keys,axis=0)+1)*SIDE
     box=np.full(end-lo,np.nan,dtype=np.float32)
@@ -105,8 +107,8 @@ def sample(points,cache,pins):
             raise IOError('changed chunk')
         a=np.array(key)*SIDE-lo
         box[tuple(slice(i,i+SIDE) for i in a)]=np.frombuffer(raw,'u1').reshape((SIDE,)*3)
-    o,b,v=frame(points)
-    z,x,y=np.indices((25,301,161),dtype=float)
+    o,b,v=frame(points,length)
+    z,x,y=np.indices((25,length+1,161),dtype=float)
     grid=np.stack((x,y,z),-1)@b+o-lo
     image=map_coordinates(box,np.moveaxis(grid,-1,0),order=1,cval=np.nan)
     if not np.isfinite(image).all():

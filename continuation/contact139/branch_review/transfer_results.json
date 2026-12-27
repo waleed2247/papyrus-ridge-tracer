@@ -1,0 +1,262 @@
+{
+  "by_row": {
+    "0139": {
+      "fixed": {
+        "total": 57,
+        "answered": 13,
+        "correct": 11,
+        "wrong": 2,
+        "open": 44,
+        "always_on_all": {
+          "AndreasHad04": 33,
+          "Abd Elilah": 24
+        },
+        "always_on_called": {
+          "AndreasHad04": 7,
+          "Abd Elilah": 6
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 7,
+          "Abd Elilah": 6
+        }
+      },
+      "longer": {
+        "total": 57,
+        "answered": 19,
+        "correct": 16,
+        "wrong": 3,
+        "open": 38,
+        "always_on_all": {
+          "AndreasHad04": 33,
+          "Abd Elilah": 24
+        },
+        "always_on_called": {
+          "AndreasHad04": 9,
+          "Abd Elilah": 10
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 10,
+          "Abd Elilah": 9
+        }
+      }
+    },
+    "1451": {
+      "fixed": {
+        "total": 21,
+        "answered": 2,
+        "correct": 2,
+        "wrong": 0,
+        "open": 19,
+        "always_on_all": {
+          "AndreasHad04": 11,
+          "Abd Elilah": 10
+        },
+        "always_on_called": {
+          "AndreasHad04": 1,
+          "Abd Elilah": 1
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 1,
+          "Abd Elilah": 1
+        }
+      },
+      "longer": {
+        "total": 21,
+        "answered": 5,
+        "correct": 2,
+        "wrong": 3,
+        "open": 16,
+        "always_on_all": {
+          "AndreasHad04": 11,
+          "Abd Elilah": 10
+        },
+        "always_on_called": {
+          "AndreasHad04": 4,
+          "Abd Elilah": 1
+        },
+        "beats_both": false,
+        "chosen": {
+          "AndreasHad04": 1,
+          "Abd Elilah": 4
+        }
+      }
+    },
+    "both": {
+      "fixed": {
+        "total": 78,
+        "answered": 15,
+        "correct": 13,
+        "wrong": 2,
+        "open": 63,
+        "always_on_all": {
+          "AndreasHad04": 44,
+          "Abd Elilah": 34
+        },
+        "always_on_called": {
+          "AndreasHad04": 8,
+          "Abd Elilah": 7
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 8,
+          "Abd Elilah": 7
+        }
+      },
+      "longer": {
+        "total": 78,
+        "answered": 24,
+        "correct": 18,
+        "wrong": 6,
+        "open": 54,
+        "always_on_all": {
+          "AndreasHad04": 44,
+          "Abd Elilah": 34
+        },
+        "always_on_called": {
+          "AndreasHad04": 13,
+          "Abd Elilah": 11
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 11,
+          "Abd Elilah": 13
+        }
+      }
+    },
+    "primary": true,
+    "secondary": true
+  },
+  "by_distinct_pair": {
+    "0139": {
+      "fixed": {
+        "total": 54,
+        "answered": 13,
+        "correct": 11,
+        "wrong": 2,
+        "open": 41,
+        "always_on_all": {
+          "AndreasHad04": 31,
+          "Abd Elilah": 23
+        },
+        "always_on_called": {
+          "AndreasHad04": 7,
+          "Abd Elilah": 6
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 7,
+          "Abd Elilah": 6
+        }
+      },
+      "longer": {
+        "total": 54,
+        "answered": 19,
+        "correct": 16,
+        "wrong": 3,
+        "open": 35,
+        "always_on_all": {
+          "AndreasHad04": 31,
+          "Abd Elilah": 23
+        },
+        "always_on_called": {
+          "AndreasHad04": 9,
+          "Abd Elilah": 10
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 10,
+          "Abd Elilah": 9
+        }
+      }
+    },
+    "1451": {
+      "fixed": {
+        "total": 21,
+        "answered": 2,
+        "correct": 2,
+        "wrong": 0,
+        "open": 19,
+        "always_on_all": {
+          "AndreasHad04": 11,
+          "Abd Elilah": 10
+        },
+        "always_on_called": {
+          "AndreasHad04": 1,
+          "Abd Elilah": 1
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 1,
+          "Abd Elilah": 1
+        }
+      },
+      "longer": {
+        "total": 21,
+        "answered": 5,
+        "correct": 2,
+        "wrong": 3,
+        "open": 16,
+        "always_on_all": {
+          "AndreasHad04": 11,
+          "Abd Elilah": 10
+        },
+        "always_on_called": {
+          "AndreasHad04": 4,
+          "Abd Elilah": 1
+        },
+        "beats_both": false,
+        "chosen": {
+          "AndreasHad04": 1,
+          "Abd Elilah": 4
+        }
+      }
+    },
+    "both": {
+      "fixed": {
+        "total": 75,
+        "answered": 15,
+        "correct": 13,
+        "wrong": 2,
+        "open": 60,
+        "always_on_all": {
+          "AndreasHad04": 42,
+          "Abd Elilah": 33
+        },
+        "always_on_called": {
+          "AndreasHad04": 8,
+          "Abd Elilah": 7
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 8,
+          "Abd Elilah": 7
+        }
+      },
+      "longer": {
+        "total": 75,
+        "answered": 24,
+        "correct": 18,
+        "wrong": 6,
+        "open": 51,
+        "always_on_all": {
+          "AndreasHad04": 42,
+          "Abd Elilah": 33
+        },
+        "always_on_called": {
+          "AndreasHad04": 13,
+          "Abd Elilah": 11
+        },
+        "beats_both": true,
+        "chosen": {
+          "AndreasHad04": 11,
+          "Abd Elilah": 13
+        }
+      }
+    },
+    "primary": true,
+    "secondary": true
+  }
+}
