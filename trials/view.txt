@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITLE · Papyrus Ridge</title>
+<style>body{background:#101b21;color:#eff7f4;max-width:1080px;margin:auto;padding:16px;font:16px/1.5 system-ui}h1{font:30px Georgia;margin:6px 0}small{color:#adc6c7}label,button,select{padding:8px;font:inherit}select,button{color:white;background:#22454b;border:1px solid #48626a;border-radius:6px}section{display:flex;flex-wrap:wrap;gap:8px;align-items:center}canvas{width:100%;display:block}article{display:grid;grid-template-columns:1fr 1fr;gap:12px}p{margin:10px 0}a{color:#9bcfff}@media(max-width:650px){article{grid-template-columns:1fr}}</style>
+<small>PAPYRUS RIDGE  /  INDEPENDENT REVIEW  /  28 DEC 2026</small><h1 id="h"></h1>
+<section><button id="prev">←</button><select id="pick" aria-label="Slice"></select><button id="next">→</button><span id="checks"></span></section>
+<p id="description"></p><article><div>Raw CT<canvas width="700" height="700" id="raw"></canvas></div><div>Same plane with contours<canvas width="700" height="700" id="over"></canvas></div></article>
+<p id="note"></p><small id="credit"></small> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">Licence</a>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s), colors=['#65f1bd','#ffba5f','#f789ed'];
+$('h').textContent=data.title;$('note').textContent=data.note;$('credit').textContent=data.credit;
+data.frames.forEach((x,i)=>$('pick').add(new Option(x.label,i)));
+let i=data.start,used=[],generation=0;
+function draw(){
+const f=data.frames[i],token=++generation;$('pick').value=i;$('description').textContent=f.desc;
+if(used.join()!=f.names.join()){
+ $('checks').replaceChildren();used=f.names;f.names.forEach((name,j)=>{let el=document.createElement('label');el.style.color=colors[j];let t=document.createElement('input');t.type='checkbox';t.checked=true;t.onchange=draw;el.append(t,name);$('checks').append(el)})}
+let im=new Image();im.onload=()=>{
+if(token!==generation)return;
+for(const id of ['raw','over']){
+let c=$(id).getContext('2d'),s=700/im.width;c.imageSmoothingEnabled=false;c.drawImage(im,0,0,700,700);
+if(id==='raw')continue;
+f.paths.forEach((lines,j)=>{if(!$('checks').children[j].firstChild.checked)return;c.beginPath();c.strokeStyle=colors[j];c.lineWidth=2.4;c.setLineDash(j===1?[7,4]:[]);for(let [a,b] of lines){c.moveTo(350+s*a[0],350+s*a[1]);c.lineTo(350+s*b[0],350+s*b[1])}c.stroke()})}};im.src=f.img}
+function step(k){i=(i+k+data.frames.length)%data.frames.length;draw()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('pick').onchange=e=>{i=+e.target.value;draw()};document.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};draw()
+</script></html>

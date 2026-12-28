@@ -1,5 +1,7 @@
 # Papyrus Ridge
 
+**New CT comparisons** · [PHerc. 139 — 100 red markers and seven CT examples](trials/PHerc139.md) · [PHerc. 814 — CT Mend gap 25 in three orientations](trials/CT-Mend.md)
+
 ## Repair a small region on an existing surface
 
 **[Visual brief · 3-page PDF](continuation/patch_fill/Papyrus-Ridge-Brief.pdf)** · **[Launch Surface Studio](continuation/patch_fill/README.md#surface-studio)** · [Real gap and 11 refusals](continuation/patch_fill/FIELD.md) · [Report a field test](continuation/patch_fill/FIELD.md#independent-field-reports-wanted)
