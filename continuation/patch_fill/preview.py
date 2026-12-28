@@ -26,7 +26,7 @@ def preview(mesh,review,cache):
         if cache.resolve().is_relative_to(folder.resolve()):
             raise ValueError('cache must be outside surfaces')
     tile=src.xyz[r-5:r+6,c-5:c+6]
-    if not np.array_equal(candidate(tile,rec['um_per_voxel'],rec['guide_xyz'])[0],patch.xyz):
+    if not np.array_equal(candidate(tile,rec['um_per_voxel'],rec['guide_xyz'],rec.get('gaps_only',False))[0],patch.xyz):
         raise ValueError('cannot reproduce proposal')
     original=np.full((27,27,3),np.nan,dtype=np.float32)
     a,b=max(0,r-13),max(0,c-13)
@@ -49,6 +49,12 @@ def preview(mesh,review,cache):
         np.savez(data,errors=np.array([]),**raw)
         case=pack(data,site,scroll,'local')
     template=(HERE/'viewer.template.html').read_text()
+    if rec.get('gaps_only',False):
+        rows,cols=np.where((tile==-1).all(-1))
+        x,y=16*(7+cols.min()),16*(7+rows.min())
+        w,h=16*(2+np.ptp(cols)),16*(2+np.ptp(rows))
+        template=template.replace('strokeRect(144,144,128,128)',f'strokeRect({x},{y},{w},{h})')
+        template=template.replace("Top row shows input",f"Gap preview · {len(rows)} missing. Box includes adjacent joins. Top row shows input")
     html=template.replace('/*RECORDS*/[]',json.dumps([case],allow_nan=False,separators=(',',':')))
     with (review/'preview.html').open('x',encoding='utf-8') as f:
         f.write(html)

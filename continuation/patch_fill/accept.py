@@ -57,14 +57,20 @@ def apply_review(mesh, review, out, reviewed_in_ct=False):
             and 5<=c<src.xyz.shape[1]-5 and rec['source_top_left_rc']==[r-5,c-5],
             'invalid region')
     tile = src.xyz[r-5:r+6,c-5:c+6]
-    require(int(src.valid[r-3:r+4,c-3:c+4].sum())==rec['valid_interior_replaced'],
+    gaps_only=rec.get('gaps_only',False)
+    require(type(gaps_only) is bool, 'invalid repair mode')
+    require((0 if gaps_only else int(src.valid[r-3:r+4,c-3:c+4].sum()))==rec['valid_interior_replaced'],
             'incorrect replacement count')
-    proposed,_ = candidate(tile,pitch,rec['guide_xyz'])
+    proposed,_ = candidate(tile,pitch,rec['guide_xyz'],gaps_only)
     require(np.array_equal(proposed,patch.xyz) and
             np.array_equal(proposed[~INSIDE],tile[~INSIDE]), 'proposal replay mismatch')
 
     xyz = src.xyz.copy()
     xyz[r-3:r+4,c-3:c+4] = proposed[2:9,2:9]
+    if gaps_only:
+        # All points outside the patch are unchanged by construction.
+        kept=(tile>=0).all(-1)
+        require(np.array_equal(tile[kept],proposed[kept]), 'existing vertex changed')
     valid = src.valid.copy()
     valid[r-3:r+4,c-3:c+4] = True
     active = xyz[valid]

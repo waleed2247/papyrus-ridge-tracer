@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papyrus Ridge • Surface studio</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f2ec;color:#182e2b;margin:0;font:15px/1.48 system-ui}main,header>div{max-width:1120px;margin:auto;padding:22px}
+header{background:#15352f;color:white}header>div,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header strong{font:26px Georgia}a{color:#bce5d5}h1{font:36px Georgia;margin:6px 0 16px}h2{font:24px Georgia;margin:4px 0 12px}small,.tag{font:600 12px monospace;letter-spacing:.08em;color:#367063}.tag{color:#9cddc8}
+section{display:grid;grid-template-columns:330px 1fr;gap:18px}article,fieldset{background:white;border:1px solid #d5dbd3;border-radius:14px;padding:20px;min-width:0;margin:0}
+label{display:block;margin:10px 0}button,input,select{font:inherit;accent-color:#10685a}button,select,input[type=number]{padding:9px;border:1px solid #bfcfc8;border-radius:7px;background:white;color:inherit;width:100%}
+button{font-weight:600;cursor:pointer;background:#10685a;color:white;border:0}button:enabled:hover{background:#154239}button:disabled,fieldset:disabled{opacity:.52;cursor:default}
+input[type=file]{width:100%;font-size:13px}hr{border:0;border-top:1px solid #dee3dd;margin:18px 0}p{margin:10px 0;color:#52645f}#status{padding:12px 16px;background:#dfebe4;border-radius:8px;margin-bottom:16px}#status.err{background:#ffe0cf;color:#802c09}
+figure{margin:0;width:49%;font-weight:600}canvas{background:#142d2b;border-radius:9px;width:100%;display:block;margin:7px 0}.note{font-size:13px}#ct{background:#304c49}iframe{width:100%;height:1080px;border:0;margin-top:14px}#save{margin-top:12px}
+@media(max-width:770px){section{grid-template-columns:1fr}main{padding:12px}.tag{display:none}}
+select{height:44px;appearance:none;line-height:22px;padding:0 18px 0 8px;background:white linear-gradient(45deg,transparent 50%,#16554c 50%) no-repeat right 9px center/7px 7px} .row label{min-width:0;flex:1} #demo{margin-top:8px;background:#33544c}</style>
+<header><div><strong>Papyrus Ridge</strong><span class="tag">SURFACE STUDIO &nbsp; / &nbsp; LOCAL</span><a target="_blank" rel="noopener" href="/real-gap.html">Open Paris 4 CT example ↗</a></div></header>
+<main><h1>Inspect a surface gap</h1>
+<div id="status" role="status">Choose a scan and its original TIFXYZ folder. Only the CT preview contacts a public scan server.</div>
+<section>
+<fieldset id="controls">
+<small>01 &nbsp; SOURCE</small>
+<button id="demo">Try Paris 4 offline</button><label>Native scan<select id="scan"><option value="paris">Paris 4 · 20230205180739</option><option value="1667">PHerc. 1667 · 20251217075048</option></select></label>
+<label>Plain TIFXYZ folder<input id="folder" type="file" webkitdirectory multiple></label>
+<p class="note" id="info">Requires meta.json and x, y, z TIFFs only. Open trusted surfaces up to 256 MiB.</p><hr>
+<small>02 &nbsp; SELECT A SITE</small>
+<label>Isolated gaps<select id="sites"><option>Open a mesh first</option></select></label>
+<div class="row"><label>Row<input id="r" type="number" min="5"></label><label>Column<input id="c" type="number" min="5"></label></div>
+<p class="note">Zero-based centre · two intact rings required</p>
+<select aria-label="Repair mode" id="mode"><option value="gap">Fill missing points only</option><option value="replace">Replace entire 7 × 7 interior</option></select>
+<p id="warning" class="note">Retains every existing coordinate.</p>
+<button id="inspect" disabled>Inspect input</button>
+<label><input id="rim" type="checkbox" disabled> I verified the scan and both rings on the same sheet in CT.</label>
+<button id="propose" disabled>Preview geometry</button>
+</fieldset>
+<article>
+<small>03 &nbsp; COMPARE</small><h2>Local geometry</h2>
+<div class="row"><figure>Original<canvas width="508" height="508" id="before"></canvas></figure><figure>Proposal<canvas width="508" height="508" id="after"></canvas></figure></div>
+<p class="note">Local projection · pale outer rings · teal interior · amber marks missing or changed points. Missing markers use approximate grid positions.</p>
+<p id="edges">Select a site to inspect the 11 × 11 window.</p><hr>
+<button disabled id="ct">Load public CT and compare joins ↓</button>
+<p class="note">Live mode fetches nearby public scan chunks. Inspect additional planes in your CT tool. Reject if the face, joins or surrounding sheet are uncertain.</p>
+<hr><small>04 &nbsp; SAVE A COPY</small>
+<label><input id="reviewed" type="checkbox" disabled> I checked this proposal against CT, including the intended face and both joins, and accept these changes.</label>
+<button id="save" disabled>Download reviewed TIFXYZ + receipts</button>
+</article></section>
+<iframe hidden sandbox="allow-scripts allow-downloads" title="CT comparison" id="view"></iframe>
+</main>
+<script>
+const $=id=>document.getElementById(id), names=['meta.json','x.tif','y.tif','z.tif'];
+let mesh,ticket,original,sites=[];
+function message(t,bad=false){$('status').textContent=t;$('status').className=bad?'err':''}
+function plot(id,grid,base){
+ const ctx=$(id).getContext('2d');ctx.clearRect(0,0,508,508);
+ if(!grid){ctx.fillStyle='#adc5bc';ctx.font='22px system-ui';ctx.textAlign='center';ctx.fillText(id==='before'?'No input':'No proposal',254,254);return}
+ const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0),unit=a=>a.map(v=>v/(Math.hypot(...a)||1));
+ const a=base[0][0],x=unit(sub(base[0][10],a)),v=sub(base[10][0],a),y=unit(v.map((e,i)=>e-x[i]*dot(x,v)));
+ const positions=base.flat().filter(p=>p[0]>=0).map(p=>[dot(sub(p,a),x),dot(sub(p,a),y)]);
+ const range=[0,1].map(i=>positions.map(p=>p[i])),min=range.map(t=>Math.min(...t)),max=range.map(t=>Math.max(...t)),scale=440/Math.max(1,max[0]-min[0],max[1]-min[1]);
+ function xy(p){return [x,y].map((axis,i)=>254+scale*(dot(sub(p,a),axis)-(min[i]+max[i])/2))}
+ for(let r=0;r<11;r++)for(let c=0;c<11;c++){
+  const p=grid[r][c],missing=p[0]<0,changed=p.some((q,i)=>q!==base[r][c][i]);
+  const u=missing?[34+44*c,34+44*r]:xy(p);
+  if(!missing)for(const q of [grid[r+1]?.[c],grid[r][c+1]])if(q&&q[0]>=0){
+    ctx.beginPath();ctx.moveTo(...u);ctx.lineTo(...xy(q));ctx.lineWidth=2;ctx.strokeStyle='#527971';ctx.stroke()
+  }
+  ctx.beginPath();ctx.arc(...u,missing||changed?10:5,0,7);ctx.fillStyle=changed||missing?'#ffb856':Math.min(r,c,10-r,10-c)<2?'#d9e8df':'#54c9af';ctx.fill()
+ }
+}
+function reset(){
+ ticket=original=null;
+ for(const id of ['rim','reviewed','propose','ct','save'])$(id).disabled=true;
+ $('rim').checked=$('reviewed').checked=false;$('view').hidden=true;$('view').srcdoc='';
+ plot('before');plot('after');$('edges').textContent='Inspect the input before proposing a change.';
+ $('inspect').disabled=!mesh;
+}
+async function api(path,data,headers={}){
+ const res=await fetch('/'+path,{method:'POST',headers:{'X-Studio':'__SESSION__',...headers},body:data instanceof Blob?data:JSON.stringify({mesh,ticket,...data})});
+ if(!res.ok)throw Error((await res.json()).error);
+ return path==='export'?res.blob():res.json()
+}
+async function busy(fn){
+ document.querySelector('main').inert=true;message('Working locally…');
+ try{await fn()}catch(e){message(e.message,true);$('status').scrollIntoView()}
+ finally{document.querySelector('main').inert=false}
+}
+function clearMesh(){
+ $('mode').disabled=$('sites').disabled=$('r').disabled=$('c').disabled=false;
+ $('ct').textContent='Load public CT and compare joins ↓';
+ mesh=null;sites=[];$('sites').replaceChildren(new Option('Manual coordinates',''));$('info').textContent='Choose the matching TIFXYZ folder.';reset()
+}
+$('scan').onchange=()=>{clearMesh();$('folder').value='';message('Open a folder for the selected scan.')};
+function coords(){return {r:$('r').valueAsNumber,c:$('c').valueAsNumber,mode:$('mode').value}}
+const fmt=edges=>edges.map(n=>n.toFixed(2)).join(' / ')+' µm';
+async function inspect(){
+ reset();const a=await api('inspect',coords());original=a.points;plot('before',original,original);
+ const blocked=$('mode').value==='gap'&&a.edges[1]>3*a.edges[0];
+ $('edges').textContent='Known edges · min / max  '+fmt(a.edges);
+ $('rim').disabled=blocked;
+ message(blocked?'Refused. The longest intact edge exceeds three times the shortest. Filling gaps cannot restore the required spacing.':'Check the surrounding rings in CT before proceeding.',blocked)
+}
+function select(){
+ reset();const s=sites[$('sites').value];
+ if(s){$('r').value=s.row;$('c').value=s.col;return inspect()}
+ message('Enter a centre and inspect the input.')
+}
+$('folder').onchange=()=>busy(async()=>{
+ clearMesh();const files=[...$('folder').files],parts=names.map(n=>files.find(f=>f.name===n));
+ if(files.length!==4||parts.some(f=>!f||f.webkitRelativePath.split('/').length!==2))throw Error('Choose a plain folder with only meta.json, x.tif, y.tif and z.tif. Never strip protection channels.');
+ const body=new Blob(parts);if(body.size>268435456)throw Error('Folder exceeds 256 MiB.');
+ const a=await api('load',body,{'X-Sizes':parts.map(f=>f.size).join(','),'X-Scan':$('scan').value});
+ mesh=a.mesh;sites=a.sites;$('info').textContent=a.shape.join(' × ')+' grid · '+sites.length+' isolated of '+a.total+' missing regions';
+ sites.forEach((s,i)=>$('sites').add(new Option('R '+s.row+' · C '+s.col+' · '+s.missing+' missing',i)));
+ $('sites').value=sites.length?'0':'';await select()
+});
+$('sites').onchange=()=>busy(select);
+for(const id of ['r','c'])$(id).oninput=()=>{$('sites').value='';reset();message('Coordinates changed. Inspect the input again.')};
+$('mode').onchange=()=>{reset();$('warning').textContent=$('mode').value==='gap'?'Retains every existing coordinate.':'Warning: overwrites up to 49 valid points in the copy.';message('Mode changed. Inspect the input again.')};
+$('inspect').onclick=()=>busy(inspect);
+$('rim').onchange=()=>{if(!$('rim').checked)busy(inspect);else $('propose').disabled=false};
+$('propose').onclick=()=>busy(async()=>{
+ const a=await api('propose',{...coords(),rim:$('rim').checked});ticket=a.ticket;plot('after',a.points,original);
+ $('edges').textContent=a.changed+' changed · edge min / median / max  '+fmt(a.edges);
+ $('propose').disabled=true;$('ct').disabled=false;message('Geometry checks passed. Sheet identity is unverified.')
+});
+$('ct').onclick=()=>busy(async()=>{
+ if(!mesh){
+   $('view').srcdoc=await (await fetch('/real-gap.html')).text();$('view').hidden=false;
+   message('Offline Paris 4 example. Export disabled.');$('view').scrollIntoView();return
+ }
+ message('Fetching public CT chunks. This can take several minutes…');
+ const a=await api('ct',{});$('view').srcdoc=a.html;$('view').hidden=false;$('reviewed').disabled=false;
+ message('Compare the input, raw CT and proposal below.');$('view').scrollIntoView()
+});
+$('reviewed').onchange=()=>{$('save').disabled=!$('reviewed').checked};
+$('save').onclick=()=>busy(async()=>{
+ const blob=await api('export',{reviewed:$('reviewed').checked}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='ridge-'+coords().r+'-'+coords().c+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ message('Copy prepared. The selected folder is unchanged.')
+});
+$('demo').onclick=()=>busy(async()=>{
+ clearMesh();$('folder').value='';$('scan').value='paris';$('mode').value='gap';
+ const a=await api('demo',{});$('r').value=206;$('c').value=1196;
+ $('sites').replaceChildren(new Option('R 206 · C 1196 · 1 missing',''));
+ $('mode').disabled=$('sites').disabled=$('r').disabled=$('c').disabled=true;
+ $('warning').textContent='Retains every existing coordinate.';
+ $('info').textContent='Segment 20231022170901 · read-only example';
+ plot('before',a.input,a.input);plot('after',a.output,a.input);
+ $('edges').textContent='1 changed · edge min / median / max  '+fmt(a.edges);
+ $('ct').textContent='View saved CT and compare joins ↓';$('ct').disabled=false;
+ message('Read-only example · one original gap, 120 existing vertices preserved. No expert approval.')
+});
+reset();
+</script></html>

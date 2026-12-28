@@ -47,7 +47,7 @@ def safety(q,step):
     return [float(lo),float(med),float(hi)]
 
 
-def candidate(tile, pitch, guide=None):
+def candidate(tile, pitch, guide=None, gaps_only=False):
     if not np.isfinite(pitch) or pitch<=0:
         raise ValueError('voxel pitch required in micrometres')
     use=guide is not None
@@ -62,6 +62,11 @@ def candidate(tile, pitch, guide=None):
     q=complete(x[None],weights(use),use)[0]
     if not np.array_equal(x[known(use)],q[known(use)]):
         raise ValueError('fixed vertices changed')
+    if gaps_only:
+        from gaps import constrain
+        if use:
+            raise ValueError('Gap-only mode cannot use a guide')
+        q=constrain(tile,q)
     return q,safety(q,pitch)
 
 
@@ -79,7 +84,7 @@ def emit(folder,q,scale,scan,level,pitch):
     return check.sha256
 
 
-def run(mesh,out,center,scan,level,pitch_um,checked_rim,replace=False,guide=None):
+def run(mesh,out,center,scan,level,pitch_um,checked_rim,replace=False,guide=None,gaps_only=False):
     if not checked_rim or not str(scan).strip() or level<0:
         raise ValueError('check both rings in CT first and identify the scan')
     base={'20230205180739':7.91,'20251217075048':2.399}.get(str(scan))
@@ -93,17 +98,19 @@ def run(mesh,out,center,scan,level,pitch_um,checked_rim,replace=False,guide=None
         raise ValueError('centre too close to grid edge')
     tile=src.xyz[r-5:r+6,c-5:c+6]
     filled=int(np.sum((tile[INSIDE]>=0).all(-1)))
-    if filled and not replace:
+    if gaps_only and (replace or guide is not None):
+        raise ValueError('Use --gaps-only alone, without --replace or --guide')
+    if filled and not replace and not gaps_only:
         raise ValueError('interior contains data. Use --replace only for a suspect region')
     for name,arr in src.channels.items():
         if Path(name).stem.lower()=='mask' and (arr[r-5:r+6,c-5:c+6]==0).any():
             raise ValueError('protected mask')
-    q,edges=candidate(tile,pitch_um,guide)
+    q,edges=candidate(tile,pitch_um,guide,gaps_only)
     out.mkdir(parents=True)
     digest=emit(out,q,src.scale,scan,level,pitch_um)
     log=dict(source_files_sha256=src.files,source_xyz_sha256=src.sha256,candidate_xyz_sha256=digest,
              source_center_rc=list(center),source_top_left_rc=[r-5,c-5],guide_xyz=guide,
-             valid_interior_replaced=filled,scan=scan,level=level,um_per_voxel=pitch_um,
+             valid_interior_replaced=0 if gaps_only else filled,gaps_only=gaps_only,scan=scan,level=level,um_per_voxel=pitch_um,
              stored_order='row, column, XYZ',edge_um_min_median_max=edges,
              omitted_channels=sorted(src.channels),
              status='REVIEW ONLY. Check CT and writing face. Source file unchanged.')
@@ -120,6 +127,7 @@ if __name__=='__main__':
     p.add_argument('--level',type=int,required=True)
     p.add_argument('--pitch-um',type=float,required=True,help='micrometres per voxel at that level')
     p.add_argument('--checked-rim',action='store_true',required=True)
+    p.add_argument('--gaps-only',action='store_true',help='Fill only one isolated missing component, preserving every existing vertex')
     p.add_argument('--replace',action='store_true')
     p.add_argument('--guide',type=float,nargs=3,metavar=('X','Y','Z'))
     print(json.dumps(run(**vars(p.parse_args())),indent=2))

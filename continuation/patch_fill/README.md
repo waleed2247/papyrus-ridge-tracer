@@ -1,5 +1,28 @@
 # Repair a small, suspect region of a TIFXYZ surface
 
+## Surface Studio
+
+**[Read the visual brief (PDF)](Papyrus-Ridge-Brief.pdf)** · [Existing gaps and failures](FIELD.md) · [Download the real Paris 4 comparison](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/continuation/patch_fill/real-gap.html)
+
+Open the downloaded HTML locally to inspect the single missing vertex and its surroundings without installing anything. To try the interactive tool, clone the repository or extract the full source archive. From `continuation/patch_fill` in a Python 3.12 environment run
+
+```sh
+python -m pip install -r requirements.txt
+python studio.py
+```
+
+Choose **Try Paris 4 offline** and then **View saved CT**. The demo recomputes the proposal and checks its hash before showing the saved comparison. It cannot export. For a live case use a desktop Chromium browser, one tab, and trusted input. Stop the local server with Ctrl+C.
+
+![Offline Paris 4 example showing the original gap and its proposed fill](studio.png)
+
+1. Select the native scan and choose the original plain folder containing only meta.json, x.tif, y.tif and z.tif, up to 256 MiB. Never strip extra channels or protection masks. Confirm the scan independently when metadata lacks a volume ID. The server works on a temporary snapshot. Reload if the source changes.
+2. Choose an isolated gap or enter a zero-based centre and inspect the input. The default fills only missing points. Full replacement discards all 49 interior values and is for independently identified redraws only. Check both rings on the same sheet in your CT application before confirming.
+3. Preview the geometry, then load CT. This requests public scan blocks for the surrounding location. The mesh stays on loopback. Use the raw views and inspect more slices externally. Reject uncertain joins, sheet or face. Only after review, download a ZIP with a separate full surface and two receipts. Keep the original.
+4. [Report your experience](FIELD.md#independent-field-reports-wanted), including any refusal. The tool found 12 isolated gaps in 11 public surfaces. Only one passed geometry checks. None has expert confirmation.
+
+## Whole-patch method
+
+
 An unwrapper has found a bad spot, can follow **two good rings all the way around it**, and wants a starting surface instead of redrawing 49 points. Papyrus Ridge fits a 7 × 7 replacement from those rings. Inspect the candidate against CT, optionally supply one XYZ point at the centre, then keep or discard it. Accepting a proposal writes a separate full-size TIFXYZ. No GPU, tracking model or annotation file is needed.
 
 **[Inspect six examples in the offline viewer](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/continuation/patch_fill/PHerc-Patch-Review.html)** · [Try a proposal](#try-a-proposal) · [Frozen plan](PLAN.md) · [Reproduce](#reproduce) · [Detailed scores](results.json)

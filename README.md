@@ -2,6 +2,12 @@
 
 ## Repair a small region on an existing surface
 
+**[Visual brief · 3-page PDF](continuation/patch_fill/Papyrus-Ridge-Brief.pdf)** · **[Launch Surface Studio](continuation/patch_fill/README.md#surface-studio)** · [Real gap and 11 refusals](continuation/patch_fill/FIELD.md) · [Report a field test](continuation/patch_fill/FIELD.md#independent-field-reports-wanted)
+
+Try the offline Paris 4 example. Studio fills one missing point while preserving all 120 existing coordinates in the window. [Download the interactive CT comparison](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/continuation/patch_fill/real-gap.html) and open it locally. This is an unverified proposal.
+
+[![Surface Studio showing a real Paris 4 gap](continuation/patch_fill/studio.png)](continuation/patch_fill/README.md#surface-studio)
+
 **[Try a TIFXYZ repair](continuation/patch_fill/README.md#try-a-proposal)** · [Six CT comparisons, including both largest losses](continuation/patch_fill/README.md#where-the-mesh-score-fails) · [Frozen study](continuation/patch_fill/PLAN.md)
 
 When you can verify two intact rings around a suspect region, Papyrus Ridge proposes a 7 × 7 replacement. Inspect it in CT and choose whether to save a new full surface. The original stays untouched.
