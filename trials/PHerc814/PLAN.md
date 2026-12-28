@@ -1,0 +1,21 @@
+# PHerc. 814 • cross-scan pilot • 28 December 2026
+
+Freeze before fitting corrections. Seven known sites and the original native seam scores have already been seen. Development may use 9.362 and 2.399 µm CT. The third acquisition remains sealed until hashes of all predictions are written. Volume headers, transforms, mesh metadata and object availability can be inspected. This tests a proxy for alignment on the papyrus. No letter, time saving or true sheet identity claim.
+
+## Inputs and exclusions
+
+Use all seven sites (06, 07, 09, 10, 17, 30, 32) that the existing gap-only geometry test could fill among the 34 PHerc. 814 natural sites of CT Mend 2e95fcde. Keep the original weights and native 11 × 11 grids. The other 27 remain refusals. Never move observed vertices. No manual picking, remasking, or backfilling sparse CT. Official TPS inverse r2 from 20250804134230 into 20260309142202, then inverse affine r1 into 20260521123630. Map native vertices first, triangulate along the anti-diagonal in the target. Only 30 and 32 have full 11 × 11 windows in the final volume. Both are outside the final landmark hull, which limits conclusions. The 1.129 µm acquisition at native level 0 is the held-out test. Missing central data or out-of-bounds is inconclusive.
+
+## Registration and safety
+
+On the untouched outer two rings (72 points), sample through the baseline normals from −72 to +72 µm in 3 µm steps. Use the same grid index orientation in each scan. For each of four disjoint rim sides, estimate the offset giving maximum mean normalized correlation for profiles from −42 to +42 µm, allowing −30 through +30 µm in steps of 3. Smooth profiles with a Gaussian of sigma 6 µm before comparison. Require every side to have at least 10 usable profiles, a best mean correlation ≥0.45 and absolute offset ≤12 µm. Exclude profiles with missing or zero samples and flat profiles. Withhold any failed site from use. A displacement on the scale of local sheet separation or ambiguous registration precludes acceptance. These checks cannot bound all local misregistrations. Check mid vs fine only after locking. Failing sites remain in the report.
+
+## Correction
+
+From the middle scan, estimate the signed displacement along the grid normal that makes the local surface most like the intact rim in its CT depth profile. Fit a spatially smooth field at the missing vertices only. Bound displacement to 24 µm and apply the original topology, spacing and orientation guards. Keep baseline on any refusal. Store float32. Lock the precise implementation and proposals before opening the high-resolution test. No optimization on the test.
+
+## Outcomes
+
+Primary proxy at each test site is average normalized correlation against the intact fine-scan rim template. Use raw native trilinear CT on fixed normals from the baseline surface, independent of method. At each previously missing grid index compute intensity profiles from −36 to +36 µm at 3 µm spacing. Smooth with sigma 1 sample (reflect), subtract each profile mean and normalize to unit length. Template is the normalized componentwise median of the 72 normalized rim profiles. Constant profiles score zero. Require all tested profiles to be present, finite and unmasked. Average first within a gap. Report raw differences and differences under common normal shifts of ±6 µm of the interior profiles relative to the rim. A pilot success requires both sites to qualify and improve by at least 0.02 each over Ridge without changing sign under either perturbation. Do not claim superiority to either alternative unless also ahead of each available CT Mend and Gapfill comparison on both unshifted sites. A local proxy is not ground truth.
+
+Secondary endpoints are the published native seam texture statistic on every available gap with unchanged masks, comparison with the original Ridge, CT Mend and Gapfill, maximum vertex motion and same-coordinate orthogonal review. Include rejected peer outputs as diagnostics only. A reduced mean seam score or any failed guard precludes automatic promotion. No exports to production, model retraining or in-place edits. If coverage or registration is inadequate report a no-go. No extrapolation to inaccessible sites.

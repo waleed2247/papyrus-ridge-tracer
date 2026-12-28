@@ -1,11 +1,13 @@
 # Surface review trials · 28 December 2026
 
-Waleed (@waleed2247) with AI-assisted implementation and evaluation. Two separate software trials. Neither establishes a verified repair or a comparison between the two tools.
+Waleed (@waleed2247) with AI-assisted implementation and evaluation. Three surface studies. No repair has independent human confirmation.
 
 | Findings | Offline viewer |
 |---|---|
 | [PHerc. 139 · red markers in w068–w072](PHerc139.md) | [35 XY views across seven sites](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/trials/PHerc139-Review.html) |
 | [PHerc. 814 · CT Mend gap 25](CT-Mend.md) | [21 views across three orientations](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/trials/CT-Mend-814.html) |
+
+[PHerc. 814 cross-scan study](PHerc814/) includes an [offline comparison](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/trials/PHerc814/PHerc814-Review.html) and [replay archive](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/trials/PHerc814/PHerc814-Research.zip). A correction improved the fine-scan profile measure and lost native seam agreement on all three fully covered sites. The tool defaults are unchanged. [Cross-scan checksums](PHerc814/SHA256SUMS)
 
 Download each HTML file, then open it locally. No installation or network access is required to view the comparisons. [Viewer checksums](SHA256SUMS)
 

@@ -1,0 +1,66 @@
+[
+  {
+    "n": 7,
+    "vertices": 252,
+    "complete": 0,
+    "seam_gains": 3,
+    "mean_seam_ridge": 0.22342464490810213,
+    "mean_seam_corrected": 0.21345921307829388,
+    "strict": {},
+    "mean_seam_mend": 0.22951385259923626,
+    "mean_seam_gapfill": 0.26083495143981905
+  },
+  {
+    "n": 7,
+    "vertices": 255,
+    "complete": 3,
+    "seam_gains": 4,
+    "mean_seam_ridge": 0.2776489861044166,
+    "mean_seam_corrected": 0.27597802679668393,
+    "strict": {
+      "seam_pairs": 378.6666666666667,
+      "seam_ridge": 0.2935635824424502,
+      "seam_corrected": 0.23778138072528088,
+      "ridge_minus6": -0.03140652182203348,
+      "ridge_zero": -0.01453474770947985,
+      "ridge_plus6": 0.01311703495183437,
+      "corrected_minus6": 0.18066605652966705,
+      "corrected_zero": 0.3226537025689575,
+      "corrected_plus6": 0.28602359548638195,
+      "diag_complete_rim": 72.0,
+      "diag_shared_interior": 35.0,
+      "diag_ridge": -0.01453474770947985,
+      "diag_corrected": 0.3226537025689575,
+      "control_rim": 72.0,
+      "control_shared": 35.0,
+      "control_missing": 35.0,
+      "control_ridge": -0.014534747709478851,
+      "control_corrected": 0.32265370256895604,
+      "control_constant": -0.01943913693420209,
+      "control_shuffle_mean": -0.00445419819397136,
+      "control_shuffle_p95": 0.09491328582458204,
+      "control_exceeds": 0.0
+    },
+    "diagnostic": {
+      "ridge": 0.016471961751165897,
+      "corrected": 0.3563266848729776
+    },
+    "control": {
+      "rim": 71.71428571428571,
+      "shared": 35.42857142857143,
+      "missing": 36.42857142857143,
+      "ridge": 0.014799425134204427,
+      "corrected": 0.3541241930939743,
+      "constant": 0.008148808102828262,
+      "shuffle_mean": 0.026200288343426605,
+      "shuffle_p95": 0.12317850960551917,
+      "exceeds": 0.0
+    },
+    "shared": 250,
+    "within_strict": {
+      "minus6": 0.21207257835170054,
+      "zero": 0.3371884502784373,
+      "plus6": 0.27290656053454754
+    }
+  }
+]
