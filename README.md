@@ -1,5 +1,9 @@
 # Papyrus Ridge
 
+**[Check a boundary before repair](trials/PHerc814/boundary/)** · [Interactive CT inspector](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/trials/PHerc814/boundary/PHerc814-Boundary-Inspector.html) · [External review](trials/PHerc814/boundary/OBSERVATIONS.md) · [Paired benchmark](trials/PHerc814/paired/)
+
+On 16 new PHerc. 814 windows, 290 of 320 assessable warnings coincided with intensity troughs in a second scan. The check missed 179 troughs. Use it to choose where to inspect the mesh before filling a gap. Save the HTML and open it locally.
+
 **New CT comparisons** · [PHerc. 139 — 100 red markers and seven CT examples](trials/PHerc139.md) · [PHerc. 814 — CT Mend gap 25 in three orientations](trials/CT-Mend.md)
 
 ## Repair a small region on an existing surface

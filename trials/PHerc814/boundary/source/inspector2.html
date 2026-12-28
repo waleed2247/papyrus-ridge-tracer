@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PHerc. 814 · Boundary inspection</title>
+<style>
+:root{color-scheme:light;--ink:#19353b;--light:#476065;--line:#c8d3cd;--edge:#c1d0cc;--sea:#075951;--pale:#d9eeea;--amber:#863208;--warn:#ffc395;--mute:#e3e6eb;--hint:#eff4f1}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f0;color:var(--ink);font:16px/1.44 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;margin:auto;padding:19px clamp(12px,3vw,42px) 32px}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(30px,3vw,40px)/1.06 Georgia,serif;letter-spacing:-.024em}
+h2{font-size:18px;line-height:1.35;font-weight:680}
+h3{font-size:16px;line-height:1.4}
+strong{font-weight:660}
+.small{overflow-wrap:anywhere}.small,small{color:var(--light);font-size:14px}
+.flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.between{justify-content:space-between}
+header{font-size:14px;color:var(--light);border-bottom:1px solid var(--edge);padding-bottom:11px}
+header b{color:var(--ink);letter-spacing:.02em}
+.hero{margin:17px 0 14px}
+.casebox{display:flex;align-items:center;gap:6px;max-width:100%}
+.selector{min-width:0;flex:1 1 auto;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 11px;background:white;border:1px solid #99b1ae;border-radius:6px;font-size:15px;min-height:39px}
+#selected{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:230px}
+.selector:focus-within{outline:3px solid #0751be;outline-offset:2px}
+.selector:hover{border-color:var(--sea)}
+.casebox select{position:absolute;inset:0;min-width:0;height:100%;width:100%;opacity:0}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea);cursor:pointer}
+button,select{min-height:38px;background:white;border:1px solid #99b1ae;border-radius:6px;padding:6px 10px;font-size:15px;line-height:1.4}
+button:hover:enabled,select:hover{border-color:var(--sea);background:#eff8f5}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0751be;outline-offset:2px}
+button.arrow{font-size:19px;line-height:1.2;width:39px;flex-shrink:0}
+#notice{border-left:4px solid var(--sea);padding:12px 16px;background:#e6efeb;margin:13px 0 16px}
+#notice.pause{border-color:var(--amber);background:#fbe7d6}
+#notice.pause strong{color:#76310d}
+#notice p{font-size:15px;margin-top:3px}
+.panels{display:grid;grid-template-columns:minmax(350px, .88fr) minmax(420px, 1.12fr);gap:15px;align-items:stretch}
+.card{border:1px solid var(--line);background:white;border-radius:10px;padding:clamp(14px,1.65vw,21px);min-width:0}
+#nextFlag{font-weight:600;color:var(--sea);padding:5px 9px;font-size:14px;min-height:34px}
+#matrix{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(12,1fr);gap:clamp(2px,.3vw,4px);max-width:470px;margin:7px auto 12px;aspect-ratio:1}
+.axis{color:var(--light);font-size:13px;align-self:center;justify-self:center}
+.cell,.swatch{border-radius:4px;border:1px solid transparent;display:grid;place-items:center;font-family:system-ui,sans-serif;font-size:15px;line-height:1.1;font-weight:720;padding:0;min-height:0;min-width:0}
+.cell{position:relative;touch-action:manipulation}
+.cell[aria-pressed=true]{border-color:#172d32;outline:2px solid #172d32;outline-offset:1px;z-index:1}
+.cell:hover:enabled{background-color:#fff;box-shadow:inset 0 0 0 1px #0d413d}
+.cell:focus-visible{outline:3px solid #0751be;outline-offset:1px;z-index:2}
+.anchor::after{content:"";position:absolute;inset:6%;border:1.5px dotted #102f38;border-radius:50%}.swatch{font-style:normal}
+.dark{background:var(--warn);color:#792908;border-color:#e6a172}
+.dip{background:#fcd5cd;color:#89301d;border-color:#e29483}
+.weak{background:#fff1b3;color:#663e08;border-color:#e2ca6e}
+.quiet{background:var(--pale);color:#245854;border-color:#bddcd6}
+.na{color:#303b4b;background:repeating-linear-gradient(-45deg,var(--mute),var(--mute) 4px,#f2f4f7 4px,#f2f4f7 7px);border-color:#acb5be}
+.interior{grid-area:4 / 4 / 11 / 11;display:flex;flex-direction:column;justify-content:center;align-items:center;border:1px dashed var(--edge);border-radius:6px;color:var(--light);background:#f8faf8;text-align:center;gap:4px;padding:5px;font-size:14px}
+.key{font-size:14px;gap:5px 13px}
+.key>span{display:flex;align-items:center;gap:5px}
+.swatch{width:20px;height:20px;font-size:13px}
+.help{margin-top:10px}
+#choice{display:inline-block;padding:4px 8px;font-size:14px;font-weight:640;border-radius:4px}
+#location{background:var(--hint);padding:12px 14px;border-radius:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:13px}
+#location small{display:block;line-height:1.3;margin-bottom:3px}
+#location b{font-size:16px;font-weight:640;overflow-wrap:anywhere}
+#location>div:last-child{grid-column:1/-1}
+#why{margin:13px 0;font-size:15px}
+#chart{margin-top:12px}
+#plot{display:block;width:100%;height:auto;touch-action:pan-y}
+#readout{font-size:15px;color:var(--sea);font-weight:650}
+#depth{display:block;width:100%;margin:4px auto 9px}
+#zero{font-size:14px;padding:4px 9px;min-height:32px}
+#reason{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+#reason p{margin-top:4px}
+details{border-top:1px solid var(--edge);margin-top:17px;padding:14px 0 0}
+summary{cursor:pointer;font-weight:620}
+details p{margin:8px 0;max-width:95ch;font-size:15px}
+footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+#error{padding:14px;background:#ffede1;color:var(--amber);margin-top:18px}
+@media(max-width:890px){.panels{grid-template-columns:minmax(0,1fr)}.casebox{width:100%}#matrix{max-width:450px}.hero{gap:15px}.card{padding:14px}#notice{padding:10px 12px}}
+@media(max-width:490px){.cell{font-size:13px}.axis{font-size:12px}#location{padding:11px}#location b{font-size:15px}.interior{font-size:13px}.key{gap:5px 10px}#matrix{gap:2px}main{padding:13px 10px}.card{padding:11px}}
+@media print{body{background:white}.casebox button,#nextFlag,#depth,#zero,.help{display:none}.panels{grid-template-columns:44% 54%}.card{break-inside:avoid}*{print-color-adjust:exact}}
+#plane{width:100%;height:auto;display:block;background:#121415;max-height:90%;object-fit:contain}
+#ctBox{padding:4px;gap:2px;min-width:0;min-height:0;background:#122329;color:white}
+#ctBox b{font-size:12px;line-height:1.18;font-weight:500}
+#ctToggles{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:10px 0}
+#ctToggles[hidden]{display:none}
+@media(max-width:430px){#ctBox b{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header class="flex between"><b>Papyrus Ridge · PHerc. 814</b><span>Source mesh &nbsp;/&nbsp; Read-only inspection</span></header>
+<noscript>This offline inspector needs JavaScript. Leave the original surface unchanged.</noscript>
+<p id="error" hidden role="alert"></p>
+<div id="app" hidden>
+<div class="hero flex between">
+<h1>Boundary inspection · v2</h1>
+<div class="casebox"><label for="cases" class="small">Tile</label><button id="prev" class="arrow" aria-label="Previous tile">←</button><div class="selector"><span id="selected" aria-hidden="true"></span><span aria-hidden="true">▾</span><select id="cases"></select></div><button id="next" class="arrow" aria-label="Next tile">→</button></div></div>
+<div id="source" class="small"></div>
+<div id="notice" aria-live="polite"><strong id="decision"></strong><p id="noticeText"></p></div>
+<div class="panels">
+<section class="card" aria-labelledby="maptitle">
+<div class="flex between"><h2 id="maptitle">Both boundary rings</h2><button id="nextFlag">Next concern →</button></div>
+<div id="matrix" role="group" aria-label="Local vertex grid. Rows top to bottom, columns left to right. Use arrow keys to move between vertices." aria-describedby="maphelp"></div>
+<div id="ctToggles" hidden><label><input id="marks" type="checkbox" checked> Show mesh mark</label><label><input id="contrast" type="checkbox"> Boost contrast</label></div>
+<div id="key" class="flex key"></div>
+<p class="small help" id="maphelp">Select a square or use the arrow keys. Labels are local grid indices. Dotted circles mark the two review positions at row 5, columns 1 and 9.</p>
+</section>
+<section class="card" aria-labelledby="point">
+<div aria-live="polite">
+<div class="flex between"><h2 id="point"></h2><span id="choice"></span></div>
+<div id="location">
+<div><small>Source row, column</small><b id="rc"></b></div>
+<div><small>Central support</small><b id="support"></b></div>
+<div><small>Source X, Y, Z · level 0 voxels</small><b id="xyz"></b></div>
+</div>
+<p id="why"></p>
+</div>
+<figure id="chart">
+<div class="flex between"><h3>CT intensity</h3><button id="zero" type="button">Return to mesh</button></div>
+<svg id="plot" viewBox="0 0 478 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CT intensity along the normal. The dashed line marks the mesh at zero."></svg>
+<label for="depth" id="readout"></label>
+<input id="depth" type="range" min="0" step="1" aria-label="Sample along the normal">
+<figcaption class="small">Offset along the surface normal in µm. Zero is the original mesh. The median needs three of five samples at every depth and a measured centre. An unknown point requires inspection.</figcaption>
+</figure>
+<div id="reason"><h3>Operator check</h3><p class="small">Follow the intended sheet and writing face through adjacent CT slices. If either ring leaves the sheet, stop and inspect a wider area. A bright band can belong to a neighbour.</p></div>
+</section>
+</div>
+<details><summary>How to read the boundary check</summary>
+<p>The optional 49 × 37 CT image uses one native 9.362 µm step in each direction. Right follows increasing mesh column. Down follows the surface normal. Purple denotes missing CT. The curve uses several parallel traces, so a plotted median can differ from the single displayed section. The image cannot establish face identity.</p>
+<p>The 72 measured vertices in the two outer rings surround a 7 × 7 interior. Row and column indices start at zero. Use the source coordinates to locate each point in your CT application.</p>
+<p><strong>Central support</strong> measures relative local CT intensity on a scale of 0 to 1. It cannot give the probability that a vertex sits on the intended sheet or prove which face carries writing.</p>
+<p>Start with dark and dip points. A <strong>dip</strong> has an intensity drop of at least 45 relative to both sides of the mesh. A dip alone does not trigger a whole-tile hold. A <strong>dark</strong> point lies in a trough between brighter flanks. A <strong>weak</strong> point has low local support. <strong>Unknown</strong> means the check lacks enough information. An <strong>unflagged</strong> point can still lie on another layer. The point labels and the tile decision come from the supplied report.</p>
+<p><strong>Hold</strong> means the current anchors are unsuitable for applying the patch without reassessment. <strong>Review</strong> calls for manual inspection. Neither decision authorizes export. This file cannot move a vertex, fill a hole or edit the original surface.</p>
+</details>
+<footer class="small">CT and mesh derivatives · Giorgio Angelotti et al. and the Vesuvius Challenge · CC BY-NC 4.0 &nbsp; / &nbsp; Papyrus Ridge · Waleed (@waleed2247)</footer>
+</div>
+</main>
+<script type="application/json" id="records">__INSPECTOR_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const styles={
+ DIP:['dip','Dip','↓','CT intensity drops between two brighter flanks. Check the source face here.'],
+ DARK:['dark','Dark','!','The vertex lies in a trough between brighter flanks. Inspect both bands before choosing a sheet.'],
+ WEAK:['weak','Weak','–','Local support is low. Check whether the mesh has drifted off the intended face.'],
+ UNKNOWN:['na','Unknown','?','The CT check is incomplete. Verify data coverage and the source coordinates.'],
+ CLEAR:['quiet','Unflagged','·','The check raised no flag here. Sheet identity and writing face still require inspection.']
+};
+const mark=v=>v.r===5&&(v.c===1||v.c===9);
+const key=v=>11*v.r+v.c;
+const validIndex=x=>Number.isInteger(x)&&x>=0&&x<=10;
+function validate(q){
+ if(!q || !['HOLD','REVIEW'].includes(q.decision) ||
+  !Array.isArray(q.reasons)|| !q.reasons.every(x=>typeof x==='string') ||
+  !['row','col'].every(k=>Number.isInteger(q[k])&&q[k]>=5) ||
+  !['id','segment','scan'].every(k=>(typeof q[k]==='string'&&q[k].length)||Number.isInteger(q[k])) ||
+  !Number.isFinite(q.pitch_um)||q.pitch_um<=0 ||
+  !Array.isArray(q.depth_um)||q.depth_um.length<3||!q.depth_um.includes(0)||
+  !q.depth_um.every((d,i,a)=>Number.isFinite(d)&&(i===0||d>a[i-1]))||
+  !Array.isArray(q.vertices)||q.vertices.length!==72)return false;
+ return q.vertices.every(v=>v&&Object.hasOwn(styles,v.state)&&validIndex(v.r)&&validIndex(v.c)&&Math.min(v.r,v.c,10-v.r,10-v.c)<2&&
+  Array.isArray(v.xyz)&&v.xyz.length===3&&v.xyz.every(x=>Number.isFinite(x)&&x>=0)&&
+  (v.support===null||(Number.isFinite(v.support)&&v.support>=0&&v.support<=1))&&
+  Array.isArray(v.profile)&&v.profile.length===q.depth_um.length&&typeof v.partial==='boolean'&&(v.drop===null||Number.isFinite(v.drop))&&(v.alert===null||typeof v.alert==='boolean')&&v.profile.every(x=>x===null||(Number.isFinite(x)&&x>=0&&x<=255)))&&new Set(q.vertices.map(key)).size===72;
+}
+const labels=(q,v)=>'Row '+v.r+', column '+v.c+(mark(v)?', review position':'')+' · '+styles[v.state][1]+' · source '+(q.row+v.r-5)+', '+(q.col+v.c-5);
+const put=(id,x)=>{$(id).textContent=String(x)};
+const svgNS='http://www.w3.org/2000/svg';
+function create(parent,tag,attrs={},text=''){
+ const a=parent.namespaceURI===svgNS?document.createElementNS(svgNS,tag):document.createElement(tag);
+ for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);
+ a.textContent=text;parent.appendChild(a);return a
+}
+function stop(){
+ $('app').hidden=true;
+ $('error').hidden=false;
+ put('error','The report is incomplete or unreadable. Stop here and verify the input data. No repair is authorized.');
+}
+let records,tile,vtx,alerts,buttons,byKey;
+function loadTile(index){
+ const t=tile=records[index];
+ $('cases').selectedIndex=index;put('selected',$('cases').selectedOptions[0].textContent);
+ $('prev').disabled=index===0;$('next').disabled=index===records.length-1;
+ put('source','Tile '+t.id+'   ·   Segment '+t.segment+'   ·   Source centre ('+t.row+', '+t.col+')   ·   Scan '+t.scan+'   ·   '+t.pitch_um+' µm');
+ $('notice').classList.toggle('pause',t.decision==='HOLD');
+ put('decision',t.decision==='HOLD'?'Hold · Do not apply with these anchors':'Review · Inspect both rings in CT');
+ put('noticeText',t.vertices.filter(v=>v.alert).length+' priority points (Dark or Dip) · '+(t.reasons.length?t.reasons.join(' · '):'Confirm the sheet and writing face manually. This check cannot approve a repair.'));
+ const m=$('matrix');m.replaceChildren();
+ for(let i=0;i<11;i++){
+  create(m,'span',{class:'axis',style:'grid-area:1 / '+(i+2),'aria-hidden':'true'},i);
+  create(m,'span',{class:'axis',style:'grid-area:'+(i+2)+' / 1','aria-hidden':'true'},i);
+ }
+ const centre=create(m,'div',{class:'interior','aria-hidden':'true'});
+ $('ctToggles').hidden=!t.vertices[0].section;
+ if(t.vertices[0].section){
+  centre.id='ctBox';create(centre,'b',{},'Selected point · CT section');
+  create(centre,'canvas',{id:'plane',width:490,height:370});
+ }else{create(centre,'strong',{},'7 × 7 interior');create(centre,'span',{},'Outside this check')}
+ put('maphelp', (t.vertices[0].section?'The centre shows a magnified CT section through the selected point, not the patch interior. Amber marks the source vertex. Move the depth slider to shift the cyan cursor. ':'')+'Dotted circles mark row 5, columns 1 and 9.');
+ buttons=new Map();byKey=new Map();alerts=[];
+ const vertices=t.vertices.slice().sort((u,v)=>key(u)-key(v));
+ for(const v of vertices){
+  const [style,name,symbol]=styles[v.state];
+  const btn=create(m,'button',{class:'cell '+style+(mark(v)?' anchor':''),style:'grid-area:'+(v.r+2)+' / '+(v.c+2),'aria-label':labels(t,v),title:labels(t,v),'aria-pressed':'false',tabindex:'-1'},symbol);
+  if(v.state!=='CLEAR')alerts.push(v);
+  byKey.set(key(v),v);buttons.set(key(v),btn);
+  btn.onclick=()=>pick(v);
+  btn.onkeydown=e=>{
+   const dirs={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+   if(!Object.hasOwn(dirs,e.key))return;
+   e.preventDefault();
+   let [dr,dc]=dirs[e.key],r=v.r,c=v.c;
+   for(let i=0;i<11;i++){
+    r=(r+dr+11)%11;c=(c+dc+11)%11;
+    const w=byKey.get(11*r+c);if(w){pick(w);buttons.get(key(w)).focus();break}
+   }
+  }
+ }
+ $('key').replaceChildren();
+ for(const [name,[style,label,symbol]] of Object.entries(styles)){
+  const item=create($('key'),'span');
+  create(item,'i',{class:'swatch '+style,'aria-hidden':'true'},symbol);
+  create(item,'span',{},label+' '+vertices.filter(v=>v.state===name).length);
+ }
+ $('nextFlag').disabled=!alerts.length;
+ $('nextFlag').onclick=()=>{const v=alerts.find(a=>key(a)>key(vtx))||alerts[0];if(v)pick(v)};
+ pick(alerts.find(v=>v.alert&&mark(v))||alerts.find(v=>v.alert)||alerts[0]||byKey.get(56));
+}
+function pick(v){
+ vtx=v;
+ for(const [k,b] of buttons){const selected=k===key(v);b.setAttribute('aria-pressed',String(selected));b.tabIndex=selected?0:-1}
+ put('point','Row '+v.r+' · Column '+v.c+(mark(v)?' · Mark':''));
+ const [style,name,_,why]=styles[v.state];put('choice',name);$('choice').className=style;
+ put('rc',(tile.row+v.r-5)+', '+(tile.col+v.c-5));
+ put('support',v.support===null?'Unavailable':v.support.toFixed(3));
+ put('xyz',v.xyz.map(x=>x.toFixed(3)).join(', '));
+ put('why',why+(v.partial?' Based on partial samples.':'')+(v.drop===null?'':' Intensity drop '+v.drop.toFixed(1)+'.'));plot();
+}
+const X=d=>39+421*(d-tile.depth_um[0])/(tile.depth_um.at(-1)-tile.depth_um[0]);
+const Y=y=>159-137*y/255;
+function plot(){
+ const svg=$('plot'),ds=tile.depth_um,vals=vtx.profile;
+ svg.replaceChildren();
+ const label=(x,y,s,align='middle')=>create(svg,'text',{x,y,'text-anchor':align,'font-size':'14',fill:'#476065'},s);
+ for(const y of [0,64,128,192,255]){
+  create(svg,'line',{x1:39,x2:460,y1:Y(y),y2:Y(y),stroke:'#dde6e2'});label(31,Y(y)+4,y,'end');
+ }
+ create(svg,'line',{x1:X(0),x2:X(0),y1:16,y2:159,stroke:'#9c4c0b','stroke-dasharray':'5 3','stroke-width':1.8});
+ label(X(0),12,'Mesh');
+ const ticks=[0,Math.floor(ds.length/4),ds.indexOf(0),Math.floor(ds.length*3/4),ds.length-1];
+ for(let i of new Set(ticks))label(X(ds[i]),180,ds[i]);
+ label(249,205,'Offset (µm)');
+ let d='',active=false;
+ vals.forEach((v,i)=>{
+  if(v===null){active=false;return}
+  const x=X(ds[i]),y=Y(v);
+  d+=(active?'L':'M')+x+','+y;active=true;
+  create(svg,'circle',{cx:x,cy:y,r:2.1,fill:'#10635b'});
+ });
+ if(d)create(svg,'path',{d,fill:'none',stroke:'#10635b','stroke-width':2.25,'stroke-linejoin':'round'});
+ else label(249,82,'No intensity samples');
+ create(svg,'line',{id:'cursor',y1:20,y2:159,stroke:'#143b48','stroke-width':1.5});
+ create(svg,'circle',{id:'sample',r:5.3,fill:'#fff',stroke:'#173a42','stroke-width':2.8});
+ $('depth').max=ds.length-1;scrub(ds.indexOf(0));
+}
+function showPlane(d){
+ const target=$('plane');if(!target)return;
+ const c=target.getContext('2d'),a=atob(vtx.section);
+ if(a.length!==49*37){stop();return}
+ const buf=document.createElement('canvas');buf.width=49;buf.height=37;
+ const g=buf.getContext('2d'),raw=g.createImageData(49,37);
+ for(let i=0;i<a.length;i++){
+  const v=a.charCodeAt(i),z=$('contrast').checked?(v-25)*1.45:v;
+  raw.data.set(v?[z,z,z,255]:[74,45,112,255],i*4)
+ }
+ g.putImageData(raw,0,0);c.imageSmoothingEnabled=true;c.drawImage(buf,0,0,490,370);
+ if(!$('marks').checked)return;
+ function stroke(col){c.strokeStyle='#132328';c.lineWidth=7;c.stroke();c.strokeStyle=col;c.lineWidth=4;c.stroke()}
+ c.beginPath();c.arc(245,185,16,0,Math.PI*2);stroke('#ffcd65')
+ if(d!==0){const y=185+10*d/tile.pitch_um;c.beginPath();c.moveTo(215,y);c.lineTo(235,y);c.moveTo(255,y);c.lineTo(275,y);stroke('#76f8eb')}
+}
+function scrub(i){
+ const d=tile.depth_um[i],v=vtx.profile[i],x=X(d);
+ $('depth').value=i;showPlane(d);
+ for(const a of ['x1','x2'])$('cursor').setAttribute(a,x);
+ $('cursor').style.display=d===0?'none':'';
+ $('sample').style.display=v===null?'none':'';
+ if(v!==null){$('sample').setAttribute('cx',x);$('sample').setAttribute('cy',Y(v))}
+ const caption=(d>0?'+':'')+d+' µm · '+(v===null?'Missing CT':'Intensity '+v.toFixed(1)+' / 255');
+ $('depth').setAttribute('aria-valuetext',caption);put('readout',caption);
+}
+try{
+ records=JSON.parse($('records').textContent).cases;
+ if(!Array.isArray(records)||!records.length||!records.every(validate))throw new Error('Invalid report');
+ records.forEach((q,i)=>create($('cases'),'option',{value:i},q.id+' · '+q.decision));
+ $('cases').onchange=()=>loadTile($('cases').selectedIndex);
+ $('prev').onclick=()=>loadTile($('cases').selectedIndex-1);
+ $('next').onclick=()=>loadTile($('cases').selectedIndex+1);
+ $('marks').onchange=$('contrast').onchange=()=>scrub(+$('depth').value);
+ $('depth').oninput=()=>scrub(+$('depth').value);
+ $('zero').onclick=()=>scrub(tile.depth_um.indexOf(0));
+ $('plot').onclick=e=>{
+  const x=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plot').getScreenCTM().inverse()).x;
+  const offset=tile.depth_um.reduce((a,b)=>Math.abs(x-X(a))<Math.abs(x-X(b))?a:b);
+  scrub(tile.depth_um.indexOf(offset));
+ };
+ loadTile(0);$('app').hidden=false;
+}catch(error){stop()}
+</script>
+</body></html>
