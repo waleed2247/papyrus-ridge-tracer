@@ -1,0 +1,779 @@
+{
+  "N": {
+    "count": 8,
+    "hidden": 276,
+    "complete": 6,
+    "complete_ids": [
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N06",
+      "N08"
+    ],
+    "shared": 276,
+    "all_seam": {
+      "n": 8,
+      "ridge": 0.11772999829129667,
+      "corrected": 0.12992665787727734,
+      "delta": 0.012196659585980665,
+      "improved": 6
+    },
+    "nonzero": {
+      "n": 8,
+      "ridge": 0.15339461713303695,
+      "corrected": 0.16036645545195377,
+      "delta": 0.006971838318916818,
+      "improved": 4
+    },
+    "strict_seam": {
+      "n": 6,
+      "ridge": 0.06328943604333513,
+      "corrected": 0.09393235927878303,
+      "delta": 0.0306429232354479,
+      "improved": 5
+    },
+    "profile_diagnostic": {
+      "n": 8,
+      "ridge": 0.052088176438400045,
+      "corrected": 0.3425261268024692,
+      "delta": 0.29043795036406916,
+      "improved": 8
+    },
+    "strict_minus6": {
+      "n": 6,
+      "ridge": 0.06668600279482186,
+      "corrected": 0.25730774585131133,
+      "delta": 0.1906217430564895,
+      "improved": 5
+    },
+    "strict_profile": {
+      "n": 6,
+      "ridge": 0.0658988477292238,
+      "corrected": 0.3226348634069728,
+      "delta": 0.25673601567774895,
+      "improved": 6
+    },
+    "strict_plus6": {
+      "n": 6,
+      "ridge": 0.05118262009130745,
+      "corrected": 0.27101866734621266,
+      "delta": 0.21983604725490521,
+      "improved": 6
+    },
+    "segments": {
+      "20250926051122": {
+        "count": 4,
+        "hidden": 131,
+        "complete": 2,
+        "complete_ids": [
+          "N04",
+          "N08"
+        ],
+        "shared": 131,
+        "all_seam": {
+          "n": 4,
+          "ridge": 0.1577701171294193,
+          "corrected": 0.1625365464989461,
+          "delta": 0.0047664293695268145,
+          "improved": 3
+        },
+        "nonzero": {
+          "n": 4,
+          "ridge": 0.2356650143471195,
+          "corrected": 0.23128815349178117,
+          "delta": -0.004376860855338338,
+          "improved": 2
+        },
+        "strict_seam": {
+          "n": 2,
+          "ridge": 0.034488549223657294,
+          "corrected": 0.087163539325132,
+          "delta": 0.05267499010147471,
+          "improved": 2
+        },
+        "profile_diagnostic": {
+          "n": 4,
+          "ridge": 0.07080631356605115,
+          "corrected": 0.38573366560520844,
+          "delta": 0.3149273520391573,
+          "improved": 4
+        },
+        "strict_minus6": {
+          "n": 2,
+          "ridge": 0.1460360463878,
+          "corrected": 0.3430361158363231,
+          "delta": 0.1970000694485231,
+          "improved": 2
+        },
+        "strict_profile": {
+          "n": 2,
+          "ridge": 0.13095646456617266,
+          "corrected": 0.36926741422145865,
+          "delta": 0.238310949655286,
+          "improved": 2
+        },
+        "strict_plus6": {
+          "n": 2,
+          "ridge": 0.10294117114239522,
+          "corrected": 0.34803711766654327,
+          "delta": 0.24509594652414807,
+          "improved": 2
+        }
+      },
+      "20250928235953": {
+        "count": 2,
+        "hidden": 65,
+        "complete": 2,
+        "complete_ids": [
+          "N03",
+          "N06"
+        ],
+        "shared": 65,
+        "all_seam": {
+          "n": 2,
+          "ridge": 0.06730787993403214,
+          "corrected": 0.09303232565030034,
+          "delta": 0.025724445716268196,
+          "improved": 2
+        },
+        "nonzero": {
+          "n": 2,
+          "ridge": 0.0673510289337434,
+          "corrected": 0.08969598249365228,
+          "delta": 0.022344953559908884,
+          "improved": 1
+        },
+        "strict_seam": {
+          "n": 2,
+          "ridge": 0.06730787993403214,
+          "corrected": 0.09303232565030034,
+          "delta": 0.025724445716268196,
+          "improved": 2
+        },
+        "profile_diagnostic": {
+          "n": 2,
+          "ridge": 0.01523475212427253,
+          "corrected": 0.40354783095171426,
+          "delta": 0.3883130788274417,
+          "improved": 2
+        },
+        "strict_minus6": {
+          "n": 2,
+          "ridge": 0.02855494556254058,
+          "corrected": 0.28107662637978215,
+          "delta": 0.2525216808172416,
+          "improved": 2
+        },
+        "strict_profile": {
+          "n": 2,
+          "ridge": 0.015234752124272536,
+          "corrected": 0.4035478309517141,
+          "delta": 0.38831307882744154,
+          "improved": 2
+        },
+        "strict_plus6": {
+          "n": 2,
+          "ridge": -0.012886569804422533,
+          "corrected": 0.28773685596796056,
+          "delta": 0.3006234257723831,
+          "improved": 2
+        }
+      },
+      "20250930083742": {
+        "count": 2,
+        "hidden": 80,
+        "complete": 2,
+        "complete_ids": [
+          "N01",
+          "N02"
+        ],
+        "shared": 80,
+        "all_seam": {
+          "n": 2,
+          "ridge": 0.08807187897231596,
+          "corrected": 0.10160121286091676,
+          "delta": 0.013529333888600809,
+          "improved": 1
+        },
+        "nonzero": {
+          "n": 2,
+          "ridge": 0.07489741090416535,
+          "corrected": 0.08919353233060048,
+          "delta": 0.014296121426435132,
+          "improved": 1
+        },
+        "strict_seam": {
+          "n": 2,
+          "ridge": 0.08807187897231596,
+          "corrected": 0.10160121286091676,
+          "delta": 0.013529333888600809,
+          "improved": 1
+        },
+        "profile_diagnostic": {
+          "n": 2,
+          "ridge": 0.05150532649722536,
+          "corrected": 0.19508934504774567,
+          "delta": 0.1435840185505203,
+          "improved": 2
+        },
+        "strict_minus6": {
+          "n": 2,
+          "ridge": 0.02546701643412501,
+          "corrected": 0.1478104953378287,
+          "delta": 0.12234347890370369,
+          "improved": 1
+        },
+        "strict_profile": {
+          "n": 2,
+          "ridge": 0.05150532649722623,
+          "corrected": 0.1950893450477456,
+          "delta": 0.1435840185505194,
+          "improved": 2
+        },
+        "strict_plus6": {
+          "n": 2,
+          "ridge": 0.06349325893594966,
+          "corrected": 0.17728202840413423,
+          "delta": 0.11378876946818457,
+          "improved": 2
+        }
+      }
+    }
+  },
+  "H": {
+    "count": 8,
+    "hidden": 276,
+    "complete": 6,
+    "complete_ids": [
+      "H01",
+      "H02",
+      "H03",
+      "H05",
+      "H07",
+      "H08"
+    ],
+    "shared": 272,
+    "all_seam": {
+      "n": 8,
+      "ridge": 0.2074776903721116,
+      "corrected": 0.2227615036508416,
+      "delta": 0.01528381327872999,
+      "improved": 5
+    },
+    "nonzero": {
+      "n": 8,
+      "ridge": 0.19335777225494558,
+      "corrected": 0.21385234061821556,
+      "delta": 0.020494568363269988,
+      "improved": 6
+    },
+    "strict_seam": {
+      "n": 6,
+      "ridge": 0.13758093226584298,
+      "corrected": 0.15901286751485974,
+      "delta": 0.021431935249016765,
+      "improved": 4
+    },
+    "profile_diagnostic": {
+      "n": 8,
+      "ridge": 0.029442059615028236,
+      "corrected": 0.3950894858637188,
+      "delta": 0.36564742624869057,
+      "improved": 8
+    },
+    "strict_minus6": {
+      "n": 6,
+      "ridge": 0.023673838980398997,
+      "corrected": 0.318464459218221,
+      "delta": 0.294790620237822,
+      "improved": 6
+    },
+    "strict_profile": {
+      "n": 6,
+      "ridge": 0.024154602055725553,
+      "corrected": 0.3911765662858144,
+      "delta": 0.3670219642300888,
+      "improved": 6
+    },
+    "strict_plus6": {
+      "n": 6,
+      "ridge": 0.02598680763114149,
+      "corrected": 0.3293632109371508,
+      "delta": 0.30337640330600935,
+      "improved": 6
+    },
+    "mean_um": {
+      "n": 8,
+      "ridge": 8.696055214917067,
+      "corrected": 13.244634318913711,
+      "delta": 4.548579103996644,
+      "improved": 1
+    },
+    "median_um": {
+      "n": 8,
+      "ridge": 7.198888530775087,
+      "corrected": 11.352521893990572,
+      "delta": 4.1536333632154845,
+      "improved": 1
+    },
+    "max_um": {
+      "n": 8,
+      "ridge": 22.852990258326614,
+      "corrected": 35.67456079641178,
+      "delta": 12.821570538085169,
+      "improved": 2
+    },
+    "normal_median_um": {
+      "n": 8,
+      "ridge": 6.4321666769327654,
+      "corrected": 10.523621194927186,
+      "delta": 4.09145451799442,
+      "improved": 1
+    },
+    "rms_um": {
+      "n": 8,
+      "ridge": 10.62388566720379,
+      "corrected": 16.047377858535288,
+      "delta": 5.423492191331498,
+      "improved": 2
+    },
+    "all_within_38": {
+      "ridge": 7,
+      "corrected": 5
+    },
+    "profile_up_error_worse": {
+      "among": 8,
+      "worse": 7,
+      "ids": [
+        "H01",
+        "H02",
+        "H04",
+        "H05",
+        "H06",
+        "H07",
+        "H08"
+      ]
+    },
+    "seam_up_error_worse": {
+      "among": 5,
+      "worse": 4,
+      "ids": [
+        "H01",
+        "H02",
+        "H04",
+        "H08"
+      ]
+    },
+    "nonzero_up_error_worse": {
+      "among": 6,
+      "worse": 5,
+      "ids": [
+        "H01",
+        "H02",
+        "H04",
+        "H07",
+        "H08"
+      ]
+    },
+    "zero_up_error_worse": {
+      "among": 6,
+      "worse": 5,
+      "ids": [
+        "H01",
+        "H02",
+        "H05",
+        "H07",
+        "H08"
+      ]
+    },
+    "segments": {
+      "20250926051122": {
+        "count": 4,
+        "hidden": 131,
+        "complete": 3,
+        "complete_ids": [
+          "H05",
+          "H07",
+          "H08"
+        ],
+        "shared": 130,
+        "all_seam": {
+          "n": 4,
+          "ridge": 0.21048600207702753,
+          "corrected": 0.2096958109894937,
+          "delta": -0.0007901910875338369,
+          "improved": 2
+        },
+        "nonzero": {
+          "n": 4,
+          "ridge": 0.18785066512326531,
+          "corrected": 0.19521530429660428,
+          "delta": 0.0073646391733389605,
+          "improved": 3
+        },
+        "strict_seam": {
+          "n": 3,
+          "ridge": 0.1497105449960597,
+          "corrected": 0.14648785434743458,
+          "delta": -0.003222690648625126,
+          "improved": 1
+        },
+        "profile_diagnostic": {
+          "n": 4,
+          "ridge": 0.04784871208185375,
+          "corrected": 0.4148161664009414,
+          "delta": 0.3669674543190876,
+          "improved": 4
+        },
+        "strict_minus6": {
+          "n": 3,
+          "ridge": 0.03024312984924171,
+          "corrected": 0.30250982367043056,
+          "delta": 0.27226669382118884,
+          "improved": 3
+        },
+        "strict_profile": {
+          "n": 3,
+          "ridge": 0.06058888927898567,
+          "corrected": 0.4150338911829944,
+          "delta": 0.35444500190400874,
+          "improved": 3
+        },
+        "strict_plus6": {
+          "n": 3,
+          "ridge": 0.06035232793744288,
+          "corrected": 0.35700357059593174,
+          "delta": 0.29665124265848886,
+          "improved": 3
+        },
+        "mean_um": {
+          "n": 4,
+          "ridge": 7.946083556717196,
+          "corrected": 13.661916800245043,
+          "delta": 5.715833243527848,
+          "improved": 0
+        },
+        "median_um": {
+          "n": 4,
+          "ridge": 6.127939389593161,
+          "corrected": 11.966532069330984,
+          "delta": 5.838592679737824,
+          "improved": 0
+        },
+        "max_um": {
+          "n": 4,
+          "ridge": 22.33375870822892,
+          "corrected": 35.6731244260013,
+          "delta": 13.339365717772381,
+          "improved": 1
+        },
+        "normal_median_um": {
+          "n": 4,
+          "ridge": 5.972266293523623,
+          "corrected": 11.91134201134399,
+          "delta": 5.9390757178203675,
+          "improved": 0
+        },
+        "rms_um": {
+          "n": 4,
+          "ridge": 9.882087972907987,
+          "corrected": 16.375938567592954,
+          "delta": 6.493850594684966,
+          "improved": 1
+        },
+        "all_within_38": {
+          "ridge": 3,
+          "corrected": 2
+        },
+        "profile_up_error_worse": {
+          "among": 4,
+          "worse": 4,
+          "ids": [
+            "H04",
+            "H05",
+            "H07",
+            "H08"
+          ]
+        },
+        "seam_up_error_worse": {
+          "among": 2,
+          "worse": 2,
+          "ids": [
+            "H04",
+            "H08"
+          ]
+        },
+        "nonzero_up_error_worse": {
+          "among": 3,
+          "worse": 3,
+          "ids": [
+            "H04",
+            "H07",
+            "H08"
+          ]
+        },
+        "zero_up_error_worse": {
+          "among": 3,
+          "worse": 3,
+          "ids": [
+            "H05",
+            "H07",
+            "H08"
+          ]
+        }
+      },
+      "20250928235953": {
+        "count": 2,
+        "hidden": 65,
+        "complete": 1,
+        "complete_ids": [
+          "H03"
+        ],
+        "shared": 62,
+        "all_seam": {
+          "n": 2,
+          "ridge": 0.2656966168044607,
+          "corrected": 0.28172072969198264,
+          "delta": 0.016024112887521924,
+          "improved": 1
+        },
+        "nonzero": {
+          "n": 2,
+          "ridge": 0.2656966168044607,
+          "corrected": 0.28172072969198264,
+          "delta": 0.016024112887521924,
+          "improved": 1
+        },
+        "strict_seam": {
+          "n": 1,
+          "ridge": 0.08986967754701747,
+          "corrected": 0.13474631618206195,
+          "delta": 0.044876638635044486,
+          "improved": 1
+        },
+        "profile_diagnostic": {
+          "n": 2,
+          "ridge": -0.027640323192768892,
+          "corrected": 0.344199130083687,
+          "delta": 0.3718394532764559,
+          "improved": 2
+        },
+        "strict_minus6": {
+          "n": 1,
+          "ridge": -0.05251796350659813,
+          "corrected": 0.2883522569898387,
+          "delta": 0.34087022049643684,
+          "improved": 1
+        },
+        "strict_profile": {
+          "n": 1,
+          "ridge": -0.13626133048095238,
+          "corrected": 0.2889047630272927,
+          "delta": 0.4251660935082451,
+          "improved": 1
+        },
+        "strict_plus6": {
+          "n": 1,
+          "ridge": -0.17467870503129337,
+          "corrected": 0.20285746824015177,
+          "delta": 0.3775361732714452,
+          "improved": 1
+        },
+        "mean_um": {
+          "n": 2,
+          "ridge": 9.392097760457045,
+          "corrected": 12.079211377894918,
+          "delta": 2.6871136174378734,
+          "improved": 1
+        },
+        "median_um": {
+          "n": 2,
+          "ridge": 7.875563641359219,
+          "corrected": 10.284208768688483,
+          "delta": 2.4086451273292644,
+          "improved": 1
+        },
+        "max_um": {
+          "n": 2,
+          "ridge": 23.679207085830026,
+          "corrected": 31.014857222903174,
+          "delta": 7.335650137073149,
+          "improved": 1
+        },
+        "normal_median_um": {
+          "n": 2,
+          "ridge": 7.6702923330443245,
+          "corrected": 9.913664283590236,
+          "delta": 2.243371950545912,
+          "improved": 1
+        },
+        "rms_um": {
+          "n": 2,
+          "ridge": 11.400948658560807,
+          "corrected": 14.900360487913469,
+          "delta": 3.4994118293526615,
+          "improved": 1
+        },
+        "all_within_38": {
+          "ridge": 2,
+          "corrected": 2
+        },
+        "profile_up_error_worse": {
+          "among": 2,
+          "worse": 1,
+          "ids": [
+            "H06"
+          ]
+        },
+        "seam_up_error_worse": {
+          "among": 1,
+          "worse": 0,
+          "ids": []
+        },
+        "nonzero_up_error_worse": {
+          "among": 1,
+          "worse": 0,
+          "ids": []
+        },
+        "zero_up_error_worse": {
+          "among": 1,
+          "worse": 0,
+          "ids": []
+        }
+      },
+      "20250930083742": {
+        "count": 2,
+        "hidden": 80,
+        "complete": 2,
+        "complete_ids": [
+          "H01",
+          "H02"
+        ],
+        "shared": 80,
+        "all_seam": {
+          "n": 2,
+          "ridge": 0.14324214052993062,
+          "corrected": 0.18993366293239639,
+          "delta": 0.04669152240246577,
+          "improved": 2
+        },
+        "nonzero": {
+          "n": 2,
+          "ridge": 0.1320331419687909,
+          "corrected": 0.18325802418767106,
+          "delta": 0.05122488221888016,
+          "improved": 2
+        },
+        "strict_seam": {
+          "n": 2,
+          "ridge": 0.14324214052993062,
+          "corrected": 0.18993366293239639,
+          "delta": 0.04669152240246577,
+          "improved": 2
+        },
+        "profile_diagnostic": {
+          "n": 2,
+          "ridge": 0.049711137489174335,
+          "corrected": 0.4065264805693053,
+          "delta": 0.35681534308013096,
+          "improved": 2
+        },
+        "strict_minus6": {
+          "n": 2,
+          "ridge": 0.05191580392063349,
+          "corrected": 0.3574525136540977,
+          "delta": 0.3055367097334642,
+          "improved": 2
+        },
+        "strict_profile": {
+          "n": 2,
+          "ridge": 0.04971113748917435,
+          "corrected": 0.4065264805693053,
+          "delta": 0.35681534308013096,
+          "improved": 2
+        },
+        "strict_plus6": {
+          "n": 2,
+          "ridge": 0.07477128350290685,
+          "corrected": 0.35115554279747896,
+          "delta": 0.2763842592945721,
+          "improved": 2
+        },
+        "mean_um": {
+          "n": 2,
+          "ridge": 9.499955985776829,
+          "corrected": 13.57549229726984,
+          "delta": 4.0755363114930105,
+          "improved": 0
+        },
+        "median_um": {
+          "n": 2,
+          "ridge": 8.66411170255481,
+          "corrected": 11.192814668611838,
+          "delta": 2.528702966057029,
+          "improved": 0
+        },
+        "max_um": {
+          "n": 2,
+          "ridge": 23.065236531018584,
+          "corrected": 40.33713711074137,
+          "delta": 17.271900579722782,
+          "improved": 0
+        },
+        "normal_median_um": {
+          "n": 2,
+          "ridge": 6.11384178763949,
+          "corrected": 8.358136473430525,
+          "delta": 2.2442946857910346,
+          "improved": 0
+        },
+        "rms_um": {
+          "n": 2,
+          "ridge": 11.33041806443838,
+          "corrected": 16.53727381104178,
+          "delta": 5.206855746603399,
+          "improved": 0
+        },
+        "all_within_38": {
+          "ridge": 2,
+          "corrected": 1
+        },
+        "profile_up_error_worse": {
+          "among": 2,
+          "worse": 2,
+          "ids": [
+            "H01",
+            "H02"
+          ]
+        },
+        "seam_up_error_worse": {
+          "among": 2,
+          "worse": 2,
+          "ids": [
+            "H01",
+            "H02"
+          ]
+        },
+        "nonzero_up_error_worse": {
+          "among": 2,
+          "worse": 2,
+          "ids": [
+            "H01",
+            "H02"
+          ]
+        },
+        "zero_up_error_worse": {
+          "among": 2,
+          "worse": 2,
+          "ids": [
+            "H01",
+            "H02"
+          ]
+        }
+      }
+    }
+  },
+  "natural_pass": true,
+  "masked_pass": false
+}

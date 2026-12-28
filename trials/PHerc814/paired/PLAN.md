@@ -1,0 +1,17 @@
+# PHerc. 814 · Second prospective comparison · 28 December 2026
+
+We saw the earlier pilot and supplementary results. The new sites are on three previously used segments. Their coordinates appeared in the earlier geometry screen. No prior score on these windows is used. This is a new within-scroll experiment. It cannot change the first two decisions.
+
+## Selection before sampling
+
+Take every other window with maximum normalized XY radius ≤0.70 in the published 29-window screen, in that order. Call these N01 through N08. Keep each even if a check fails. For each, create one matched control H01 through H08 on the same mesh. Copy the natural hole's exact binary mask onto a completely populated 11 × 11 window. Search integer offsets in increasing squared distance, then row offset, then column offset. Begin with a centre separation of at least 14 rows or columns, up to 80. Require a pass from frozen gap-only Ridge. Require a 90-voxel fine border, radius ≤0.70, and 0.50 mm minimum distance between Ridge grid vertices and all previous study windows, new natural windows and earlier selected controls. No use of intensities, withheld coordinates or observed error in selecting a control. Test raw input availability only before masking. Keep a record of any unmatchable sites. This tests interpolation of a public automated mesh. Such a mesh may itself follow an incorrect sheet.
+
+## Fixed experiment
+
+Use papyrus-ridge-tracer 6ea5730720858459d00c906ea015045194189505, original PHerc. 814 common.py, fit.py, evaluate.py and stable normalization. Allow no tuning, retraining or exports of repairs. Lock masks before native 9.362 and middle 2.399 µm sampling. Keep the fine 1.129 µm scan and held-out coordinates separate until all 16 predictions are locked. Apply the original registration, displacement and topology checks to each site. A fit refusal retains Ridge and is counted. Score all endpoints per site, averaging each window once and reporting segment-specific results. Unknown or masked samples are never imputed.
+
+## Questions and rules
+
+1. On the eight natural gaps, require at least five fully qualified pairs, mean unshifted fine profile correlation gain ≥0.02, a majority improving, positive mean gain at ±6 µm, and no decrease in mean native seam agreement across all eight or across complete pairs. Full coverage requires both registrations, valid geometry and all profiles at all offsets. Also report the earlier diagnostic based on ≥80% shared unshifted interior and rim support, separately. No rescues.
+2. On the masked controls the primary question is whether the correction reduces mean per-vertex Euclidean error for the original surface. Require all eight pairs, lower equal-site mean error, a majority of windows with lower error and no loss in the number of windows whose maximum error is ≤38 µm. Include all sites in this comparison, even if the fine scan has missing pixels. Also report absolute normal error, maximum error, median, RMS, fine correlation and seam agreement. For interpretation, count how often a gain in the fine profile score coexists with worse reference error. No treating vertices or scans as independent trials.
+3. Reproduce the scores with separate software. Both previous decisions stand. Any test failure rules out recommending the correction. No result here establishes correct sheet identity or ink recovery, or replaces blind assessment by an unwrapper. Stop short of ink inference without independently verified sheet tracking.

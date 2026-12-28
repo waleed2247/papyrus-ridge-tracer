@@ -1,0 +1,3 @@
+# Pre-scoring seam sensitivity
+
+A recheck on the earlier published cases found that a zero-valued voxel can distort the native orientation score. The primary decision still uses the original statistic. Before any new CT samples, add a secondary comparison excluding a matched pair if a nonzero interpolation weight touches any zero-valued voxel in either 17 × 17 texture support window for either method. Keep all windows with a defined statistic, report the remaining support counts and never use this check to overturn a failed primary test. Zeros may be masked pixels or legitimate zeros. Excluding them changes the estimand.

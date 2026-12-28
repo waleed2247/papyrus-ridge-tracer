@@ -1,6 +1,8 @@
 # Surface review trials · 28 December 2026
 
-Waleed (@waleed2247) with AI-assisted implementation and evaluation. Three surface studies. No repair has independent human confirmation.
+Waleed (@waleed2247) with AI-assisted implementation and evaluation. Four surface studies. No repair has independent human confirmation.
+
+[PHerc. 814 paired benchmark](PHerc814/paired/) compares eight natural gaps with eight masked controls. The CT correction improved the image scores but increased coordinate error in seven controls. [Test another method](PHerc814/paired/BENCHMARK.md) or [download the offline viewer](https://raw.githubusercontent.com/waleed2247/papyrus-ridge-tracer/main/trials/PHerc814/paired/PHerc814-Paired-Review.html).
 
 | Findings | Offline viewer |
 |---|---|
