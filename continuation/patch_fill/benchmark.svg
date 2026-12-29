@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="384" viewBox="0 0 1120 384" role="img" aria-labelledby="title desc">
+<title id="title">Reconstructing the centre of a scroll surface</title>
+<desc id="desc">A schematic shows the 72 given and 49 hidden points. Bars show the fraction of patches passing on each scroll, with no centre guide.</desc>
+<rect width="1120" height="384" rx="14" fill="#f4f6f2"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="18">
+<text x="160" y="40" font-size="23" fill="#143937" font-weight="700" text-anchor="middle">11 × 11 mesh window</text>
+<rect x="87" y="101" width="146" height="146" rx="6" fill="#f6e5d4"/>
+<circle cx="55" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="118" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="139" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="160" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="181" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="202" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="223" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="244" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="69" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="118" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="139" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="160" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="181" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="202" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="223" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="244" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="90" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="111" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="111" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="111" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="111" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="111" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="132" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="132" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="132" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="132" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="132" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="153" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="153" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="153" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="153" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="153" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="174" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="174" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="174" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="174" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="174" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="195" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="195" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="195" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="195" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="195" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="216" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="216" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="216" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="216" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="216" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="237" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="237" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="118" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="139" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="160" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="181" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="202" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="223" cy="237" r="5.2" fill="none" stroke="#a34b15" stroke-width="2"/>
+<circle cx="244" cy="237" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="237" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="118" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="139" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="160" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="181" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="202" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="223" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="244" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="258" r="5.2" fill="#006e68"/>
+<circle cx="55" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="76" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="97" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="118" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="139" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="160" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="181" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="202" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="223" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="244" cy="279" r="5.2" fill="#006e68"/>
+<circle cx="265" cy="279" r="5.2" fill="#006e68"/>
+<text x="160" y="324" font-size="19" fill="#006e68" font-weight="700" text-anchor="middle">72 fixed boundary points</text>
+<text x="160" y="352" font-size="19" fill="#a34b15" font-weight="700" text-anchor="middle">49 hidden positions</text>
+<path d="M320 26V358" stroke="#c7d7d4" stroke-width="2"/>
+<text x="352" y="40" font-size="24" fill="#143937" font-weight="700" text-anchor="start">Patches within 38 µm at every hidden vertex</text>
+<text x="352" y="83" font-size="21" fill="#143937" font-weight="700" text-anchor="start">PHerc. Paris. 4</text>
+<text x="1080" y="83" font-size="19" fill="#425c60" font-weight="400" text-anchor="end">3,048 patches</text>
+<text x="352" y="126" font-size="19" fill="#006e68" font-weight="700" text-anchor="start">Ridge</text>
+<rect x="489" y="108" width="413.000" height="22" rx="3" fill="#dfe7e4"/>
+<rect x="489" y="108" width="261.106" height="22" rx="3" fill="#006e68"/>
+<text x="1001" y="126" font-size="22" fill="#006e68" font-weight="700" text-anchor="end">63.2%</text>
+<text x="1080" y="126" font-size="19" fill="#425c60" font-weight="400" text-anchor="end">1,927</text>
+<text x="352" y="167" font-size="19" fill="#a34b15" font-weight="700" text-anchor="start">Villa inpaint</text>
+<rect x="489" y="149" width="413.000" height="22" rx="3" fill="#dfe7e4"/>
+<rect x="489" y="149" width="75.608" height="22" rx="3" fill="#a34b15"/>
+<text x="1001" y="167" font-size="22" fill="#a34b15" font-weight="700" text-anchor="end">18.3%</text>
+<text x="1080" y="167" font-size="19" fill="#425c60" font-weight="400" text-anchor="end">558</text>
+<text x="352" y="227" font-size="21" fill="#143937" font-weight="700" text-anchor="start">PHerc. 1667</text>
+<text x="1080" y="227" font-size="19" fill="#425c60" font-weight="400" text-anchor="end">7,491 patches</text>
+<text x="352" y="270" font-size="19" fill="#006e68" font-weight="700" text-anchor="start">Ridge</text>
+<rect x="489" y="252" width="413.000" height="22" rx="3" fill="#dfe7e4"/>
+<rect x="489" y="252" width="305.491" height="22" rx="3" fill="#006e68"/>
+<text x="1001" y="270" font-size="22" fill="#006e68" font-weight="700" text-anchor="end">74.0%</text>
+<text x="1080" y="270" font-size="19" fill="#425c60" font-weight="400" text-anchor="end">5,541</text>
+<text x="352" y="311" font-size="19" fill="#a34b15" font-weight="700" text-anchor="start">Villa inpaint</text>
+<rect x="489" y="293" width="413.000" height="22" rx="3" fill="#dfe7e4"/>
+<rect x="489" y="293" width="50.281" height="22" rx="3" fill="#a34b15"/>
+<text x="1001" y="311" font-size="22" fill="#a34b15" font-weight="700" text-anchor="end">12.2%</text>
+<text x="1080" y="311" font-size="19" fill="#425c60" font-weight="400" text-anchor="end">912</text>
+<path d="M352 191H1080" stroke="#c7d7d4"/>
+<text x="352" y="356" font-size="17" fill="#425c60" font-weight="400" text-anchor="start">Each bar spans 0–100%. Counts at right show passing patches.</text>
+</g>
+</svg>

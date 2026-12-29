@@ -2,7 +2,7 @@
 
 **The correction removed a net 258 errors from 16,000 ATLAS growth sites on PHerc. 332.** Two windows that failed before the edit passed afterwards. One of ten lost connected area. The second group of 43 graph windows showed a smaller benefit and four area losses. These are **1.90 mm extensions**. Only [PHerc. 139](../README.md) has been tested at 15.2 mm.
 
-[Plan fixed before the runs](https://github.com/waleed2247/papyrus-ridge-tracer/blob/60104060a4be49c33c0518f5ac7d0ff637788c40/continuation/production/transfer/PLAN.md) · [Case manifest](cases.csv) · [All pairs](paired.csv) · [Per-method counts and coordinate hashes](counts.csv) · [Run one correction](../../../README.md#run-one-registered-surface) · [Place a guide at a split](divergence/README.md)
+[Plan fixed before the runs](https://github.com/waleed2247/papyrus-ridge-tracer/blob/60104060a4be49c33c0518f5ac7d0ff637788c40/continuation/production/transfer/PLAN.md) · [Case manifest](cases.csv) · [All pairs](paired.csv) · [Per-method counts and coordinate hashes](counts.csv) · [Run one correction](../../../RESEARCH.md#run-one-registered-surface) · [Place a guide at a split](divergence/README.md)
 
 ## What changed on the same meshes?
 
