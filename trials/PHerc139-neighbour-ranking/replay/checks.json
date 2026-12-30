@@ -1,0 +1,11 @@
+{
+  "windows": 83,
+  "point_queries": 6456,
+  "missing": 90,
+  "max_error_um": 1.5447199075424578e-11,
+  "max_score_error_um": 2.120259523508139e-11,
+  "centres": 18346918,
+  "dropout_outer_from_pin_um": 3023.856778852292,
+  "dropout_outer_from_centre_um": 3006.4337171059174,
+  "dropout_nearest_outer_um": 2700.6402856511254
+}
