@@ -137,11 +137,14 @@ def _jump(gaps, supported, origin):
     return report
 
 
-def _measure(stack, inner, outer, pitch):
+def _measure(stack, inner, outer, pitch, host_diagonal=False):
     gaps, feet, support = [], [], []
     for grid in (inner, outer):
-        d, p, ok = distances(stack, grid.xyz, grid.valid, grid.trusted & ~grid.protected,
-                             radius=500/pitch)
+        # Reversing only the column index changes the cell diagonal but
+        # keeps scanner coordinates, validity and trust co-registered.
+        sl = np.s_[:, ::-1] if host_diagonal else np.s_[:, :]
+        d, p, ok = distances(stack, grid.xyz[sl], grid.valid[sl],
+                             grid.trusted[sl] & ~grid.protected[sl], radius=500/pitch)
         gaps.append(d*pitch)
         feet.append(p-stack)
         support.append(ok)
@@ -151,8 +154,9 @@ def _measure(stack, inner, outer, pitch):
     return g, support[0] & support[1], oppose
 
 
-def _metrics(grid, gaps, ok, oppose, anchors, pitch, step, origin, reference):
-    flags = _shape(grid, pitch, step)
+def _metrics(grid, gaps, ok, oppose, anchors, pitch, step, origin, reference,
+             host_diagonal=False):
+    flags = _shape(grid[:, ::-1] if host_diagonal else grid, pitch, step)
     exists = np.isfinite(gaps).all(-1)
     if not exists.all():
         flags.append('missing_neighbour')
@@ -198,8 +202,10 @@ class Review:
         return (self.previews[name] if name else self.original).copy()
 
 
-def review(target, inner, outer, center, *, tear=False):
+def review(target, inner, outer, center, *, tear=False, host_diagonal=False):
     """Compare the original with two native-grid redraws. Never accept a surface."""
+    if type(host_diagonal) is not bool:
+        raise ValueError("host_diagonal must be boolean")
     if type(tear) is not bool:
         raise ValueError("tear must be boolean")
     if not all(isinstance(x, Grid) for x in (inner, target, outer)):
@@ -220,6 +226,10 @@ def review(target, inner, outer, center, *, tear=False):
                   input_files=[g.hashes for g in (inner, target, outer)],
                   window_sha256=digest(original), map_sha256=MAP,
                   fixed_points=int(anchor.sum()), automatic_write=False)
+    if host_diagonal:
+        if target.scan != '20260102150214':
+            raise ValueError('The host profile is specific to the v1.3 start pack')
+        result['triangulation'] = 'top_right_to_bottom_left'
     proposals = {}
     view = Review(result, original, proposals)
     if tear:
@@ -271,12 +281,12 @@ def review(target, inner, outer, center, *, tear=False):
         proposals['point'] = spike
     shapes = dict(original=original, **proposals)
     stack = np.stack(list(shapes.values()))
-    gaps, ok, oppose = _measure(stack, inner, outer, pitch)
+    gaps, ok, oppose = _measure(stack, inner, outer, pitch, host_diagonal)
     reference = np.median(gaps[0][anchor], axis=0)
     result['metrics'] = {}
     for idx,(name,grid) in enumerate(shapes.items()):
         metrics = _metrics(grid, gaps[idx], ok[idx], oppose[idx], anchor,
-                           pitch, step, origin[1], reference)
+                           pitch, step, origin[1], reference, host_diagonal)
         metrics.update(native_sha256=digest(grid), sampled_sha256=digest(grid[::stride,::stride]),
                        move_um=round(float(np.linalg.norm(grid.astype(float)-original,axis=-1).max()*pitch),3))
         result['metrics'][name] = metrics

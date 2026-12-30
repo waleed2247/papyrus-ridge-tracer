@@ -41,6 +41,7 @@ OneSheet used Ridge’s cases to test its own tracing methods. External checks c
 
 **Try it in your workflow**
 
+- [Review a spiral-fit-repair marker in CT](continuation/patch_fill/neighbours/fieldkit/). Of 197 PHerc. 139 marker entries, 104 had complete, distinct windows and both neighbouring windings. All 104 stayed on hold. Ten had two candidate ends worth tracing. [Try place 290](continuation/patch_fill/neighbours/ENDPOINTS.md).
 - [Check both neighbouring turns](continuation/patch_fill/neighbours/) on PHerc. 139 or 1667. This read-only prototype reproduced all six earlier proposals and held all six for CT review, including the three preferred by the developer.
 - [Surface Studio](continuation/patch_fill/README.md#surface-studio) recomputes the Paris 4 example offline and checks its hash. On supported live meshes it saves a separate TIFXYZ after review.
 - [Review a GrowPatch surface](continuation/production/local/native/) in VC3D or [check an extension with OneSheet](continuation/ONESHEET.md).

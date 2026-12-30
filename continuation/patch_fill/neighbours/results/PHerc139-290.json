@@ -1,0 +1,47 @@
+{
+  "vc_pointcollections_json_version": "1",
+  "collections": {
+    "100870": {
+      "name": "#290 w071 left r307 c1944 - CT review",
+      "points": {
+        "100870": {
+          "p": [
+            7606.125,
+            16159.375,
+            7483.25
+          ],
+          "wind_a": 71.0,
+          "creation_time": 0
+        }
+      }
+    },
+    "100871": {
+      "name": "#290 w071 centre r307 c1948 - CT review",
+      "points": {
+        "100871": {
+          "p": [
+            7584.5,
+            16083.5,
+            7477.0
+          ],
+          "wind_a": 71.0,
+          "creation_time": 0
+        }
+      }
+    },
+    "100872": {
+      "name": "#290 w071 right r307 c1954 - CT review",
+      "points": {
+        "100872": {
+          "p": [
+            7557.0,
+            15968.375,
+            7468.375
+          ],
+          "wind_a": 71.0,
+          "creation_time": 0
+        }
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@ Papyrus Ridge can now show how a proposed patch sits between two adjacent turns.
 
 **Use this for review only.** The prototype held all 11 selected examples. It cannot follow a sheet across a tear or certify a repair. It has no mesh writer. The earlier [reconstruction benchmark](https://github.com/waleed2247/papyrus-ridge-tracer/tree/main/continuation/patch_fill) measured a different task.
 
+**Using spiral-fit-repair v1.3?** [Start with the marker and CT workflow](fieldkit/). It uses the host’s triangle split, supports repeated inspections and lets a reviewer return annotated coordinates. The original checks below retain their historical split for reproducibility.
+
 ## What changed on the six disputed sites?
 
 The [earlier external review](../../../trials/PHerc139-six/) compared the original surfaces and the sampled Ridge proposals in CT. We reproduced all six sampled input and output hashes. This new check also uses two neighbouring meshes and the source pack’s per-vertex evidence. Every site had at least one weak fixed anchor.

@@ -1,0 +1,21 @@
+group,key,count
+decision,HOLD,104
+flag,boundary_contact,97
+flag,original_near_contact,97
+flag,original_not_bracketed,4
+flag,possible_sheet_switch,58
+flag,uncertain_original_neighbours,104
+flag,unsupported_boundary,104
+flag,untrusted_rim,103
+other,event_windows,58
+other,overlap_pairs,31
+other,overlap_windows,42
+second_unroll,can't tell,31
+second_unroll,leaves too,51
+second_unroll,stays,22
+skipped,duplicate_vertex,4
+skipped,incomplete_window,5
+skipped,missing_adjacent_winding,84
+winding,69,9
+winding,70,22
+winding,71,73

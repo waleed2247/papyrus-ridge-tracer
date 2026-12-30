@@ -1,0 +1,8 @@
+{"mode": "reference", "pass_number": 1, "host_diagonal": true, "seconds": 14.757, "sha256": "e4656daa0ffde802b23c92b63de600dfd69d450b4a8d30b032a80023ea19c978", "peak_rss_mib": 386.1}
+{"mode": "reference", "pass_number": 2, "host_diagonal": true, "seconds": 14.9629, "sha256": "e4656daa0ffde802b23c92b63de600dfd69d450b4a8d30b032a80023ea19c978", "peak_rss_mib": 391.9}
+{"mode": "session", "pass_number": 1, "host_diagonal": true, "seconds": 12.3121, "sha256": "e4656daa0ffde802b23c92b63de600dfd69d450b4a8d30b032a80023ea19c978", "peak_rss_mib": 376.5}
+{"mode": "session", "pass_number": 2, "host_diagonal": true, "seconds": 0.609, "sha256": "e4656daa0ffde802b23c92b63de600dfd69d450b4a8d30b032a80023ea19c978", "peak_rss_mib": 376.5}
+{"mode": "reference", "pass_number": 1, "host_diagonal": false, "seconds": 14.7103, "sha256": "9d69d14b563e21763abeee67e77d43b7a21419c716f708c871e9493c0bb4ca98", "peak_rss_mib": 376.3}
+{"mode": "reference", "pass_number": 2, "host_diagonal": false, "seconds": 14.9421, "sha256": "9d69d14b563e21763abeee67e77d43b7a21419c716f708c871e9493c0bb4ca98", "peak_rss_mib": 408.8}
+{"mode": "session", "pass_number": 1, "host_diagonal": false, "seconds": 12.6172, "sha256": "9d69d14b563e21763abeee67e77d43b7a21419c716f708c871e9493c0bb4ca98", "peak_rss_mib": 369.6}
+{"mode": "session", "pass_number": 2, "host_diagonal": false, "seconds": 0.5702, "sha256": "9d69d14b563e21763abeee67e77d43b7a21419c716f708c871e9493c0bb4ca98", "peak_rss_mib": 369.6}
