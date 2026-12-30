@@ -20,7 +20,7 @@ We fitted Ridge on three Paris 4 segments and tested on seven other segments and
 
 ## Does it solve real problems?
 
-**Six disputed sites on PHerc. 139.** Where unrolls disagreed, we sampled every third point in each direction to match Ridge’s grid spacing. Ridge proposed a redraw at each site and kept all 72 sampled boundary points fixed. The original surfaces remain unchanged. A [separate study of 100 markers](trials/PHerc139.md) shows why even a smooth proposal may need rejection.
+**Six disputed sites on PHerc. 139.** The developer of spiral-fit-repair compared the proposed surfaces against CT. He preferred Ridge at sites 1, 2 and 5. Site 6 still drifts, site 3 needs a redraw and site 4 crosses a gap at the bend. The originals remain unchanged. [See all six outcomes and the site 4 CT replay](trials/PHerc139-six/). A [separate study of 100 markers](trials/PHerc139.md) shows why even a smooth proposal may need rejection.
 
 **An existing gap on Paris 4.** At row 206, column 1196, Ridge proposed a fill for one missing point while preserving the other 120. Its true position is unknown. Ridge refused 11 isolated gaps on PHerc. 1667 because the existing mesh spacing was too uneven. [See the gap survey and refusals](continuation/patch_fill/FIELD.md).
 
@@ -30,10 +30,11 @@ We fitted Ridge on three Paris 4 segments and tested on seven other segments and
 
 ## Does anyone else find it useful?
 
-OneSheet used Ridge’s cases to test its own tracing methods. The independent checks below cover tracing and boundary review. The reconstruction benchmark still awaits independent replication, and we have yet to measure operator time saved or additional text read.
+OneSheet used Ridge’s cases to test its own tracing methods. External checks cover tracing, boundary review and proposed repairs. The reconstruction benchmark still awaits independent replication, and we have yet to measure operator time saved or additional text read.
 
 | Independent work | What it showed |
 | --- | --- |
+| [Abd Elilah reviewed six Ridge proposals](trials/PHerc139-six/) | These were selected cases with the methods visible. The review used Claude Code and our analysis used Codex. The results record preferences and failure modes. No gain in readability or operator time has been measured. |
 | [OneSheet rebuilt 28 PHerc. 139 extensions](https://github.com/praysimanjuntak/onesheet/blob/b31533357aa4cba115859fa6005002cdd0aab821/docs/unwrapping.md#L90-L110) | On a separate set of [40 Ridge walks](https://github.com/praysimanjuntak/onesheet/blob/b31533357aa4cba115859fa6005002cdd0aab821/docs/unwrapping.md#forty-walks-that-anonymouscat-drew), the developer reproduced all 40 path lengths to within one voxel. OneSheet reached 2 mm on 10 walks and Ridge on 6. |
 | [AndreasHad scored 12 blind contact cases](continuation/contact139/README.md) | On deliberately difficult starts, only 2 of 12 Ridge patches stayed within 4.5 voxels of a hand-traced fibre for 2 mm. |
 | [An external reviewer inspected eight PHerc. 814 points](trials/PHerc814/boundary/OBSERVATIONS.md) | With the first trial’s warning labels hidden, the reviewer saw gaps at 2 of 4 flagged points and 0 of 4 unflagged points. This small check predates the revised detector. |
